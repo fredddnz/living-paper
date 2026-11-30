@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A note on the idealised speedup of a parallel program</title>
+<style>
+  @page { size: A4; margin: 24mm 22mm; }
+  body { font: 11.5pt/1.5 Georgia, "Times New Roman", serif; color: #111; }
+  h1 { font-size: 19pt; line-height: 1.25; margin: 0 0 6pt; }
+  h2 { font-size: 13pt; margin: 18pt 0 6pt; }
+  .by { color: #444; margin: 0 0 14pt; }
+  .abstract { margin: 0 0 10pt; padding: 8pt 12pt; border-left: 2pt solid #999; }
+  .eq { text-align: center; font-size: 13pt; margin: 12pt 0; }
+  table { border-collapse: collapse; margin: 10pt auto; }
+  th, td { border: 0.6pt solid #666; padding: 3pt 14pt; text-align: right; }
+  caption { caption-side: top; font-style: italic; margin-bottom: 4pt; }
+  .break { page-break-after: always; }
+  .foot { color: #555; font-size: 9pt; margin-top: 24pt; }
+</style>
+</head>
+<body>
+<h1>A note on the idealised speedup of a parallel program</h1>
+<p class="by">Living Paper test fixture · written for automated tests · dedicated to the public domain (CC0)</p>
+
+<div class="abstract">
+<strong>Abstract.</strong> We restate the idealised speedup of a program in which a fixed fraction of the work must run serially.
+With eight processors and no serial work the program runs eight times faster.
+With a quarter of the work serial, eight processors give a speedup below three.
+</div>
+
+<h2>1 Model</h2>
+<p>Take the running time on one processor as 1. A fraction s of the work is serial and the rest is shared evenly by p processors, with no overhead.
+The serial part then takes s and the parallel part takes (1 − s) / p, so the speedup is</p>
+<p class="eq">S = 1 / (s + (1 − s) / p). &nbsp;&nbsp;&nbsp; (1)</p>
+<p>As p grows, the speedup approaches 1/s and never exceeds it. The model fixes the total amount of work and ignores communication,
+synchronisation and scheduling, so it is an upper bound on what a real machine achieves.</p>
+
+<div class="break"></div>
+
+<h2>2 Values</h2>
+<table>
+<caption>Table 1. Speedup computed from equation (1).</caption>
+<tr><th>Serial fraction s</th><th>Processors p</th><th>Speedup S</th></tr>
+<tr><td>0</td><td>8</td><td>8.000</td></tr>
+<tr><td>0.25</td><td>4</td><td>2.286</td></tr>
+<tr><td>0.25</td><td>8</td><td>2.909</td></tr>
+<tr><td>0.25</td><td>64</td><td>3.821</td></tr>
+</table>
+
+<h2>3 Discussion</h2>
+<p>Doubling the processors from four to eight raises the speedup by less than a third when a quarter of the work is serial.
+Sixty-four processors do not reach a speedup of four, because the serial quarter alone takes a quarter of the original time.</p>
+
+<p class="foot">This two-page document exists so that the import, quote-check and guided-tour features can be tested with a PDF that may be redistributed freely.</p>
+</body>
+</html>

@@ -1,0 +1,112 @@
+{
+  "channel": "chrome",
+  "started": "2026-11-18T05:46:21.135Z",
+  "checks": [
+    {
+      "name": "With no model connected, the card offers the coding-agent inbox and a chat assistant",
+      "pass": true
+    },
+    {
+      "name": "Inbox route: the PDF, its pages and the kit reach the folder, the agent’s draft opens the show by itself",
+      "pass": true,
+      "actual": {
+        "base": "mini-paper-9ba8e8cfd86a",
+        "quotes": {
+          "total": 5,
+          "found": 5,
+          "moved": 0,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "name": "Claude Code route: the program on this computer drafts from the page texts, and the show opens",
+      "pass": true,
+      "actual": {
+        "calls": 1,
+        "requestChars": 1586
+      }
+    },
+    {
+      "name": "A signed-out Claude Code gets one clear sentence and the other routes",
+      "pass": true
+    },
+    {
+      "name": "A paper with nothing to animate is told so kindly, and nothing is stored",
+      "pass": true
+    },
+    {
+      "name": "Real paper, inbox route, played and taken over: Verena Jülch_2016_Comparison of electricity storage options using levelized cost of storage (LCOS) method.pdf",
+      "pass": true,
+      "actual": {
+        "file": "Verena Jülch_2016_Comparison of electricity storage options using levelized cost of storage (LCOS) method.pdf",
+        "quotes": "5 of 5",
+        "scenes": 10,
+        "swept": 6,
+        "guessed": true
+      }
+    },
+    {
+      "name": "Real paper, inbox route, played and taken over: Gaurav_Kapoor_2023_Electricity price forecasting in New Zealand.pdf",
+      "pass": true,
+      "actual": {
+        "file": "Gaurav_Kapoor_2023_Electricity price forecasting in New Zealand.pdf",
+        "quotes": "4 of 4",
+        "scenes": 10,
+        "swept": 6,
+        "guessed": true
+      }
+    },
+    {
+      "name": "Real paper, inbox route, played and taken over: Miseta&Fodor&Vathy_2022_Energy trading strategy for storage-based renewable power plants.pdf",
+      "pass": true,
+      "actual": {
+        "file": "Miseta&Fodor&Vathy_2022_Energy trading strategy for storage-based renewable power plants.pdf",
+        "quotes": "5 of 5",
+        "scenes": 10,
+        "swept": 3,
+        "guessed": true
+      }
+    },
+    {
+      "name": "A paper whose living version is kept with the project offers it at once",
+      "pass": true,
+      "actual": "Verena Jülch_2016_Comparison of electricity storage options using levelized cost of storage (LCOS) method.pdf"
+    },
+    {
+      "name": "The fixture show plays on a phone-sized screen without sideways scrolling",
+      "pass": true
+    },
+    {
+      "name": "No remote requests or browser errors",
+      "pass": true
+    }
+  ],
+  "issues": [],
+  "papers": [
+    {
+      "file": "Verena Jülch_2016_Comparison of electricity storage options using levelized cost of storage (LCOS) method.pdf",
+      "quotes": "5 of 5",
+      "scenes": 10,
+      "swept": 6,
+      "guessed": true
+    },
+    {
+      "file": "Gaurav_Kapoor_2023_Electricity price forecasting in New Zealand.pdf",
+      "quotes": "4 of 4",
+      "scenes": 10,
+      "swept": 6,
+      "guessed": true
+    },
+    {
+      "file": "Miseta&Fodor&Vathy_2022_Energy trading strategy for storage-based renewable power plants.pdf",
+      "quotes": "5 of 5",
+      "scenes": 10,
+      "swept": 3,
+      "guessed": true
+    }
+  ],
+  "browser": "157.0.8103.79",
+  "finished": "2026-11-18T05:47:31.797Z",
+  "passed": 11
+}

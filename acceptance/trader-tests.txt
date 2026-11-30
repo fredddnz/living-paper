@@ -1,0 +1,898 @@
+TAP version 13
+# Subtest: three distinct markets start with the specified opening and late tapes
+ok 1 - three distinct markets start with the specified opening and late tapes
+  ---
+  duration_ms: 2.1554
+  type: 'test'
+  ...
+# Subtest: normalization copies every tape, trims text and accepts an optional source
+ok 2 - normalization copies every tape, trims text and accepts an optional source
+  ---
+  duration_ms: 0.2882
+  type: 'test'
+  ...
+# Subtest: invalid inputs identify the title, tape, hour, source or forecast choice to fix
+ok 3 - invalid inputs identify the title, tape, hour, source or forecast choice to fix
+  ---
+  duration_ms: 8.6672
+  type: 'test'
+  ...
+# Subtest: the ordinary runner reproduces both choices and the profit reversal on both tapes
+ok 4 - the ordinary runner reproduces both choices and the profit reversal on both tapes
+  ---
+  duration_ms: 6.9724
+  type: 'test'
+  ...
+# Subtest: ties sell at H2 even below zero, and the H1 forecast contributes to MAE only
+ok 5 - ties sell at H2 even below zero, and the H1 forecast contributes to MAE only
+  ---
+  duration_ms: 3.0018
+  type: 'test'
+  ...
+# Subtest: a finite three-hour mean survives large errors and opposite-signed prices
+ok 6 - a finite three-hour mean survives large errors and opposite-signed prices
+  ---
+  duration_ms: 2.5377
+  type: 'test'
+  ...
+# Subtest: the spec carries immutable tape data, the supplied provenance and hand-replay directions
+ok 7 - the spec carries immutable tape data, the supplied provenance and hand-replay directions
+  ---
+  duration_ms: 2.0307
+  type: 'test'
+  ...
+# Subtest: imported specs and ordinary branches recover a fresh market across presentation edits
+ok 8 - imported specs and ordinary branches recover a fresh market across presentation edits
+  ---
+  duration_ms: 7.2295
+  type: 'test'
+  ...
+# Subtest: market recognition rejects inconsistent metadata, formulas, units and parameter domains
+ok 9 - market recognition rejects inconsistent metadata, formulas, units and parameter domains
+  ---
+  duration_ms: 16.86
+  type: 'test'
+  ...
+# Subtest: two tapes with identical results cannot substitute for one another in the formulas
+ok 10 - two tapes with identical results cannot substitute for one another in the formulas
+  ---
+  duration_ms: 2.6346
+  type: 'test'
+  ...
+# Subtest: a reader can open disputed receipts while still requiring the published rule and price tapes
+ok 11 - a reader can open disputed receipts while still requiring the published rule and price tapes
+  ---
+  duration_ms: 5.5742
+  type: 'test'
+  ...
+# Subtest: a JSON package replays both choices through the ordinary independent verifier
+ok 12 - a JSON package replays both choices through the ordinary independent verifier
+  ---
+  duration_ms: 28.0015
+  type: 'test'
+  ...
+# Subtest: independent verification follows the stored formula when a market or a result disagrees
+ok 13 - independent verification follows the stored formula when a market or a result disagrees
+  ---
+  duration_ms: 6.0048
+  type: 'test'
+  ...
+# Subtest: the request sent to the model: default model, the PDF itself, structured output, fallback
+ok 14 - the request sent to the model: default model, the PDF itself, structured output, fallback
+  ---
+  duration_ms: 363.9923
+  type: 'test'
+  ...
+# Subtest: the model can be changed with LIVING_PAPER_MODEL
+ok 15 - the model can be changed with LIVING_PAPER_MODEL
+  ---
+  duration_ms: 10.2769
+  type: 'test'
+  ...
+# Subtest: answers that are not a usable draft are reported, not passed on
+ok 16 - answers that are not a usable draft are reported, not passed on
+  ---
+  duration_ms: 29.8044
+  type: 'test'
+  ...
+# Subtest: only a page served by this server may call the route
+ok 17 - only a page served by this server may call the route
+  ---
+  duration_ms: 0.3923
+  type: 'test'
+  ...
+# Subtest: over HTTP: status, refusal of foreign callers, and a full draft round trip
+ok 18 - over HTTP: status, refusal of foreign callers, and a full draft round trip
+  ---
+  duration_ms: 72.818
+  type: 'test'
+  ...
+# Subtest: status says plainly when no key is in the environment
+ok 19 - status says plainly when no key is in the environment
+  ---
+  duration_ms: 0.6109
+  type: 'test'
+  ...
+# Subtest: the check passes the fixture draft against its PDF and names every problem it finds
+ok 20 - the check passes the fixture draft against its PDF and names every problem it finds
+  ---
+  duration_ms: 20.5225
+  type: 'test'
+  ...
+# Subtest: a version 2 draft brings its pictures, named values, scene views and fit into the work
+ok 21 - a version 2 draft brings its pictures, named values, scene views and fit into the work
+  ---
+  duration_ms: 9.0677
+  type: 'test'
+  ...
+# Subtest: inbox: the PDF, its page texts, the kit and the request are written, and a draft file is picked up
+ok 22 - inbox: the PDF, its page texts, the kit and the request are written, and a draft file is picked up
+  ---
+  duration_ms: 27.9799
+  type: 'test'
+  ...
+# Subtest: inbox: bad digests, files that are not PDFs and names that try to escape the folder are refused
+ok 23 - inbox: bad digests, files that are not PDFs and names that try to escape the folder are refused
+  ---
+  duration_ms: 6.4709
+  type: 'test'
+  ...
+# Subtest: Claude Code route: structured output and text answers are both read; the paper never goes on the command line
+ok 24 - Claude Code route: structured output and text answers are both read; the paper never goes on the command line
+  ---
+  duration_ms: 325.8913
+  type: 'test'
+  ...
+# Subtest: Claude Code route: signed out, crashed, missing and without page text each give one clear message
+ok 25 - Claude Code route: signed out, crashed, missing and without page text each give one clear message
+  ---
+  duration_ms: 1577.7657
+  type: 'test'
+  ...
+# Subtest: API route: a draft that fails the check is sent back once with its problems, and the repaired one is kept
+ok 26 - API route: a draft that fails the check is sent back once with its problems, and the repaired one is kept
+  ---
+  duration_ms: 56.205
+  type: 'test'
+  ...
+# Subtest: arithmetic and precedence
+ok 27 - arithmetic and precedence
+  ---
+  duration_ms: 4.5669
+  type: 'test'
+  ...
+# Subtest: variable names may use underscores and any letters, including Greek
+ok 28 - variable names may use underscores and any letters, including Greek
+  ---
+  duration_ms: 3.1873
+  type: 'test'
+  ...
+# Subtest: comparisons, logic and whitelisted functions
+ok 29 - comparisons, logic and whitelisted functions
+  ---
+  duration_ms: 0.9574
+  type: 'test'
+  ...
+# Subtest: typographic operators and full-width parentheses are accepted as aliases
+ok 30 - typographic operators and full-width parentheses are accepted as aliases
+  ---
+  duration_ms: 0.2817
+  type: 'test'
+  ...
+# Subtest: rejects arbitrary code, assignment, member access, strings and loops
+ok 31 - rejects arbitrary code, assignment, member access, strings and loops
+  ---
+  duration_ms: 1.2465
+  type: 'test'
+  ...
+# Subtest: names on Object.prototype are never variables or functions
+ok 32 - names on Object.prototype are never variables or functions
+  ---
+  duration_ms: 0.3986
+  type: 'test'
+  ...
+# Subtest: errors carry a position; a missing multiplication sign gets its own hint
+ok 33 - errors carry a position; a missing multiplication sign gets its own hint
+  ---
+  duration_ms: 0.3651
+  type: 'test'
+  ...
+# Subtest: division by zero and non-finite results are execution errors, never a silent Infinity
+ok 34 - division by zero and non-finite results are execution errors, never a silent Infinity
+  ---
+  duration_ms: 0.3949
+  type: 'test'
+  ...
+# Subtest: type checks: outputs must be numbers, test expressions must be true/false
+ok 35 - type checks: outputs must be numbers, test expressions must be true/false
+  ---
+  duration_ms: 1.0974
+  type: 'test'
+  ...
+# Subtest: normalised text, and substitution of the values actually used
+ok 36 - normalised text, and substitution of the values actually used
+  ---
+  duration_ms: 2.7504
+  type: 'test'
+  ...
+# Subtest: frame 1 is video index 0; a seek inside the frame is distinct from its nominal time
+ok 37 - frame 1 is video index 0; a seek inside the frame is distinct from its nominal time
+  ---
+  duration_ms: 3.0692
+  type: 'test'
+  ...
+# Subtest: screen size changes neither an annotated center nor the Euclidean scoring radius
+ok 38 - screen size changes neither an annotated center nor the Euclidean scoring radius
+  ---
+  duration_ms: 1.2225
+  type: 'test'
+  ...
+# Subtest: a detail view remains inside the actual source edges and exposes markers outside the crop
+ok 39 - a detail view remains inside the actual source edges and exposes markers outside the crop
+  ---
+  duration_ms: 0.4672
+  type: 'test'
+  ...
+# Subtest: playback includes real context on both sides then returns to the selected interior frame
+ok 40 - playback includes real context on both sides then returns to the selected interior frame
+  ---
+  duration_ms: 0.291
+  type: 'test'
+  ...
+# Subtest: an empirical release missing every bound asset is rejected even when all its hashes match
+ok 41 - an empirical release missing every bound asset is rejected even when all its hashes match
+  ---
+  duration_ms: 12.0421
+  type: 'test'
+  ...
+# Subtest: a recipient must independently bind A and replay the signed sample, then lock a distinct clip before computing B
+ok 42 - a recipient must independently bind A and replay the signed sample, then lock a distinct clip before computing B
+  ---
+  duration_ms: 290.411
+  type: 'test'
+  ...
+# Subtest: a filtered population of zero is a signed insufficient-evidence result, never a failed or successful replay
+ok 43 - a filtered population of zero is a signed insufficient-evidence result, never a failed or successful replay
+  ---
+  duration_ms: 42.7106
+  type: 'test'
+  ...
+# Subtest: signed paper populations are distinct from the new comparison and bind the actual scoring code bytes
+ok 44 - signed paper populations are distinct from the new comparison and bind the actual scoring code bytes
+  ---
+  duration_ms: 6.6303
+  type: 'test'
+  ...
+# Subtest: a self-consistent but factually wrong A claim is retained as mismatch when actual counts, distances or selected coordinates disagree
+ok 45 - a self-consistent but factually wrong A claim is retained as mismatch when actual counts, distances or selected coordinates disagree
+  ---
+  duration_ms: 44.4142
+  type: 'test'
+  ...
+# Subtest: manifest resealing cannot swap heads, parents, runs, scientific specs, locks or mathematical records into an empirical package
+ok 46 - manifest resealing cannot swap heads, parents, runs, scientific specs, locks or mathematical records into an empirical package
+  ---
+  duration_ms: 58.7083
+  type: 'test'
+  ...
+# Subtest: the signed verdict compares gap wins for existence and frame hits for totals
+ok 47 - the signed verdict compares gap wins for existence and frame hits for totals
+  ---
+  duration_ms: 13.2806
+  type: 'test'
+  ...
+# Subtest: only verified, immutable local files can provide inputs; the binding is public-safe
+ok 48 - only verified, immutable local files can provide inputs; the binding is public-safe
+  ---
+  duration_ms: 17.2451
+  type: 'test'
+  ...
+# Subtest: file, media, evidence, missing roles, frame mapping, and frame counts are verified before use
+ok 49 - file, media, evidence, missing roles, frame mapping, and frame counts are verified before use
+  ---
+  duration_ms: 7.8211
+  type: 'test'
+  ...
+# Subtest: explicit licensed CSV and numbered JPEG paths round-trip, reproduce bytes, and reject another clip’s role
+ok 50 - explicit licensed CSV and numbered JPEG paths round-trip, reproduce bytes, and reject another clip’s role
+  ---
+  duration_ms: 1809.9908
+  type: 'test'
+  ...
+# Subtest: linear prediction uses only adjacent raw anchors, full precision, and inclusive 20 px
+ok 51 - linear prediction uses only adjacent raw anchors, full precision, and inclusive 20 px
+  ---
+  duration_ms: 2.8943
+  type: 'test'
+  ...
+# Subtest: a maximal run is excluded whole for inward or endpoint source failures
+ok 52 - a maximal run is excluded whole for inward or endpoint source failures
+  ---
+  duration_ms: 7.7202
+  type: 'test'
+  ...
+# Subtest: paper denominator includes original ambiguous-label rows; challenge denominator excludes them
+ok 53 - paper denominator includes original ambiguous-label rows; challenge denominator excludes them
+  ---
+  duration_ms: 0.7726
+  type: 'test'
+  ...
+# Subtest: validated conditions preserve the quantifier, reject misleading values, and keep filtered denominator visible
+ok 54 - validated conditions preserve the quantifier, reject misleading values, and keep filtered denominator visible
+  ---
+  duration_ms: 0.9331
+  type: 'test'
+  ...
+# Subtest: the prepared machine reads its three living versions and passes its check
+ok 55 - the prepared machine reads its three living versions and passes its check
+  ---
+  duration_ms: 7.7216
+  type: 'test'
+  ...
+# Subtest: at the baseline the chain gives the numbers the machine promises
+ok 56 - at the baseline the chain gives the numbers the machine promises
+  ---
+  duration_ms: 1.0036
+  type: 'test'
+  ...
+# Subtest: pulling a paper out turns only what it carried into gaps, and putting it back restores every number
+ok 57 - pulling a paper out turns only what it carried into gaps, and putting it back restores every number
+  ---
+  duration_ms: 2.0274
+  type: 'test'
+  ...
+# Subtest: the knobs move the numbers the way the formulas say
+ok 58 - the knobs move the numbers the way the formulas say
+  ---
+  duration_ms: 1.4198
+  type: 'test'
+  ...
+# Subtest: each answer rests on its own line of steps, knobs and papers
+ok 59 - each answer rests on its own line of steps, knobs and papers
+  ---
+  duration_ms: 0.8314
+  type: 'test'
+  ...
+# Subtest: which knob matters most: storage technology, then charges per day; the forecast does not touch the second answer
+ok 60 - which knob matters most: storage technology, then charges per day; the forecast does not touch the second answer
+  ---
+  duration_ms: 12.2923
+  type: 'test'
+  ...
+# Subtest: the knobs offer the choices of the living versions they come from
+ok 61 - the knobs offer the choices of the living versions they come from
+  ---
+  duration_ms: 0.4117
+  type: 'test'
+  ...
+# Subtest: a step points to the page of the setting it shows
+ok 62 - a step points to the page of the setting it shows
+  ---
+  duration_ms: 0.7798
+  type: 'test'
+  ...
+# Subtest: quotes are looked up in the PDFs that are here, and reported when a PDF is not
+ok 63 - quotes are looked up in the PDFs that are here, and reported when a PDF is not
+  ---
+  duration_ms: 9.1491
+  type: 'test'
+  ...
+# Subtest: a bad machine is refused with a reason
+ok 64 - a bad machine is refused with a reason
+  ---
+  duration_ms: 5.1731
+  type: 'test'
+  ...
+# Subtest: machines are found for a set of PDFs when at least two of their papers are in it
+ok 65 - machines are found for a set of PDFs when at least two of their papers are in it
+  ---
+  duration_ms: 0.4562
+  type: 'test'
+  ...
+# Subtest: the server lists the machine and serves it with its living versions, and nothing outside the folder
+ok 66 - the server lists the machine and serves it with its living versions, and nothing outside the folder
+  ---
+  duration_ms: 72.4608
+  type: 'test'
+  ...
+# Subtest: canonical JSON does not depend on key order, and digests are stable
+ok 67 - canonical JSON does not depend on key order, and digests are stable
+  ---
+  duration_ms: 19.1326
+  type: 'test'
+  ...
+# Subtest: a sealed version: the id comes from the content, and changing one word fails the check
+ok 68 - a sealed version: the id comes from the content, and changing one word fails the check
+  ---
+  duration_ms: 11.4245
+  type: 'test'
+  ...
+# Subtest: a child version carries its parent id and its changes; the parent stays as it was
+ok 69 - a child version carries its parent id and its changes; the parent stays as it was
+  ---
+  duration_ms: 6.2193
+  type: 'test'
+  ...
+# Subtest: a three-generation package: the other end reads the whole lineage and every byline
+ok 70 - a three-generation package: the other end reads the whole lineage and every byline
+  ---
+  duration_ms: 19.4067
+  type: 'test'
+  ...
+# Subtest: independent verification: when consistent, every item shows the publisher's record next to the value computed here
+ok 71 - independent verification: when consistent, every item shows the publisher's record next to the value computed here
+  ---
+  duration_ms: 10.2288
+  type: 'test'
+  ...
+# Subtest: failure path: a damaged snapshot fails the integrity check and nothing is imported
+ok 72 - failure path: a damaged snapshot fails the integrity check and nothing is imported
+  ---
+  duration_ms: 7.6018
+  type: 'test'
+  ...
+# Subtest: failure path: a truncated file, an unknown format version, a missing ancestor
+ok 73 - failure path: a truncated file, an unknown format version, a missing ancestor
+  ---
+  duration_ms: 8.1311
+  type: 'test'
+  ...
+# Subtest: failure path: an unknown runner version can be read but not executed, and verification says so
+ok 74 - failure path: an unknown runner version can be read but not executed, and verification says so
+  ---
+  duration_ms: 11.534
+  type: 'test'
+  ...
+# Subtest: failure path: a well-formed file with a wrongly recorded result does not reproduce, and both values are shown side by side
+ok 75 - failure path: a well-formed file with a wrongly recorded result does not reproduce, and both values are shown side by side
+  ---
+  duration_ms: 14.0804
+  type: 'test'
+  ...
+# Subtest: failure path: a "formula" that smuggles in arbitrary code is never executed; the status is that it cannot be executed
+ok 76 - failure path: a "formula" that smuggles in arbitrary code is never executed; the status is that it cannot be executed
+  ---
+  duration_ms: 19.0458
+  type: 'test'
+  ...
+# Subtest: a wrongly recorded earlier run: that run does not reproduce while the baseline still does
+ok 77 - a wrongly recorded earlier run: that run does not reproduce while the baseline still does
+  ---
+  duration_ms: 12.2801
+  type: 'test'
+  ...
+# Subtest: a local reading tour draws short passages directly from the PDF text layer
+ok 78 - a local reading tour draws short passages directly from the PDF text layer
+  ---
+  duration_ms: 11.2572
+  type: 'test'
+  ...
+# Subtest: a long scan gets a bounded page tour with page numbers and no invented excerpts
+ok 79 - a long scan gets a bounded page tour with page numbers and no invented excerpts
+  ---
+  duration_ms: 0.8707
+  type: 'test'
+  ...
+# Subtest: a reader branch preserves the opening conditions of the author’s spoken tour
+ok 80 - a reader branch preserves the opening conditions of the author’s spoken tour
+  ---
+  duration_ms: 9.8438
+  type: 'test'
+  ...
+# Subtest: the fixture paper is the two-page PDF the tests expect
+ok 81 - the fixture paper is the two-page PDF the tests expect
+  ---
+  duration_ms: 0.2795
+  type: 'test'
+  ...
+# Subtest: the draft schema is a strict, non-recursive JSON schema
+ok 82 - the draft schema is a strict, non-recursive JSON schema
+  ---
+  duration_ms: 0.7888
+  type: 'test'
+  ...
+# Subtest: a draft turns into a spec that validates, binds the paper and reproduces the printed numbers
+ok 83 - a draft turns into a spec that validates, binds the paper and reproduces the printed numbers
+  ---
+  duration_ms: 3.7325
+  type: 'test'
+  ...
+# Subtest: a draft wrapped in prose or a code fence is still read; a non-draft is refused with a reason
+ok 84 - a draft wrapped in prose or a code fence is still read; a non-draft is refused with a reason
+  ---
+  duration_ms: 1.2582
+  type: 'test'
+  ...
+# Subtest: a draft with a formula the interpreter refuses is caught on the formula field, not executed
+ok 85 - a draft with a formula the interpreter refuses is caught on the formula field, not executed
+  ---
+  duration_ms: 1.1011
+  type: 'test'
+  ...
+# Subtest: quote check: every excerpt of the fixture draft is found on the page it names
+ok 86 - quote check: every excerpt of the fixture draft is found on the page it names
+  ---
+  duration_ms: 4.3762
+  type: 'test'
+  ...
+# Subtest: quote check: a wrong page is reported as moved, an invented sentence as missing
+ok 87 - quote check: a wrong page is reported as moved, an invented sentence as missing
+  ---
+  duration_ms: 2.4906
+  type: 'test'
+  ...
+# Subtest: matching survives line breaks, hyphenation, ligatures and curly quotes
+ok 88 - matching survives line breaks, hyphenation, ligatures and curly quotes
+  ---
+  duration_ms: 1.186
+  type: 'test'
+  ...
+# Subtest: the receipt and the highlighted page agree on signs, inequalities, decimals and units
+ok 89 - the receipt and the highlighted page agree on signs, inequalities, decimals and units
+  ---
+  duration_ms: 3.3549
+  type: 'test'
+  ...
+# Subtest: a partial-line highlight uses the advances of the printed glyphs
+ok 90 - a partial-line highlight uses the advances of the printed glyphs
+  ---
+  duration_ms: 4.4765
+  type: 'test'
+  ...
+# Subtest: a numbered section after a sentence can be highlighted without dropping a decimal prefix
+ok 91 - a numbered section after a sentence can be highlighted without dropping a decimal prefix
+  ---
+  duration_ms: 0.8398
+  type: 'test'
+  ...
+# Subtest: tour validation: each problem is reported on the scene field it belongs to
+ok 92 - tour validation: each problem is reported on the scene field it belongs to
+  ---
+  duration_ms: 4.2515
+  type: 'test'
+  ...
+# Subtest: tour timing and state
+ok 93 - tour timing and state
+  ---
+  duration_ms: 1.6362
+  type: 'test'
+  ...
+# Subtest: a spec published before papers and tours existed passes through validation unchanged
+ok 94 - a spec published before papers and tours existed passes through validation unchanged
+  ---
+  duration_ms: 1.5546
+  type: 'test'
+  ...
+# Subtest: version diff reports a bound paper and a changed tour
+ok 95 - version diff reports a bound paper and a changed tour
+  ---
+  duration_ms: 3.3325
+  type: 'test'
+  ...
+# Subtest: samples/index.json lists the two shipped works
+ok 96 - samples/index.json lists the two shipped works
+  ---
+  duration_ms: 1.2596
+  type: 'test'
+  ...
+# Subtest: shipped sample "Add a road to the city: who gets home sooner?" passes the integrity check and reproduces on this machine
+ok 97 - shipped sample "Add a road to the city: who gets home sooner?" passes the integrity check and reproduces on this machine
+  ---
+  duration_ms: 45.3495
+  type: 'test'
+  ...
+# Subtest: shipped sample "Give a program eight cores: is it eight times faster?" passes the integrity check and reproduces on this machine
+ok 98 - shipped sample "Give a program eight cores: is it eight times faster?" passes the integrity check and reproduces on this machine
+  ---
+  duration_ms: 5.8609
+  type: 'test'
+  ...
+# Subtest: the imported print scenario replays the child baseline and the linked run, including its unrounded secondary output
+ok 99 - the imported print scenario replays the child baseline and the linked run, including its unrounded secondary output
+  ---
+  duration_ms: 41.78
+  type: 'test'
+  ...
+# Subtest: a challenge on a multi-claim paper can attach to one named claim or to the edition
+ok 100 - a challenge on a multi-claim paper can attach to one named claim or to the edition
+  ---
+  duration_ms: 14.2389
+  type: 'test'
+  ...
+# Subtest: a correctly sealed run with a wrong press time is distinguished from the fresh calculation
+ok 101 - a correctly sealed run with a wrong press time is distinguished from the fresh calculation
+  ---
+  duration_ms: 7.8032
+  type: 'test'
+  ...
+# Subtest: a published scenario can itself be challenged
+ok 102 - a published scenario can itself be challenged
+  ---
+  duration_ms: 23.9652
+  type: 'test'
+  ...
+# Subtest: editing one formula byte in the exported JSON fails package integrity
+ok 103 - editing one formula byte in the exported JSON fails package integrity
+  ---
+  duration_ms: 10.3034
+  type: 'test'
+  ...
+# Subtest: publication requires a display name and a statement
+ok 104 - publication requires a display name and a statement
+  ---
+  duration_ms: 2.9503
+  type: 'test'
+  ...
+# Subtest: a parent must be an intact version with a valid lineage identity
+ok 105 - a parent must be an intact version with a valid lineage identity
+  ---
+  duration_ms: 4.772
+  type: 'test'
+  ...
+# Subtest: the chosen inputs must supply every scenario parameter and satisfy its domain
+ok 106 - the chosen inputs must supply every scenario parameter and satisfy its domain
+  ---
+  duration_ms: 4.8261
+  type: 'test'
+  ...
+# Subtest: a bad formula or a calculation that fails at the chosen inputs prevents publication
+ok 107 - a bad formula or a calculation that fails at the chosen inputs prevents publication
+  ---
+  duration_ms: 2.5822
+  type: 'test'
+  ...
+# Subtest: the first-work template passes validation
+ok 108 - the first-work template passes validation
+  ---
+  duration_ms: 2.3757
+  type: 'test'
+  ...
+# Subtest: number contract: the five traffic volumes in the HANDOFF §3 table
+ok 109 - number contract: the five traffic volumes in the HANDOFF §3 table
+  ---
+  duration_ms: 1.6703
+  type: 'test'
+  ...
+# Subtest: the trace records the expression actually interpreted and the substituted values
+ok 110 - the trace records the expression actually interpreted and the substituted values
+  ---
+  duration_ms: 0.3003
+  type: 'test'
+  ...
+# Subtest: the closed forms agree with the equivalent forms in the HANDOFF on the whole domain
+ok 111 - the closed forms agree with the equivalent forms in the HANDOFF on the whole domain
+  ---
+  duration_ms: 0.838
+  type: 'test'
+  ...
+# Subtest: independent equilibrium search: without the shortcut the only equilibrium is an even split, and its time equals T_old
+ok 112 - independent equilibrium search: without the shortcut the only equilibrium is an even split, and its time equals T_old
+  ---
+  duration_ms: 11.8634
+  type: 'test'
+  ...
+# Subtest: independent equilibrium search: with the shortcut the only equilibrium is everyone on A→C→D→B, and its time equals T_new
+ok 113 - independent equilibrium search: with the shortcut the only equilibrium is everyone on A→C→D→B, and its time equals T_new
+  ---
+  duration_ms: 32.5382
+  type: 'test'
+  ...
+# Subtest: outside the domain (8000): no verdict, and the allowed range is shown
+ok 114 - outside the domain (8000): no verdict, and the allowed range is shown
+  ---
+  duration_ms: 1.0906
+  type: 'test'
+  ...
+# Subtest: verdicts aim at the claim: N=4000 reproduces the textbook example as stated
+ok 115 - verdicts aim at the claim: N=4000 reproduces the textbook example as stated
+  ---
+  duration_ms: 1.151
+  type: 'test'
+  ...
+# Subtest: verdicts aim at the claim: N=2000 reverses the direction without refuting the textbook example, yet it is a counterexample to the universal conjecture
+ok 116 - verdicts aim at the claim: N=2000 reverses the direction without refuting the textbook example, yet it is a counterexample to the universal conjecture
+  ---
+  duration_ms: 0.5831
+  type: 'test'
+  ...
+# Subtest: verdicts aim at the claim: N=3000 is an exact tie, which is also a counterexample to "strictly slower"
+ok 117 - verdicts aim at the claim: N=3000 is an exact tie, which is also a counterexample to "strictly slower"
+  ---
+  duration_ms: 0.605
+  type: 'test'
+  ...
+# Subtest: a wrongly registered baseline is reported as "Baseline does not reproduce", and both sets of values are kept
+ok 118 - a wrongly registered baseline is reported as "Baseline does not reproduce", and both sets of values are kept
+  ---
+  duration_ms: 0.796
+  type: 'test'
+  ...
+# Subtest: full enumeration of the domain: the turning point is exactly N=3000
+ok 119 - full enumeration of the domain: the turning point is exactly N=3000
+  ---
+  duration_ms: 2.3721
+  type: 'test'
+  ...
+# Subtest: Amdahl: the three acceptance points are within the absolute tolerance 1e-9
+ok 120 - Amdahl: the three acceptance points are within the absolute tolerance 1e-9
+  ---
+  duration_ms: 1.2379
+  type: 'test'
+  ...
+# Subtest: Amdahl: domain, whole-number constraint and the universal claim
+ok 121 - Amdahl: domain, whole-number constraint and the universal claim
+  ---
+  duration_ms: 1.2497
+  type: 'test'
+  ...
+# Subtest: studio validation: a formula error is reported on the field it belongs to
+ok 122 - studio validation: a formula error is reported on the field it belongs to
+  ---
+  duration_ms: 1.4153
+  type: 'test'
+  ...
+# Subtest: display rounding only affects what is shown, never the stored value
+ok 123 - display rounding only affects what is shown, never the stored value
+  ---
+  duration_ms: 0.23
+  type: 'test'
+  ...
+# Subtest: fixture work "speedup" validates, reproduces its registered values and draws every picture
+ok 124 - fixture work "speedup" validates, reproduces its registered values and draws every picture
+  ---
+  duration_ms: 19.3297
+  type: 'test'
+  ...
+# Subtest: fixture work "doses" validates, reproduces its registered values and draws every picture
+ok 125 - fixture work "doses" validates, reproduces its registered values and draws every picture
+  ---
+  duration_ms: 2.144
+  type: 'test'
+  ...
+# Subtest: the two fixtures cover a model and reported results
+ok 126 - the two fixtures cover a model and reported results
+  ---
+  duration_ms: 1.9304
+  type: 'test'
+  ...
+# Subtest: an unseen model becomes a slider using the complete printed expression and its own variables
+ok 127 - an unseen model becomes a slider using the complete printed expression and its own variables
+  ---
+  duration_ms: 20.1389
+  type: 'test'
+  ...
+# Subtest: a reported comparison preserves its sign, unit, direction and original page
+ok 128 - a reported comparison preserves its sign, unit, direction and original page
+  ---
+  duration_ms: 6.7171
+  type: 'test'
+  ...
+# Subtest: incompatible measurements, a reference list and partial equations cannot produce an experiment
+ok 129 - incompatible measurements, a reference list and partial equations cannot produce an experiment
+  ---
+  duration_ms: 3.5188
+  type: 'test'
+  ...
+# Subtest: a qualitative study gets a playable source question and a page-by-page term explorer
+ok 130 - a qualitative study gets a playable source question and a page-by-page term explorer
+  ---
+  duration_ms: 0.9143
+  type: 'test'
+  ...
+# Subtest: image-only PDFs open an interactive page lens and long issues have a bounded, identified sample
+ok 131 - image-only PDFs open an interactive page lens and long issues have a bounded, identified sample
+  ---
+  duration_ms: 1.1325
+  type: 'test'
+  ...
+# Subtest: a new empirical paper turns a labelled result table into discrete selectable observations
+ok 132 - a new empirical paper turns a labelled result table into discrete selectable observations
+  ---
+  duration_ms: 1.3811
+  type: 'test'
+  ...
+# Subtest: a model with labelled table inputs starts at an observed row and carries independent printed checks into the studio
+ok 133 - a model with labelled table inputs starts at an observed row and carries independent printed checks into the studio
+  ---
+  duration_ms: 7.1321
+  type: 'test'
+  ...
+# Subtest: an equation visibly continued on the next line is not executed as a shorter expression
+ok 134 - an equation visibly continued on the next line is not executed as a shorter expression
+  ---
+  duration_ms: 0.6252
+  type: 'test'
+  ...
+# Subtest: parenthesised numbers in expressions are retained and unknown functions cannot become variables
+ok 135 - parenthesised numbers in expressions are retained and unknown functions cannot become variables
+  ---
+  duration_ms: 1.0117
+  type: 'test'
+  ...
+# Subtest: an explicitly ordered method becomes a step animation with its original passages
+ok 136 - an explicitly ordered method becomes a step animation with its original passages
+  ---
+  duration_ms: 1.0069
+  type: 'test'
+  ...
+# Subtest: a chapter with a wrapped title opens under its subject and skips the chapter number
+ok 137 - a chapter with a wrapped title opens under its subject and skips the chapter number
+  ---
+  duration_ms: 0.8358
+  type: 'test'
+  ...
+# Subtest: a failed page text layer leaves the other source-linked scenes usable
+ok 138 - a failed page text layer leaves the other source-linked scenes usable
+  ---
+  duration_ms: 0.8114
+  type: 'test'
+  ...
+# Subtest: a work with all kinds of picture validates, and each picture keeps only the fields of its kind
+ok 139 - a work with all kinds of picture validates, and each picture keeps only the fields of its kind
+  ---
+  duration_ms: 19.4992
+  type: 'test'
+  ...
+# Subtest: a steps picture carries labels and notes, and no formulas
+ok 140 - a steps picture carries labels and notes, and no formulas
+  ---
+  duration_ms: 2.0219
+  type: 'test'
+  ...
+# Subtest: a work without pictures keeps no "visuals" key
+ok 141 - a work without pictures keeps no "visuals" key
+  ---
+  duration_ms: 4.0892
+  type: 'test'
+  ...
+# Subtest: mistakes in a picture are reported on the field they belong to
+ok 142 - mistakes in a picture are reported on the field they belong to
+  ---
+  duration_ms: 1.0722
+  type: 'test'
+  ...
+# Subtest: icons are short text: markup and control characters never reach a spec
+ok 143 - icons are short text: markup and control characters never reach a spec
+  ---
+  duration_ms: 0.6472
+  type: 'test'
+  ...
+# Subtest: a frame holds the numbers of one run, computed by the interpreter
+ok 144 - a frame holds the numbers of one run, computed by the interpreter
+  ---
+  duration_ms: 2.0224
+  type: 'test'
+  ...
+# Subtest: a run without a result gives a frame without numbers, and a tie is called a tie
+ok 145 - a run without a result gives a frame without numbers, and a tie is called a tie
+  ---
+  duration_ms: 1.1831
+  type: 'test'
+  ...
+# Subtest: a tour scene may show a picture by its id, and a missing picture is reported
+ok 146 - a tour scene may show a picture by its id, and a missing picture is reported
+  ---
+  duration_ms: 0.9369
+  type: 'test'
+  ...
+# Subtest: the values of a whole-number parameter can be named
+ok 147 - the values of a whole-number parameter can be named
+  ---
+  duration_ms: 2.6765
+  type: 'test'
+  ...
+# Subtest: the version diff reports changed pictures
+ok 148 - the version diff reports changed pictures
+  ---
+  duration_ms: 2.0788
+  type: 'test'
+  ...
+1..148
+# tests 148
+# suites 0
+# pass 148
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8693.2425

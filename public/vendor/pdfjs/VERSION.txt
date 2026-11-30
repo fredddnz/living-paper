@@ -1,0 +1,2 @@
+pdfjs-dist 6.5.438
+Copied by tools/vendor-pdfjs.mjs. Licence: Apache-2.0 (see LICENSE).

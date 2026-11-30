@@ -1,0 +1,1495 @@
+{
+ "startedAt": "2026-11-16T22:59:03.694Z",
+ "finishedAt": "2026-11-16T22:59:58.445Z",
+ "browser": "Microsoft Edge 157.0.4341.60",
+ "headless": true,
+ "isolation": "Every role uses a brand-new Chrome user-data directory (launchPersistentContext); nothing is shared between them",
+ "total": 204,
+ "passed": 204,
+ "failed": 0,
+ "crashed": null,
+ "pageErrors": [],
+ "ids": {
+  "v1": "lpv-128812d697081326",
+  "v1b": "lpv-2bbd9bc97b11e3a4",
+  "v2": "lpv-c447ff28e9ba2153",
+  "v3": "lpv-34712fb23953e057",
+  "v4": "lpv-91424a741b3b49f9",
+  "amdahl": "lpv-838a76211468b221",
+  "amdahlChecks": [
+   {
+    "target": "baseline",
+    "inputs": "s = 0, p = 8",
+    "exact": "8",
+    "recorded": "8",
+    "recomputed": "8",
+    "tolerance": "1e-9",
+    "difference": 0,
+    "pass": true
+   },
+   {
+    "target": "K1",
+    "inputs": "s = 0.25, p = 4",
+    "exact": "16/7",
+    "recorded": "2.2857142857142856",
+    "recomputed": "2.2857142857142856",
+    "tolerance": "1e-9",
+    "difference": 0,
+    "pass": true
+   },
+   {
+    "target": "K2",
+    "inputs": "s = 0.25, p = 8",
+    "exact": "32/11",
+    "recorded": "2.909090909090909",
+    "recomputed": "2.909090909090909",
+    "tolerance": "1e-9",
+    "difference": 0,
+    "pass": true
+   }
+  ]
+ },
+ "files": {
+  "alice": "acceptance/artifacts-paper-edge/alice/add-a-road-to-the-city-who-gets-home.gen1.128812d6.lpaper.json",
+  "bob": "acceptance/artifacts-paper-edge/bob/add-a-road-to-the-city-who-gets-home.gen2.c447ff28.lpaper.json",
+  "carol": "acceptance/artifacts-paper-edge/carol/add-a-road-to-the-city-who-gets-home.gen3.34712fb2.lpaper.json",
+  "dave": "acceptance/artifacts-paper-edge/dave/give-a-program-eight-cores-is-it-eight.gen1.838a7621.lpaper.json",
+  "classSummary": "acceptance/artifacts-paper-edge/teacher/class-summary.add-a-road-to-the-city-who.128812d6.csv",
+  "failureSamples": {
+   "damaged": "acceptance/artifacts-paper-edge/failure-samples/damaged-snapshot.lpaper.json",
+   "future": "acceptance/artifacts-paper-edge/failure-samples/unknown-runner-version.lpaper.json",
+   "wrong": "acceptance/artifacts-paper-edge/failure-samples/wrong-recorded-result.lpaper.json",
+   "evil": "acceptance/artifacts-paper-edge/failure-samples/formula-with-arbitrary-code.lpaper.json"
+  }
+ },
+ "steps": [
+  {
+   "role": "Alice (first author)",
+   "step": "Clean environment: the library is empty",
+   "expected": "1",
+   "actual": "1",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "Studio: the baseline and the 4 checkpoints reproduce on this machine",
+   "expected": "consistent",
+   "actual": "consistent",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "Publish: a stable version id is produced",
+   "expected": "lpv- plus 16 hex digits",
+   "actual": "lpv-128812d697081326",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "The release is generation 1",
+   "expected": "Generation 1",
+   "actual": "Generation 1",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "First screen: the opening question",
+   "expected": "contains \"If you could build this road for free, would everyone get home faster?\"",
+   "actual": "found: \"…If you could build this road for free, would everyone get home faster?…\"",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "First screen: the shortcut is not open yet (one network, and a question mark for the other)",
+   "expected": "1",
+   "actual": "1",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "Baseline N=4000: T_old",
+   "expected": "65",
+   "actual": "65",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "Baseline N=4000: T_new",
+   "expected": "80",
+   "actual": "80",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "Baseline N=4000: delta",
+   "expected": "15",
+   "actual": "15",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "Guess feedback: the reader guessed \"get home sooner\", the computed answer is later",
+   "expected": "contains \"This machine computed: \"get home later\"\"",
+   "actual": "found: \"…essed \"get home sooner\". This machine computed: \"get home later\" — T_old = 65 min, T_new = 80 min, …\"",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "Network picture: names the route traffic moved to and the congested roads",
+   "expected": "contains \"The congestion is on A→C and D→B\"",
+   "actual": "found: \"… and the shortcut 0 min. The congestion is on A→C and D→B.…\"",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "Verdict C2 (textbook instance): reproduced as stated",
+   "expected": "reproduced",
+   "actual": "reproduced",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "Verdict C1 (Braess, existence): this point is a witness",
+   "expected": "witness",
+   "actual": "witness",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "Evidence: where to find claim C2 in the source",
+   "expected": "contains \"Caption of Figure 8.2, p. 232\"",
+   "actual": "found: \"…Caption of Figure 8.2, p. 232; the 65 minutes is in the caption …\"",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "Evidence: the source wording saved with the version for C2",
+   "expected": "contains \"the travel time at equilibrium is now 80 minutes\"",
+   "actual": "found: \"…the travel time at equilibrium is now 80 minutes…\"",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "Evidence: page numbers of source S2",
+   "expected": "contains \"Figure 8.1 (p. 230) and Figure 8.2 (p. 232)\"",
+   "actual": "found: \"…re to find it: §8.1–8.2; Figure 8.1 (p. 230) and Figure 8.2 (p. 232) Excerpt: the travel time at equili…\"",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "Evidence: source S1 is marked as original research",
+   "expected": "contains \"Original research\"",
+   "actual": "found: \"…S1 Original research On a Paradox of Traffic Planning (…\"",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "Evidence: source S3 is marked as a teaching variant",
+   "expected": "contains \"Teaching variant\"",
+   "actual": "found: \"…S3 Teaching variant of this work (recomputed with the …\"",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "Formula: normalised definition of T_new",
+   "expected": "contains \"T_new = c_new + 0 + c_new\"",
+   "actual": "found: \"…s. Equivalent to 2N/100. T_new = c_new + 0 + c_new 40 + 0 + 40 80 min A1A2A3A4…\"",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "Formula: the values actually substituted for T_new in this run",
+   "expected": "contains \"40 + 0 + 40\"",
+   "actual": "found: \"…_new = c_new + 0 + c_new 40 + 0 + 40 80 min A1A2A3A4…\"",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "Formula: the assumption ids T_new relies on",
+   "expected": "contains \"A1\"",
+   "actual": "found: \"…c_new 40 + 0 + 40 80 min A1A2A3A4…\"",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "Keyboard: one Left-arrow press on the slider moves N down by one step",
+   "expected": "3900",
+   "actual": "3900",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "Keyboard: Enter in the value box recomputes (N=3900): T_old / T_new",
+   "expected": "64.5 / 78",
+   "actual": "64.5 / 78",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "The result table carries units",
+   "expected": "contains \"min\"",
+   "actual": "found: \"…ravel time per driver 78 min 78…\"",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "Share: the file name shown on screen is the name of the downloaded file",
+   "expected": "add-a-road-to-the-city-who-gets-home.gen1.128812d6.lpaper.json",
+   "actual": "add-a-road-to-the-city-who-gets-home.gen1.128812d6.lpaper.json",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "Share: the screen tells the recipient how to open the file",
+   "expected": "contains \"click \"Import a work file\" and choose this file\"",
+   "actual": "found: \"…browser. In the library, click \"Import a work file\" and choose this file. After importing they can see the …\"",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "Revision: a new version id is produced (different from generation 1)",
+   "expected": "not lpv-128812d697081326",
+   "actual": "lpv-2bbd9bc97b11e3a4",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "Revision: the new version shows what changed and its parent",
+   "expected": "contains \"challenge changed\"",
+   "actual": "found: \"… Only the wording of the challenge changed. Text: challenge changed Parent wo…\"",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "Read-only: the challenge of generation 1 is unchanged",
+   "expected": "contains \"Can you find a traffic volume where the shortcut really does help everyone?\"",
+   "actual": "found: \"…Challenge Can you find a traffic volume where the shortcut really does help everyone?…\"",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "After closing and reopening the browser: the library still lists generation 1",
+   "expected": "1",
+   "actual": "1",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "After reopening: it is the same version",
+   "expected": "lpv-128812d697081326",
+   "actual": "lpv-128812d697081326",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "After reopening: T_old is still 65",
+   "expected": "65",
+   "actual": "65",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "After reopening: T_new is still 80",
+   "expected": "80",
+   "actual": "80",
+   "pass": true
+  },
+  {
+   "role": "Alice (first author)",
+   "step": "After reopening: the earlier run records are still there",
+   "expected": "at least 1",
+   "actual": "4",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "Clean environment: the library is empty",
+   "expected": "1",
+   "actual": "1",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "Import Alice's file: passes the content check",
+   "expected": "ok",
+   "actual": "ok",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "After importing: the work opened is Alice's generation 1",
+   "expected": "lpv-128812d697081326",
+   "actual": "lpv-128812d697081326",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "N=2000: T_old",
+   "expected": "55",
+   "actual": "55",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "N=2000: T_new",
+   "expected": "40",
+   "actual": "40",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "N=2000: delta",
+   "expected": "-15",
+   "actual": "-15",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "Verdict C2 (textbook instance): conditions changed, direction reversed (not a refutation of the textbook)",
+   "expected": "changed-reversed",
+   "actual": "changed-reversed",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "Wording for C2: this run does not test the textbook sentence",
+   "expected": "contains \"This run does not test this sentence\"",
+   "actual": "found: \"…d · direction reversed — This run does not test this sentence: it only speaks about N = 4000 car…\"",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "Wording for C2: the direction reverses relative to the textbook baseline",
+   "expected": "contains \"reverses the direction\"",
+   "actual": "found: \"…ditions to N = 2000 cars reverses the direction: the new road makes everyone faste…\"",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "Verdict C1 (existence): does not hold here, which is not a refutation",
+   "expected": "not-here",
+   "actual": "not-here",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "Verdict C3 (Bob's new universal conjecture): N=2000 is a counterexample in the domain",
+   "expected": "counterexample",
+   "actual": "counterexample",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "Wording for C3",
+   "expected": "contains \"Counterexample in the domain\"",
+   "actual": "found: \"…Counterexample in the domain — N = 2000 cars is an allowed inpu…\"",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "The generated observation states the claim, the conditions and what was observed",
+   "expected": "contains \"at N = 2000 cars, observed T_old = 55 min, T_new = 40 min, delta = −15 min\"",
+   "actual": "found: \"…nutes.\" (This instance): at N = 2000 cars, observed T_old = 55 min, T_new = 40 min, delta = −15 min. Conditions changed · direction re…\"",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "Publish: a generation 2 version id is produced",
+   "expected": "lpv-… (different from generation 1)",
+   "actual": "lpv-c447ff28e9ba2153",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "Generation 2 opens with Bob's question",
+   "expected": "contains \"With traffic down to 2000 the shortcut really does help everyone\"",
+   "actual": "found: \"…T WORK · Observed result With traffic down to 2000 the shortcut really does help everyone; \"adding a road always makes it sl…\"",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "Generation 2 opens with the conditions he changed",
+   "expected": "contains \"Changed Total traffic (N) from 4000 to 2000 cars\"",
+   "actual": "found: \"…here. Conditions changed Changed Total traffic (N) from 4000 to 2000 cars Publisher's recorded result T_old …\"",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "Generation 2 opens with the parent work",
+   "expected": "contains \"generation 1 · Alice\"",
+   "actual": "found: \"… who gets home sooner?\", generation 1 · Alice Re-run independently Change a cond…\"",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "Generation 2: the explanation is marked as the author's conjecture",
+   "expected": "contains \"author's conjecture\"",
+   "actual": "found: \"…a = 15 min). Explanation author's conjecture With few cars both congestible roa…\"",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "After a refresh: the finding is still there, with its observation",
+   "expected": "contains \"at N = 2000 cars, observed\"",
+   "actual": "found: \"…nutes.\" (This instance): at N = 2000 cars, observed T_old = 55 min, T_new = 40 min, de…\"",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "Saved finding: the wording for the textbook example",
+   "expected": "contains \"Conditions changed · direction reversed\"",
+   "actual": "found: \"…tands: N = 4000 cars. C2 Conditions changed · direction reversed: This run does not test this sente…\"",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "Saved finding: the wording for the universal conjecture",
+   "expected": "contains \"Counterexample in the domain\"",
+   "actual": "found: \"…wer (delta = 15 min). C3 Counterexample in the domain: N = 2000 cars is an allowed input…\"",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "Lineage: the parent (generation 1) still has the baseline 4000",
+   "expected": "contains \"N = 4000\"",
+   "actual": "found: \"…N = 4000 cars…\"",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "Lineage: generation 2 has the baseline 2000",
+   "expected": "contains \"N = 2000\"",
+   "actual": "found: \"…N = 2000 cars…\"",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "Compare two versions: parameters",
+   "expected": "contains \"N (Total traffic): 4000 → 2000 cars\"",
+   "actual": "found: \"…eline conditions changed N (Total traffic): 4000 → 2000 cars Claims added Added claim C3 (For a…\"",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "Compare two versions: the reach of the claims (C3 added as a reader conjecture)",
+   "expected": "contains \"Added claim C3 (For all inputs in the domain; Reader conjecture; Bob)\"",
+   "actual": "found: \"…→ 2000 cars Claims added Added claim C3 (For all inputs in the domain; Reader conjecture; Bob): Across the whole adjustable domai…\"",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "Compare two versions: the program did not change",
+   "expected": "contains \"Formulas and program unchanged\"",
+   "actual": "found: \"…ssumptions unchanged (4) Formulas and program unchanged Formulas and program unchanged (8 …\"",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "Compare two versions: the assumptions did not change",
+   "expected": "contains \"Assumptions unchanged\"",
+   "actual": "found: \"…st expression: delta > 0 Assumptions unchanged Assumptions unchanged (4) Formulas…\"",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "After changing the display name: the byline of generation 2 is unchanged",
+   "expected": "Bob",
+   "actual": "Bob",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "Share: the file name shown on screen is the name of the downloaded file",
+   "expected": "add-a-road-to-the-city-who-gets-home.gen2.c447ff28.lpaper.json",
+   "actual": "add-a-road-to-the-city-who-gets-home.gen2.c447ff28.lpaper.json",
+   "pass": true
+  },
+  {
+   "role": "Bob (challenger)",
+   "step": "Share: the screen tells the recipient how to open the file",
+   "expected": "contains \"click \"Import a work file\" and choose this file\"",
+   "actual": "found: \"…browser. In the library, click \"Import a work file\" and choose this file. After importing they can see the …\"",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Clean environment: the library is empty",
+   "expected": "1",
+   "actual": "1",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Import only Bob's file: passes the content check",
+   "expected": "ok",
+   "actual": "ok",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Import report: both bylines are read from the file",
+   "expected": "contains \"generation 1 Alice → generation 2 Bob\"",
+   "actual": "found: \"…son Found 2 generations: generation 1 Alice → generation 2 Bob; 6 runs, 1 finding or question, 0 …\"",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "The work opened is Bob's generation 2",
+   "expected": "lpv-c447ff28e9ba2153",
+   "actual": "lpv-c447ff28e9ba2153",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "First thing shown: Bob's question",
+   "expected": "contains \"With traffic down to 2000 the shortcut really does help everyone\"",
+   "actual": "found: \"…T WORK · Observed result With traffic down to 2000 the shortcut really does help everyone; \"adding a road always makes it sl…\"",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "First thing shown: the conditions he changed",
+   "expected": "contains \"Changed Total traffic (N) from 4000 to 2000 cars\"",
+   "actual": "found: \"…here. Conditions changed Changed Total traffic (N) from 4000 to 2000 cars Publisher's recorded result T_old …\"",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "First thing shown: the parent work (Alice's generation 1)",
+   "expected": "contains \"generation 1 · Alice\"",
+   "actual": "found: \"… who gets home sooner?\", generation 1 · Alice Re-run independently Change a cond…\"",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Bob's result is labelled as the publisher's record",
+   "expected": "contains \"publisher's record\"",
+   "actual": "found: \"… 40 min, delta = −15 min publisher's record Click \"Re-run independently\" to ch…\"",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Origin note: not verified on this machine yet",
+   "expected": "contains \"have not been verified on this machine yet\"",
+   "actual": "found: \"… publisher's records and have not been verified on this machine yet. Click \"Re-run independently\" to r…\"",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Bylines: the original paper author",
+   "expected": "contains \"Original paper author Dietrich Braess\"",
+   "actual": "found: \"… What they did Reference Original paper author Dietrich Braess; translated by Anna Nagurney and T…\"",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Bylines: the work author Alice",
+   "expected": "contains \"Work author Alice (self-declared)\"",
+   "actual": "found: \"…Theory\" (2010) Source S2 Work author Alice (self-declared) Created the traffic experiment fro…\"",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Bylines: the branch author Bob and what he did",
+   "expected": "contains \"Branch author Bob (self-declared) Changed Total traffic (N) from 4000 to 2000 cars\"",
+   "actual": "found: \"…neration 1 lpv-128812d6… Branch author Bob (self-declared) Changed Total traffic (N) from 4000 to 2000 cars; published an observed result: \"Wi…\"",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Bob's explanation is marked as a conjecture and keeps an entry point for adding evidence later",
+   "expected": "contains \"This finding supplies evidence for the explanation of\"",
+   "actual": "found: \"…rsion is never modified. This finding supplies evidence for the explanation of \"With traffic down to 2000 the sho…\"",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "The evidence link can be removed again before publishing",
+   "expected": "0",
+   "actual": "0",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Independent re-run of generation 2: overall status",
+   "expected": "consistent",
+   "actual": "consistent",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Independent re-run: baseline T_old, publisher's record",
+   "expected": "55",
+   "actual": "55",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Independent re-run: baseline T_old, computed here just now",
+   "expected": "55",
+   "actual": "55",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Independent re-run: baseline T_new, publisher's record",
+   "expected": "40",
+   "actual": "40",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Independent re-run: baseline T_new, computed here just now",
+   "expected": "40",
+   "actual": "40",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Independent re-run: the registered tolerance",
+   "expected": "1e-9",
+   "actual": "1e-9",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "N=3000: T_old",
+   "expected": "60",
+   "actual": "60",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "N=3000: T_new",
+   "expected": "60",
+   "actual": "60",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "N=3000: delta",
+   "expected": "0",
+   "actual": "0",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Verdict C2: conditions changed, exact tie",
+   "expected": "changed-tie",
+   "actual": "changed-tie",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Verdict C3 (Bob's universal conjecture): a tie is a counterexample too",
+   "expected": "counterexample",
+   "actual": "counterexample",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Full enumeration: 40 points",
+   "expected": "contains \"40 points\"",
+   "actual": "found: \"… (step 100, 40 values)): 40 points. N = 100…2900: the new road makes …\"",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Full enumeration: below 3000 the road helps",
+   "expected": "contains \"N = 100…2900: the new road makes everyone faster (29 points)\"",
+   "actual": "found: \"… 40 values)): 40 points. N = 100…2900: the new road makes everyone faster (29 points); N = 3000: exact tie (1 point); N …\"",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Full enumeration: a tie at 3000",
+   "expected": "contains \"N = 3000: exact tie (1 point)\"",
+   "actual": "found: \"…yone faster (29 points); N = 3000: exact tie (1 point); N = 3100…4000: the new road makes…\"",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Full enumeration: above 3000 the road hurts",
+   "expected": "contains \"N = 3100…4000: the new road makes everyone slower (10 points)\"",
+   "actual": "found: \"…00: exact tie (1 point); N = 3100…4000: the new road makes everyone slower (10 points).…\"",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "The observation for a domain-wide conclusion carries the full enumeration",
+   "expected": "contains \"Full enumeration of the domain\"",
+   "actual": "found: \"…l inputs in the domain): Full enumeration of the domain (N: 100, 200, …, 4000 cars (step 1…\"",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Signed and published generation 3",
+   "expected": "lpv-… (different from both earlier generations)",
+   "actual": "lpv-34712fb23953e057",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Byline of generation 3",
+   "expected": "Carol",
+   "actual": "Carol",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Lineage of generation 3: three bylines",
+   "expected": "contains \"Gen 1 · Alice → Gen 2 · Bob → Gen 3 · Carol\"",
+   "actual": "found: \"…Gen 1 · Alice → Gen 2 · Bob → Gen 3 · Carol…\"",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Share: the file name shown on screen is the name of the downloaded file",
+   "expected": "add-a-road-to-the-city-who-gets-home.gen3.34712fb2.lpaper.json",
+   "actual": "add-a-road-to-the-city-who-gets-home.gen3.34712fb2.lpaper.json",
+   "pass": true
+  },
+  {
+   "role": "Carol (third person, blank environment)",
+   "step": "Share: the screen tells the recipient how to open the file",
+   "expected": "contains \"click \"Import a work file\" and choose this file\"",
+   "actual": "found: \"…browser. In the library, click \"Import a work file\" and choose this file. After importing they can see the …\"",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Clean environment: the library is empty",
+   "expected": "1",
+   "actual": "1",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Import Carol's file: passes the content check",
+   "expected": "ok",
+   "actual": "ok",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Import report: three bylines",
+   "expected": "contains \"generation 1 Alice → generation 2 Bob → generation 3 Carol\"",
+   "actual": "found: \"…son Found 3 generations: generation 1 Alice → generation 2 Bob → generation 3 Carol; 11 runs, 2 findings or questions,…\"",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "The work opened is Carol's generation 3",
+   "expected": "lpv-34712fb23953e057",
+   "actual": "lpv-34712fb23953e057",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Lineage, generation 1: byline",
+   "expected": "Alice",
+   "actual": "Alice",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Lineage, generation 1: the version id equals the id at the publishing end",
+   "expected": "lpv-128812d697081326",
+   "actual": "lpv-128812d697081326",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Lineage, generation 1: baseline conditions",
+   "expected": "contains \"N = 4000\"",
+   "actual": "found: \"…N = 4000 cars…\"",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Lineage, generation 2: byline",
+   "expected": "Bob",
+   "actual": "Bob",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Lineage, generation 2: the version id equals the id at the publishing end",
+   "expected": "lpv-c447ff28e9ba2153",
+   "actual": "lpv-c447ff28e9ba2153",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Lineage, generation 2: baseline conditions",
+   "expected": "contains \"N = 2000\"",
+   "actual": "found: \"…N = 2000 cars…\"",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Lineage, generation 3: byline",
+   "expected": "Carol",
+   "actual": "Carol",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Lineage, generation 3: the version id equals the id at the publishing end",
+   "expected": "lpv-34712fb23953e057",
+   "actual": "lpv-34712fb23953e057",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Lineage, generation 3: baseline conditions",
+   "expected": "contains \"N = 3000\"",
+   "actual": "found: \"…N = 3000 cars…\"",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Bylines: Alice's contribution can be read",
+   "expected": "contains \"Work author Alice (self-declared) Created the traffic experiment from the network in Chapter 8\"",
+   "actual": "found: \"…Theory\" (2010) Source S2 Work author Alice (self-declared) Created the traffic experiment from the network in Chapter 8 of the textbook; registered source…\"",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Bylines: Bob's contribution can be read",
+   "expected": "contains \"Branch author Bob (self-declared) Changed Total traffic (N) from 4000 to 2000 cars\"",
+   "actual": "found: \"…neration 1 lpv-128812d6… Branch author Bob (self-declared) Changed Total traffic (N) from 4000 to 2000 cars; published an observed result: \"Wi…\"",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Bylines: Carol's contribution can be read",
+   "expected": "contains \"Branch author Carol (self-declared) Changed Total traffic (N) from 2000 to 3000 cars\"",
+   "actual": "found: \"…neration 2 lpv-c447ff28… Branch author Carol (self-declared) Changed Total traffic (N) from 2000 to 3000 cars; published a conclusion about the …\"",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Bylines: Carol's verification of generation 2 came with the file",
+   "expected": "contains \"Verifier Carol (self-declared) Re-ran generation 2 independently: Re-run consistent\"",
+   "actual": "found: \"…neration 3 lpv-34712fb2… Verifier Carol (self-declared) Re-ran generation 2 independently: Re-run consistent (2026-11-17 11:59) Record vrf-29c9…\"",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Independent re-run of generation 3: overall status",
+   "expected": "consistent",
+   "actual": "consistent",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Independent re-run of generation 3: baseline T_old, record / recomputed",
+   "expected": "60/60",
+   "actual": "60/60",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Independent re-run of generation 3: baseline T_new, record / recomputed",
+   "expected": "60/60",
+   "actual": "60/60",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Independent re-run of generation 2 (with Carol's full enumeration made on it): overall status",
+   "expected": "consistent",
+   "actual": "consistent",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Carol's 40 enumeration points on generation 2 are recomputed one by one",
+   "expected": "contains \"40 in total, 40 match, 0 do not\"",
+   "actual": "found: \"…s carried with findings: 40 in total, 40 match, 0 do not. The comparison uses unrounded val…\"",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Independent re-run of generation 1 (with the earlier runs Bob left on it): overall status",
+   "expected": "consistent",
+   "actual": "consistent",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Generation 1: the earlier runs that came with the file are recomputed one by one",
+   "expected": "at least 1 earlier run",
+   "actual": "6 earlier runs",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "A question without a run is described as untested",
+   "expected": "contains \"It is untested\"",
+   "actual": "found: \"…ucible run attached yet. It is untested.…\"",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Generation 4 is a question-only branch",
+   "expected": "contains \"Untested question\"",
+   "actual": "found: \"…HED ON THE PARENT WORK · Untested question Would the turning point move if th…\"",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Generation 4 keeps the conditions of its parent",
+   "expected": "contains \"Kept the parent's conditions (N = 3000 cars)\"",
+   "actual": "found: \"…f 45? Conditions changed Kept the parent's conditions (N = 3000 cars) Claim addressed and observation Ab…\"",
+   "pass": true
+  },
+  {
+   "role": "Erin (fourth blank session)",
+   "step": "Generation 4: the lineage now has four bylines",
+   "expected": "contains \"Gen 3 · Carol → Gen 4 · Erin\"",
+   "actual": "found: \"… · Alice → Gen 2 · Bob → Gen 3 · Carol → Gen 4 · Erin…\"",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Clean environment: the library is empty",
+   "expected": "1",
+   "actual": "1",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Input 8000: says it is outside the domain",
+   "expected": "contains \"N = 8000 is outside the domain\"",
+   "actual": "found: \"…and no verdict is given. N = 8000 is outside the domain. This work only allows N to be 100…\"",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Input 8000: shows the allowed range",
+   "expected": "contains \"100, 200, …, 4000 cars (step 100, 40 values)\"",
+   "actual": "found: \"…work only allows N to be 100, 200, …, 4000 cars (step 100, 40 values).…\"",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Input 8000: no result value is shown",
+   "expected": "0",
+   "actual": "0",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Input 8000: no verdict for C2",
+   "expected": "out-of-domain",
+   "actual": "out-of-domain",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Input 8000: no verdict for C1",
+   "expected": "out-of-domain",
+   "actual": "out-of-domain",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Input 8000: the refused attempt is kept as a run record",
+   "expected": "contains \"N = 8000 is outside the domain\"",
+   "actual": "found: \"… cars outside the domain N = 8000 is outside the domain. This work only allows N to be 100…\"",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Damaged snapshot: import status",
+   "expected": "integrity-failed",
+   "actual": "integrity-failed",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Damaged snapshot: gives the reason",
+   "expected": "contains \"the content does not match its digest\"",
+   "actual": "found: \"…rd lpv-128812d697081326: the content does not match its digest. The file registers sha256-128812d…\"",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Damaged snapshot: nothing is imported",
+   "expected": "contains \"Nothing was imported\"",
+   "actual": "found: \"…or changed after export. Nothing was imported.…\"",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Damaged snapshot: no extra work appears in the library",
+   "expected": "1",
+   "actual": "1",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Unknown runner version: the file is self-consistent and can be imported for reading",
+   "expected": "ok",
+   "actual": "ok",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Unknown runner version: the import already says it cannot run",
+   "expected": "contains \"runner lp-expr v99 is not supported\"",
+   "actual": "found: \"…on lpv-b1c08a649d6ad737: runner lp-expr v99 is not supported (this program only executes lp-exp…\"",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Unknown runner version: the note at the top of the page",
+   "expected": "contains \"cannot be run or verified on this machine\"",
+   "actual": "found: \"…sion can be read, but it cannot be run or verified on this machine: runner lp-expr v99 is not support…\"",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Unknown runner version: status of the independent re-run",
+   "expected": "unsupported-runner",
+   "actual": "unsupported-runner",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Unknown runner version: headline of the re-run",
+   "expected": "Unsupported runner version",
+   "actual": "Unsupported runner version",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Unknown runner version: no value was computed",
+   "expected": "0",
+   "actual": "0",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Wrong recorded result: the file is self-consistent and passes the content check",
+   "expected": "ok",
+   "actual": "ok",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Wrong recorded result: it is a different version id (the content differs)",
+   "expected": "not lpv-128812d697081326",
+   "actual": "lpv-da4f33d9c6fcd64d",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Wrong recorded result: status of the independent re-run",
+   "expected": "mismatch",
+   "actual": "mismatch",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Wrong recorded result: headline of the re-run",
+   "expected": "Baseline does not reproduce",
+   "actual": "Baseline does not reproduce",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Wrong recorded result: T_new, publisher's record",
+   "expected": "70",
+   "actual": "70",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Wrong recorded result: T_new, computed here just now",
+   "expected": "80",
+   "actual": "80",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Wrong recorded result: the T_new item is judged a mismatch",
+   "expected": "false",
+   "actual": "false",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Wrong recorded result: T_old matches in both sets",
+   "expected": "65/65/true",
+   "actual": "65/65/true",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Wrong recorded result: the earlier success mark is not carried over",
+   "expected": "contains \"earlier \"success\" mark is not carried over\"",
+   "actual": "found: \"…by side. The publisher's earlier \"success\" mark is not carried over; what counts is this re-run on thi…\"",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Wrong recorded result: the top of the page goes by the re-run on this machine",
+   "expected": "contains \"Latest independent re-run on this machine: Re-run does not match\"",
+   "actual": "found: \"…son\" (2026-11-17 11:59). Latest independent re-run on this machine: Re-run does not match (2026-11-17 11:59, Inspector).…\"",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Trying again: still a mismatch",
+   "expected": "mismatch",
+   "actual": "mismatch",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Trying again: the failed record is kept, so there are two verification records",
+   "expected": "2",
+   "actual": "2",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Formula with code: the file is self-consistent and can be imported for reading",
+   "expected": "ok",
+   "actual": "ok",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Formula with code: the import already says it cannot be executed",
+   "expected": "contains \"the work content cannot be executed\"",
+   "actual": "found: \"…on lpv-97c86403095b39d0: the work content cannot be executed: Unrecognised character \"\"\". Only …\"",
+   "pass": true
+  },
+  {
+   "role": "Inspector (failure paths)",
+   "step": "Formula with code: status of the independent re-run",
+   "expected": "exec-error",
+   "actual": "exec-error",
+   "pass": true
+  },
+  {
+   "role": "Dave (second author, from blank)",
+   "step": "Clean environment: the library is empty",
+   "expected": "1",
+   "actual": "1",
+   "pass": true
+  },
+  {
+   "role": "Dave (second author, from blank)",
+   "step": "Studio: a blank draft uses the generic view (no dedicated route or view for this work)",
+   "expected": "generic",
+   "actual": "generic",
+   "pass": true
+  },
+  {
+   "role": "Dave (second author, from blank)",
+   "step": "Studio: a formula that uses an undefined variable is flagged under the formula field",
+   "expected": "contains \"Uses the variable \"q\", which is not defined yet\"",
+   "actual": "found: \"…Uses the variable \"q\", which is not defined yet (a formula can only use parameters…\"",
+   "pass": true
+  },
+  {
+   "role": "Dave (second author, from blank)",
+   "step": "Studio: a loop or code written into a formula is refused",
+   "expected": "contains \"Unrecognised character \"{\"\"",
+   "actual": "found: \"…Unrecognised character \"{\". Only restricted formulas are inte…\"",
+   "pass": true
+  },
+  {
+   "role": "Dave (second author, from blank)",
+   "step": "Studio: the only evidence type offered is model derivation (it cannot be labelled a hardware measurement)",
+   "expected": "Model derivation / deterministic computation",
+   "actual": "Model derivation / deterministic computation",
+   "pass": true
+  },
+  {
+   "role": "Dave (second author, from blank)",
+   "step": "Studio: the preview shows the opening question readers will see",
+   "expected": "contains \"If you give a program eight cores, does it run eight times faster?\"",
+   "actual": "found: \"…If you give a program eight cores, does it run eight times faster? Split the work of a program into t…\"",
+   "pass": true
+  },
+  {
+   "role": "Dave (second author, from blank)",
+   "step": "Studio: the preview shows the guess options",
+   "expected": "contains \"less than 8 times\"",
+   "actual": "found: \"…8 cores? exactly 8 times less than 8 times more than 8 times Skip the guess, …\"",
+   "pass": true
+  },
+  {
+   "role": "Dave (second author, from blank)",
+   "step": "Studio: the baseline and the two checkpoints reproduce on this machine",
+   "expected": "consistent",
+   "actual": "consistent",
+   "pass": true
+  },
+  {
+   "role": "Dave (second author, from blank)",
+   "step": "Publish: a stable version id is produced",
+   "expected": "lpv- plus 16 hex digits",
+   "actual": "lpv-838a76211468b221",
+   "pass": true
+  },
+  {
+   "role": "Dave (second author, from blank)",
+   "step": "The reader page uses the generic route #/v/<version>",
+   "expected": "#/v/lpv-838a76211468b221",
+   "actual": "#/v/lpv-838a76211468b221",
+   "pass": true
+  },
+  {
+   "role": "Dave (second author, from blank)",
+   "step": "s=0, p=8: S",
+   "expected": "8",
+   "actual": "8",
+   "pass": true
+  },
+  {
+   "role": "Dave (second author, from blank)",
+   "step": "The result table carries the unit",
+   "expected": "contains \"×\"",
+   "actual": "found: \"…ounded value S Speedup 8 × 8…\"",
+   "pass": true
+  },
+  {
+   "role": "Dave (second author, from blank)",
+   "step": "s=0.25, p=4: |S − 16/7| ≤ 1e-9",
+   "expected": "2.2857142857142856",
+   "actual": "2.2857142857142856 (difference 0)",
+   "pass": true
+  },
+  {
+   "role": "Dave (second author, from blank)",
+   "step": "s=0.25, p=8: |S − 32/11| ≤ 1e-9",
+   "expected": "2.909090909090909",
+   "actual": "2.909090909090909 (difference 0)",
+   "pass": true
+  },
+  {
+   "role": "Dave (second author, from blank)",
+   "step": "Verdict C2 (for all inputs): holds here, which is not a proof",
+   "expected": "holds-here",
+   "actual": "holds-here",
+   "pass": true
+  },
+  {
+   "role": "Dave (second author, from blank)",
+   "step": "Verdict C1 (the instance s=0, p=8): conditions changed, the sentence is not tested",
+   "expected": "changed",
+   "actual": "changed",
+   "pass": true
+  },
+  {
+   "role": "Dave (second author, from blank)",
+   "step": "Processors set to 3.5: refused by the whole-number constraint",
+   "expected": "contains \"p = 3.5 is not a whole number\"",
+   "actual": "found: \"…and no verdict is given. p = 3.5 is not a whole number. This work only allows p to be any…\"",
+   "pass": true
+  },
+  {
+   "role": "Dave (second author, from blank)",
+   "step": "Share: the file name shown on screen is the name of the downloaded file",
+   "expected": "give-a-program-eight-cores-is-it-eight.gen1.838a7621.lpaper.json",
+   "actual": "give-a-program-eight-cores-is-it-eight.gen1.838a7621.lpaper.json",
+   "pass": true
+  },
+  {
+   "role": "Dave (second author, from blank)",
+   "step": "Share: the screen tells the recipient how to open the file",
+   "expected": "contains \"click \"Import a work file\" and choose this file\"",
+   "actual": "found: \"…browser. In the library, click \"Import a work file\" and choose this file. After importing they can see the …\"",
+   "pass": true
+  },
+  {
+   "role": "Frank (clean environment, recomputes Dave's work)",
+   "step": "Clean environment: the library is empty",
+   "expected": "1",
+   "actual": "1",
+   "pass": true
+  },
+  {
+   "role": "Frank (clean environment, recomputes Dave's work)",
+   "step": "Import Dave's file: passes the content check",
+   "expected": "ok",
+   "actual": "ok",
+   "pass": true
+  },
+  {
+   "role": "Frank (clean environment, recomputes Dave's work)",
+   "step": "The work opened is the version Dave published",
+   "expected": "lpv-838a76211468b221",
+   "actual": "lpv-838a76211468b221",
+   "pass": true
+  },
+  {
+   "role": "Frank (clean environment, recomputes Dave's work)",
+   "step": "Independent re-run: overall status",
+   "expected": "consistent",
+   "actual": "consistent",
+   "pass": true
+  },
+  {
+   "role": "Frank (clean environment, recomputes Dave's work)",
+   "step": "Recompute baseline (s = 0, p = 8): recorded value 8, tolerance 1e-9",
+   "expected": "|computed here − 8| ≤ 1e-9, judged a match",
+   "actual": "computed here 8, difference 0, judged a match",
+   "pass": true
+  },
+  {
+   "role": "Frank (clean environment, recomputes Dave's work)",
+   "step": "Recompute K1 (s = 0.25, p = 4): recorded value 2.2857142857142856, tolerance 1e-9",
+   "expected": "|computed here − 16/7| ≤ 1e-9, judged a match",
+   "actual": "computed here 2.2857142857142856, difference 0, judged a match",
+   "pass": true
+  },
+  {
+   "role": "Frank (clean environment, recomputes Dave's work)",
+   "step": "Recompute K2 (s = 0.25, p = 8): recorded value 2.909090909090909, tolerance 1e-9",
+   "expected": "|computed here − 32/11| ≤ 1e-9, judged a match",
+   "actual": "computed here 2.909090909090909, difference 0, judged a match",
+   "pass": true
+  },
+  {
+   "role": "Frank (clean environment, recomputes Dave's work)",
+   "step": "Bylines: the author of the original research",
+   "expected": "contains \"Original paper author Gene M. Amdahl\"",
+   "actual": "found: \"… What they did Reference Original paper author Gene M. Amdahl Stated the original result: Validi…\"",
+   "pass": true
+  },
+  {
+   "role": "Frank (clean environment, recomputes Dave's work)",
+   "step": "Bylines: the origin of the tutorial formula is listed separately",
+   "expected": "contains \"Textbook or tutorial author Lawrence Livermore National Laboratory\"",
+   "actual": "found: \"…ilities (1967) Source S1 Textbook or tutorial author Lawrence Livermore National Laboratory (LLNL) Gave the example or formula…\"",
+   "pass": true
+  },
+  {
+   "role": "Frank (clean environment, recomputes Dave's work)",
+   "step": "Bylines: the work author Dave",
+   "expected": "contains \"Work author Dave (self-declared)\"",
+   "actual": "found: \"…November 2026) Source S2 Work author Dave (self-declared) Entered the idealised Amdahl formu…\"",
+   "pass": true
+  },
+  {
+   "role": "Frank (clean environment, recomputes Dave's work)",
+   "step": "Source S1 says plainly that it carries no original wording",
+   "expected": "contains \"This source carries no original wording with the work\"",
+   "actual": "found: \"…rence, 1967, pp. 483–485 This source carries no original wording with the work. This work carries no original wor…\"",
+   "pass": true
+  },
+  {
+   "role": "Teacher (review desk)",
+   "step": "Clean environment: the library is empty",
+   "expected": "1",
+   "actual": "1",
+   "pass": true
+  },
+  {
+   "role": "Teacher (review desk)",
+   "step": "Review desk: the assignment version is Alice's generation 1",
+   "expected": "lpv-128812d697081326",
+   "actual": "lpv-128812d697081326",
+   "pass": true
+  },
+  {
+   "role": "Teacher (review desk)",
+   "step": "Five files taken in at once: branches based on this version",
+   "expected": "3",
+   "actual": "3",
+   "pass": true
+  },
+  {
+   "role": "Teacher (review desk)",
+   "step": "Branches whose re-run is consistent (Bob, Grace)",
+   "expected": "2",
+   "actual": "2",
+   "pass": true
+  },
+  {
+   "role": "Teacher (review desk)",
+   "step": "Branches whose re-run does not match (Heidi recorded a wrong result)",
+   "expected": "1",
+   "actual": "1",
+   "pass": true
+  },
+  {
+   "role": "Teacher (review desk)",
+   "step": "Files in the batch that failed the content check (the damaged file)",
+   "expected": "1",
+   "actual": "1",
+   "pass": true
+  },
+  {
+   "role": "Teacher (review desk)",
+   "step": "Files in the batch not based on this version (the Amdahl work)",
+   "expected": "1",
+   "actual": "1",
+   "pass": true
+  },
+  {
+   "role": "Teacher (review desk)",
+   "step": "Bob: re-run on this machine",
+   "expected": "consistent",
+   "actual": "consistent",
+   "pass": true
+  },
+  {
+   "role": "Teacher (review desk)",
+   "step": "Grace: re-run on this machine",
+   "expected": "consistent",
+   "actual": "consistent",
+   "pass": true
+  },
+  {
+   "role": "Teacher (review desk)",
+   "step": "Heidi: re-run on this machine (the success mark in the student's file is not carried over)",
+   "expected": "mismatch",
+   "actual": "mismatch",
+   "pass": true
+  },
+  {
+   "role": "Teacher (review desk)",
+   "step": "Heidi: conclusion of the re-run",
+   "expected": "contains \"Baseline does not reproduce\"",
+   "actual": "found: \"…s the assignment version Baseline does not reproduce 2026-11-17 11:59 Open…\"",
+   "pass": true
+  },
+  {
+   "role": "Teacher (review desk)",
+   "step": "Bob: the table shows the conditions he changed",
+   "expected": "contains \"Changed Total traffic (N) from 4000 to 2000 cars\"",
+   "actual": "found: \"…Bob 2 Changed Total traffic (N) from 4000 to 2000 cars With traffic down to 2000 the shor…\"",
+   "pass": true
+  },
+  {
+   "role": "Teacher (review desk)",
+   "step": "\"Re-run all again\": the three branches are recomputed and Heidi is still a mismatch",
+   "expected": "consistent/consistent/mismatch",
+   "actual": "consistent/consistent/mismatch",
+   "pass": true
+  },
+  {
+   "role": "Teacher (review desk)",
+   "step": "Class summary CSV: a header plus 3 student rows",
+   "expected": "4 lines",
+   "actual": "4 lines",
+   "pass": true
+  },
+  {
+   "role": "Teacher (review desk)",
+   "step": "Class summary CSV: contains Heidi's mismatch",
+   "expected": "contains \"Baseline does not reproduce\"",
+   "actual": "found: \"…, T_back = 70 min\",\"no\",\"Baseline does not reproduce\",\"2026-11-17 11:59\",\"student-heidi…\"",
+   "pass": true
+  }
+ ]
+}

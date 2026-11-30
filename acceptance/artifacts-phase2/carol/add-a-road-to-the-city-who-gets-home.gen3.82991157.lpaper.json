@@ -1,0 +1,3016 @@
+{
+ "format": "living-paper/package",
+ "formatVersion": 1,
+ "head": "lpv-82991157770eadb1",
+ "exportedAt": "2026-11-16T12:03:39.031Z",
+ "exportedBy": {
+  "name": "Carol",
+  "selfDeclared": true
+ },
+ "note": "Digests are only consistency checks (is the file complete, do references match). They do not prove who the author is.",
+ "manifestDigest": "sha256-137967c0bd54cb0b76086c37718711add976b13d3eb0d85640a8a3ee8ee6e020",
+ "records": [
+  {
+   "type": "version",
+   "id": "lpv-29192a9c2c69e408",
+   "digest": "sha256-29192a9c2c69e4086e52126d2124092eef8cdd33e52a2f8dbf6e4c112538f476",
+   "body": {
+    "kind": "living-paper/version",
+    "formatVersion": 1,
+    "workId": "work-6a9e7c9b96fd4195",
+    "parentId": null,
+    "generation": 1,
+    "publishedAt": "2026-11-16T12:03:15.677Z",
+    "publisher": {
+     "name": "Alice",
+     "selfDeclared": true
+    },
+    "role": "author",
+    "contribution": "Created the traffic experiment from the network in Chapter 8 of the textbook; registered sources, assumptions, formulas and four teaching-variant checkpoints; published generation 1.",
+    "change": null,
+    "branch": null,
+    "spec": {
+     "title": "Add a road to the city: who gets home sooner?",
+     "question": "If you could build this road for free, would everyone get home faster?",
+     "intro": "Every morning 4,000 cars drive from A (the suburbs) to B (downtown). There are two routes: the upper route through C, or the lower route through D. You can now open a shortcut between C and D that takes no time at all.",
+     "view": "braess-network",
+     "sources": [
+      {
+       "id": "S1",
+       "kind": "original-research",
+       "title": "On a Paradox of Traffic Planning (English translation of \"Über ein Paradoxon aus der Verkehrsplanung\")",
+       "authors": "Dietrich Braess; translated by Anna Nagurney and Tina Wakolbinger",
+       "year": "1968 (German original) / 2005 (translation)",
+       "url": "https://doi.org/10.1287/trsc.1050.0127",
+       "locator": "Abstract of the translation; Transportation Science 39(4), pp. 446–450",
+       "excerpt": "may cause a redistribution of the traffic that results in longer individual running times",
+       "excerptNote": "Only one short phrase from the abstract is carried. The full text belongs to the publisher; follow the link to read it."
+      },
+      {
+       "id": "S2",
+       "kind": "worked-example",
+       "title": "Networks, Crowds, and Markets: Reasoning about a Highly Connected World, Chapter 8, \"Modeling Network Traffic using Game Theory\"",
+       "authors": "David Easley and Jon Kleinberg",
+       "year": "2010",
+       "url": "https://www.cs.cornell.edu/home/kleinber/networks-book/networks-book-ch08.pdf",
+       "locator": "§8.1–8.2; Figure 8.1 (p. 230) and Figure 8.2 (p. 232)",
+       "excerpt": "the travel time at equilibrium is now 80 minutes",
+       "excerptNote": "The excerpt is from the caption of Figure 8.2 (p. 232). The 65 minutes without the shortcut is in the caption of Figure 8.1 (p. 230). Only the necessary excerpt is carried; the full chapter is in the preprint the authors publish at the link."
+      },
+      {
+       "id": "S3",
+       "kind": "teaching-variant",
+       "title": "Teaching variants of this work: traffic volumes other than 4,000",
+       "authors": "The work author (recomputed with the network and route-choice assumptions of S2)",
+       "year": "",
+       "url": "",
+       "locator": "Not in the textbook; every value can be recomputed inside this work",
+       "excerpt": "",
+       "excerptNote": "The textbook only works out the case of 4,000 cars. Travel times at other volumes are recomputed here with the same model, and the work author is responsible for them."
+      }
+     ],
+     "assumptions": [
+      {
+       "id": "A1",
+       "text": "Network: there are two routes from A to B, A→C→B and A→D→B. A→C and D→B are congestible roads that take x/100 minutes when x cars use them. C→B and A→D do not depend on traffic and always take 45 minutes."
+      },
+      {
+       "id": "A2",
+       "text": "Shortcut: once open, it adds a one-way road C→D that takes 0 minutes regardless of traffic."
+      },
+      {
+       "id": "A3",
+       "text": "Route choice: every driver picks the route that is fastest for themselves. What is compared is the travel time at equilibrium, when no one can get there sooner by switching route alone."
+      },
+      {
+       "id": "A4",
+       "text": "Domain: the total traffic N is 100, 200, …, 4000 cars. In this range a congestible road takes at most 40 minutes even if it carries all the traffic, which is less than the 45 minutes of a fixed road, so once the shortcut is open everyone drives A→C→D→B."
+      }
+     ],
+     "parameters": [
+      {
+       "name": "N",
+       "label": "Total traffic",
+       "unit": "cars",
+       "kind": "integer",
+       "min": 100,
+       "max": 4000,
+       "step": 100,
+       "baseline": 4000,
+       "assumptionIds": [
+        "A4"
+       ],
+       "note": "Number of cars driving from A to B in the morning rush."
+      }
+     ],
+     "outputs": [
+      {
+       "name": "x_old",
+       "label": "No shortcut: cars on each congestible road",
+       "unit": "cars",
+       "expr": "N/2",
+       "assumptionIds": [
+        "A1",
+        "A3"
+       ],
+       "note": "The two routes are symmetric, so at equilibrium half the cars take each.",
+       "primary": false
+      },
+      {
+       "name": "c_old",
+       "label": "No shortcut: time on a congestible road",
+       "unit": "min",
+       "expr": "x_old/100",
+       "assumptionIds": [
+        "A1"
+       ],
+       "note": "",
+       "primary": false
+      },
+      {
+       "name": "T_old",
+       "label": "No shortcut: travel time per driver",
+       "unit": "min",
+       "expr": "c_old + 45",
+       "assumptionIds": [
+        "A1",
+        "A3"
+       ],
+       "note": "One congestible road plus one fixed road. Equivalent to 45 + N/200.",
+       "primary": true
+      },
+      {
+       "name": "x_new",
+       "label": "Shortcut open: cars on each congestible road",
+       "unit": "cars",
+       "expr": "N",
+       "assumptionIds": [
+        "A2",
+        "A3",
+        "A4"
+       ],
+       "note": "Everyone drives A→C→D→B, so both congestible roads carry all the traffic.",
+       "primary": false
+      },
+      {
+       "name": "c_new",
+       "label": "Shortcut open: time on a congestible road",
+       "unit": "min",
+       "expr": "x_new/100",
+       "assumptionIds": [
+        "A1"
+       ],
+       "note": "",
+       "primary": false
+      },
+      {
+       "name": "T_new",
+       "label": "Shortcut open: travel time per driver",
+       "unit": "min",
+       "expr": "c_new + 0 + c_new",
+       "assumptionIds": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+       ],
+       "note": "Two congestible roads plus the shortcut that takes 0 minutes. Equivalent to 2N/100.",
+       "primary": true
+      },
+      {
+       "name": "delta",
+       "label": "Change after adding the road (new − old)",
+       "unit": "min",
+       "expr": "T_new - T_old",
+       "assumptionIds": [],
+       "note": "A positive value means slower. Equivalent to 3N/200 − 45.",
+       "primary": true
+      },
+      {
+       "name": "T_back",
+       "label": "Shortcut open: time for one driver who switches back to an old route",
+       "unit": "min",
+       "expr": "c_new + 45",
+       "assumptionIds": [
+        "A1",
+        "A3"
+       ],
+       "note": "Equilibrium check: this is never less than T_new, so no one wants to switch back alone.",
+       "primary": false
+      }
+     ],
+     "comparison": {
+      "output": "delta",
+      "positive": "the new road makes everyone slower",
+      "negative": "the new road makes everyone faster",
+      "zero": "exact tie"
+     },
+     "claims": [
+      {
+       "id": "C1",
+       "quantifier": "exists",
+       "predicate": "delta > 0",
+       "provenance": "source",
+       "text": "In a road network where every driver picks their own fastest route, extending the network can make the travel time longer for everyone.",
+       "scope": "The paper speaks about road networks in general and gives an example with different numbers. This work only tests \"there is such a case\" inside the four-node textbook network, for N from 100 to 4000.",
+       "author": "Dietrich Braess",
+       "sourceId": "S1",
+       "quote": "may cause a redistribution of the traffic that results in longer individual running times",
+       "locator": "Abstract of the translation",
+       "at": null,
+       "expected": null,
+       "expectedText": null
+      },
+      {
+       "id": "C2",
+       "quantifier": "instance",
+       "predicate": "delta > 0",
+       "provenance": "source",
+       "text": "Textbook example: with 4,000 cars, opening the shortcut changes the equilibrium travel time of every driver from 65 minutes to 80 minutes.",
+       "scope": "Only this one example: N = 4000.",
+       "author": "David Easley and Jon Kleinberg",
+       "sourceId": "S2",
+       "quote": "the travel time at equilibrium is now 80 minutes",
+       "locator": "Caption of Figure 8.2, p. 232; the 65 minutes is in the caption of Figure 8.1, p. 230",
+       "at": {
+        "N": 4000
+       },
+       "expectedText": {
+        "T_old": "65",
+        "T_new": "80"
+       },
+       "expected": {
+        "T_old": 65,
+        "T_new": 80
+       }
+      }
+     ],
+     "baseline": {
+      "evidenceType": "model-derivation",
+      "expectedText": {
+       "T_old": "65",
+       "T_new": "80",
+       "delta": "15"
+      },
+      "expected": {
+       "T_old": 65,
+       "T_new": 80,
+       "delta": 15
+      }
+     },
+     "checkpoints": [
+      {
+       "id": "K1",
+       "label": "just above the turning point",
+       "sourceId": "S3",
+       "inputs": {
+        "N": 3100
+       },
+       "expectedText": {
+        "T_old": "60.5",
+        "T_new": "62",
+        "delta": "1.5"
+       },
+       "expected": {
+        "T_old": 60.5,
+        "T_new": 62,
+        "delta": 1.5
+       }
+      },
+      {
+       "id": "K2",
+       "label": "tie",
+       "sourceId": "S3",
+       "inputs": {
+        "N": 3000
+       },
+       "expectedText": {
+        "T_old": "60",
+        "T_new": "60",
+        "delta": "0"
+       },
+       "expected": {
+        "T_old": 60,
+        "T_new": 60,
+        "delta": 0
+       }
+      },
+      {
+       "id": "K3",
+       "label": "just below the turning point",
+       "sourceId": "S3",
+       "inputs": {
+        "N": 2900
+       },
+       "expectedText": {
+        "T_old": "59.5",
+        "T_new": "58",
+        "delta": "-1.5"
+       },
+       "expected": {
+        "T_old": 59.5,
+        "T_new": 58,
+        "delta": -1.5
+       }
+      },
+      {
+       "id": "K4",
+       "label": "the road helps",
+       "sourceId": "S3",
+       "inputs": {
+        "N": 2000
+       },
+       "expectedText": {
+        "T_old": "55",
+        "T_new": "40",
+        "delta": "-15"
+       },
+       "expected": {
+        "T_old": 55,
+        "T_new": 40,
+        "delta": -15
+       }
+      }
+     ],
+     "tolerance": {
+      "abs": 1e-9
+     },
+     "challenge": {
+      "prompt": "Can you find a traffic volume where the shortcut really does help everyone?",
+      "guessPrompt": "Take a guess. Once the shortcut opens, each of these 4,000 drivers will…",
+      "guessOptions": [
+       {
+        "label": "get home sooner",
+        "when": "delta < 0"
+       },
+       {
+        "label": "see no difference",
+        "when": "delta == 0"
+       },
+       {
+        "label": "get home later",
+        "when": "delta > 0"
+       }
+      ]
+     },
+     "derivation": "1. No shortcut. The two routes are symmetric, so at equilibrium N/2 cars take each, and every driver needs T_old = (N/2)/100 + 45 = 45 + N/200.\n2. Shortcut open. As long as N ≤ 4000, a congestible road takes N/100 ≤ 40 minutes even with all the traffic on it, which is less than the 45 minutes of a fixed road. So whatever the others do, driving A→C, taking the shortcut to D and then D→B is always faster for you. Everyone drives A→C→D→B, and T_new = N/100 + 0 + N/100 = 2N/100.\n3. The difference is delta = T_new − T_old = 3N/200 − 45. Solving delta = 0 gives N = 3000: below 3000 the new road makes everyone faster, at 3000 it is a tie, and above 3000 it makes everyone slower.",
+     "license": "The existence result is due to Dietrich Braess. The network and the 4,000-car example come from Chapter 8 of the textbook by Easley and Kleinberg (the preprint the authors publish). This work carries only the necessary short excerpts and locators and does not redistribute the sources. The text, parameters and formulas of this work itself may be adapted with attribution: keep the sources and the byline of every generation.",
+     "runner": {
+      "language": "lp-expr",
+      "version": 1
+     }
+    }
+   }
+  },
+  {
+   "type": "version",
+   "id": "lpv-f706e3a60df94aab",
+   "digest": "sha256-f706e3a60df94aab2235d04ca7720d79469209946b4d6d92bfe30adf402e50e9",
+   "body": {
+    "kind": "living-paper/version",
+    "formatVersion": 1,
+    "workId": "work-6a9e7c9b96fd4195",
+    "parentId": "lpv-29192a9c2c69e408",
+    "generation": 2,
+    "publishedAt": "2026-11-16T12:03:31.673Z",
+    "publisher": {
+     "name": "Bob",
+     "selfDeclared": true
+    },
+    "role": "brancher",
+    "contribution": "Changed Total traffic (N) from 4000 to 2000 cars; published an observed result: \"With traffic down to 2000 the shortcut really does help everyone; \"adding a road always makes it slower\" fails here.\"; proposed conjecture C3.",
+    "change": {
+     "note": "With traffic down to 2000 the shortcut really does help everyone; \"adding a road always makes it slower\" fails here.",
+     "items": [
+      {
+       "section": "Baseline conditions",
+       "kind": "changed",
+       "text": "N (Total traffic): 4000 → 2000 cars"
+      },
+      {
+       "section": "Claims",
+       "kind": "added",
+       "text": "Added claim C3 (For all inputs in the domain; Reader conjecture; Bob): Across the whole adjustable domain of this model, adding the road always makes everyone strictly slower. Test expression: delta > 0"
+      },
+      {
+       "section": "Assumptions",
+       "kind": "same",
+       "text": "Assumptions unchanged (4)"
+      },
+      {
+       "section": "Formulas and program",
+       "kind": "same",
+       "text": "Formulas and program unchanged (8 expressions identical, runner lp-expr v1)"
+      },
+      {
+       "section": "Registered results",
+       "kind": "changed",
+       "text": "Baseline expected values: T_old = 65, T_new = 80, delta = 15 → x_old = 1000, c_old = 10, T_old = 55, x_new = 2000, c_new = 20, T_new = 40, delta = −15, T_back = 65"
+      },
+      {
+       "section": "Sources",
+       "kind": "same",
+       "text": "Sources unchanged (3)"
+      }
+     ]
+    },
+    "branch": {
+     "type": "observation",
+     "statement": "With traffic down to 2000 the shortcut really does help everyone; \"adding a road always makes it slower\" fails here.",
+     "findingId": "fnd-d5c691b45d5213df",
+     "claimId": "C2",
+     "fromInputs": {
+      "N": 4000
+     },
+     "toInputs": {
+      "N": 2000
+     }
+    },
+    "spec": {
+     "title": "Add a road to the city: who gets home sooner?",
+     "question": "If you could build this road for free, would everyone get home faster?",
+     "intro": "Every morning 4,000 cars drive from A (the suburbs) to B (downtown). There are two routes: the upper route through C, or the lower route through D. You can now open a shortcut between C and D that takes no time at all.",
+     "view": "braess-network",
+     "sources": [
+      {
+       "id": "S1",
+       "kind": "original-research",
+       "title": "On a Paradox of Traffic Planning (English translation of \"Über ein Paradoxon aus der Verkehrsplanung\")",
+       "authors": "Dietrich Braess; translated by Anna Nagurney and Tina Wakolbinger",
+       "year": "1968 (German original) / 2005 (translation)",
+       "url": "https://doi.org/10.1287/trsc.1050.0127",
+       "locator": "Abstract of the translation; Transportation Science 39(4), pp. 446–450",
+       "excerpt": "may cause a redistribution of the traffic that results in longer individual running times",
+       "excerptNote": "Only one short phrase from the abstract is carried. The full text belongs to the publisher; follow the link to read it."
+      },
+      {
+       "id": "S2",
+       "kind": "worked-example",
+       "title": "Networks, Crowds, and Markets: Reasoning about a Highly Connected World, Chapter 8, \"Modeling Network Traffic using Game Theory\"",
+       "authors": "David Easley and Jon Kleinberg",
+       "year": "2010",
+       "url": "https://www.cs.cornell.edu/home/kleinber/networks-book/networks-book-ch08.pdf",
+       "locator": "§8.1–8.2; Figure 8.1 (p. 230) and Figure 8.2 (p. 232)",
+       "excerpt": "the travel time at equilibrium is now 80 minutes",
+       "excerptNote": "The excerpt is from the caption of Figure 8.2 (p. 232). The 65 minutes without the shortcut is in the caption of Figure 8.1 (p. 230). Only the necessary excerpt is carried; the full chapter is in the preprint the authors publish at the link."
+      },
+      {
+       "id": "S3",
+       "kind": "teaching-variant",
+       "title": "Teaching variants of this work: traffic volumes other than 4,000",
+       "authors": "The work author (recomputed with the network and route-choice assumptions of S2)",
+       "year": "",
+       "url": "",
+       "locator": "Not in the textbook; every value can be recomputed inside this work",
+       "excerpt": "",
+       "excerptNote": "The textbook only works out the case of 4,000 cars. Travel times at other volumes are recomputed here with the same model, and the work author is responsible for them."
+      }
+     ],
+     "assumptions": [
+      {
+       "id": "A1",
+       "text": "Network: there are two routes from A to B, A→C→B and A→D→B. A→C and D→B are congestible roads that take x/100 minutes when x cars use them. C→B and A→D do not depend on traffic and always take 45 minutes."
+      },
+      {
+       "id": "A2",
+       "text": "Shortcut: once open, it adds a one-way road C→D that takes 0 minutes regardless of traffic."
+      },
+      {
+       "id": "A3",
+       "text": "Route choice: every driver picks the route that is fastest for themselves. What is compared is the travel time at equilibrium, when no one can get there sooner by switching route alone."
+      },
+      {
+       "id": "A4",
+       "text": "Domain: the total traffic N is 100, 200, …, 4000 cars. In this range a congestible road takes at most 40 minutes even if it carries all the traffic, which is less than the 45 minutes of a fixed road, so once the shortcut is open everyone drives A→C→D→B."
+      }
+     ],
+     "parameters": [
+      {
+       "name": "N",
+       "label": "Total traffic",
+       "unit": "cars",
+       "kind": "integer",
+       "min": 100,
+       "max": 4000,
+       "step": 100,
+       "baseline": 2000,
+       "assumptionIds": [
+        "A4"
+       ],
+       "note": "Number of cars driving from A to B in the morning rush."
+      }
+     ],
+     "outputs": [
+      {
+       "name": "x_old",
+       "label": "No shortcut: cars on each congestible road",
+       "unit": "cars",
+       "expr": "N/2",
+       "assumptionIds": [
+        "A1",
+        "A3"
+       ],
+       "note": "The two routes are symmetric, so at equilibrium half the cars take each.",
+       "primary": false
+      },
+      {
+       "name": "c_old",
+       "label": "No shortcut: time on a congestible road",
+       "unit": "min",
+       "expr": "x_old/100",
+       "assumptionIds": [
+        "A1"
+       ],
+       "note": "",
+       "primary": false
+      },
+      {
+       "name": "T_old",
+       "label": "No shortcut: travel time per driver",
+       "unit": "min",
+       "expr": "c_old + 45",
+       "assumptionIds": [
+        "A1",
+        "A3"
+       ],
+       "note": "One congestible road plus one fixed road. Equivalent to 45 + N/200.",
+       "primary": true
+      },
+      {
+       "name": "x_new",
+       "label": "Shortcut open: cars on each congestible road",
+       "unit": "cars",
+       "expr": "N",
+       "assumptionIds": [
+        "A2",
+        "A3",
+        "A4"
+       ],
+       "note": "Everyone drives A→C→D→B, so both congestible roads carry all the traffic.",
+       "primary": false
+      },
+      {
+       "name": "c_new",
+       "label": "Shortcut open: time on a congestible road",
+       "unit": "min",
+       "expr": "x_new/100",
+       "assumptionIds": [
+        "A1"
+       ],
+       "note": "",
+       "primary": false
+      },
+      {
+       "name": "T_new",
+       "label": "Shortcut open: travel time per driver",
+       "unit": "min",
+       "expr": "c_new + 0 + c_new",
+       "assumptionIds": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+       ],
+       "note": "Two congestible roads plus the shortcut that takes 0 minutes. Equivalent to 2N/100.",
+       "primary": true
+      },
+      {
+       "name": "delta",
+       "label": "Change after adding the road (new − old)",
+       "unit": "min",
+       "expr": "T_new - T_old",
+       "assumptionIds": [],
+       "note": "A positive value means slower. Equivalent to 3N/200 − 45.",
+       "primary": true
+      },
+      {
+       "name": "T_back",
+       "label": "Shortcut open: time for one driver who switches back to an old route",
+       "unit": "min",
+       "expr": "c_new + 45",
+       "assumptionIds": [
+        "A1",
+        "A3"
+       ],
+       "note": "Equilibrium check: this is never less than T_new, so no one wants to switch back alone.",
+       "primary": false
+      }
+     ],
+     "comparison": {
+      "output": "delta",
+      "positive": "the new road makes everyone slower",
+      "negative": "the new road makes everyone faster",
+      "zero": "exact tie"
+     },
+     "claims": [
+      {
+       "id": "C1",
+       "quantifier": "exists",
+       "predicate": "delta > 0",
+       "provenance": "source",
+       "text": "In a road network where every driver picks their own fastest route, extending the network can make the travel time longer for everyone.",
+       "scope": "The paper speaks about road networks in general and gives an example with different numbers. This work only tests \"there is such a case\" inside the four-node textbook network, for N from 100 to 4000.",
+       "author": "Dietrich Braess",
+       "sourceId": "S1",
+       "quote": "may cause a redistribution of the traffic that results in longer individual running times",
+       "locator": "Abstract of the translation",
+       "at": null,
+       "expected": null,
+       "expectedText": null
+      },
+      {
+       "id": "C2",
+       "quantifier": "instance",
+       "predicate": "delta > 0",
+       "provenance": "source",
+       "text": "Textbook example: with 4,000 cars, opening the shortcut changes the equilibrium travel time of every driver from 65 minutes to 80 minutes.",
+       "scope": "Only this one example: N = 4000.",
+       "author": "David Easley and Jon Kleinberg",
+       "sourceId": "S2",
+       "quote": "the travel time at equilibrium is now 80 minutes",
+       "locator": "Caption of Figure 8.2, p. 232; the 65 minutes is in the caption of Figure 8.1, p. 230",
+       "at": {
+        "N": 4000
+       },
+       "expectedText": {
+        "T_old": "65",
+        "T_new": "80"
+       },
+       "expected": {
+        "T_old": 65,
+        "T_new": 80
+       }
+      },
+      {
+       "id": "C3",
+       "text": "Across the whole adjustable domain of this model, adding the road always makes everyone strictly slower.",
+       "quantifier": "forall",
+       "predicate": "delta > 0",
+       "provenance": "reader",
+       "author": "Bob",
+       "scope": "The whole adjustable domain of this model.",
+       "sourceId": null,
+       "quote": "",
+       "locator": "",
+       "at": null,
+       "expected": null,
+       "expectedText": null
+      }
+     ],
+     "baseline": {
+      "evidenceType": "model-derivation",
+      "expectedText": {
+       "x_old": "1000",
+       "c_old": "10",
+       "T_old": "55",
+       "x_new": "2000",
+       "c_new": "20",
+       "T_new": "40",
+       "delta": "-15",
+       "T_back": "65"
+      },
+      "expected": {
+       "x_old": 1000,
+       "c_old": 10,
+       "T_old": 55,
+       "x_new": 2000,
+       "c_new": 20,
+       "T_new": 40,
+       "delta": -15,
+       "T_back": 65
+      }
+     },
+     "checkpoints": [
+      {
+       "id": "K1",
+       "label": "just above the turning point",
+       "sourceId": "S3",
+       "inputs": {
+        "N": 3100
+       },
+       "expectedText": {
+        "T_old": "60.5",
+        "T_new": "62",
+        "delta": "1.5"
+       },
+       "expected": {
+        "T_old": 60.5,
+        "T_new": 62,
+        "delta": 1.5
+       }
+      },
+      {
+       "id": "K2",
+       "label": "tie",
+       "sourceId": "S3",
+       "inputs": {
+        "N": 3000
+       },
+       "expectedText": {
+        "T_old": "60",
+        "T_new": "60",
+        "delta": "0"
+       },
+       "expected": {
+        "T_old": 60,
+        "T_new": 60,
+        "delta": 0
+       }
+      },
+      {
+       "id": "K3",
+       "label": "just below the turning point",
+       "sourceId": "S3",
+       "inputs": {
+        "N": 2900
+       },
+       "expectedText": {
+        "T_old": "59.5",
+        "T_new": "58",
+        "delta": "-1.5"
+       },
+       "expected": {
+        "T_old": 59.5,
+        "T_new": 58,
+        "delta": -1.5
+       }
+      },
+      {
+       "id": "K4",
+       "label": "the road helps",
+       "sourceId": "S3",
+       "inputs": {
+        "N": 2000
+       },
+       "expectedText": {
+        "T_old": "55",
+        "T_new": "40",
+        "delta": "-15"
+       },
+       "expected": {
+        "T_old": 55,
+        "T_new": 40,
+        "delta": -15
+       }
+      }
+     ],
+     "tolerance": {
+      "abs": 1e-9
+     },
+     "challenge": {
+      "prompt": "Can you find a traffic volume where the shortcut really does help everyone?",
+      "guessPrompt": "Take a guess. Once the shortcut opens, each of these 4,000 drivers will…",
+      "guessOptions": [
+       {
+        "label": "get home sooner",
+        "when": "delta < 0"
+       },
+       {
+        "label": "see no difference",
+        "when": "delta == 0"
+       },
+       {
+        "label": "get home later",
+        "when": "delta > 0"
+       }
+      ]
+     },
+     "derivation": "1. No shortcut. The two routes are symmetric, so at equilibrium N/2 cars take each, and every driver needs T_old = (N/2)/100 + 45 = 45 + N/200.\n2. Shortcut open. As long as N ≤ 4000, a congestible road takes N/100 ≤ 40 minutes even with all the traffic on it, which is less than the 45 minutes of a fixed road. So whatever the others do, driving A→C, taking the shortcut to D and then D→B is always faster for you. Everyone drives A→C→D→B, and T_new = N/100 + 0 + N/100 = 2N/100.\n3. The difference is delta = T_new − T_old = 3N/200 − 45. Solving delta = 0 gives N = 3000: below 3000 the new road makes everyone faster, at 3000 it is a tie, and above 3000 it makes everyone slower.",
+     "license": "The existence result is due to Dietrich Braess. The network and the 4,000-car example come from Chapter 8 of the textbook by Easley and Kleinberg (the preprint the authors publish). This work carries only the necessary short excerpts and locators and does not redistribute the sources. The text, parameters and formulas of this work itself may be adapted with attribution: keep the sources and the byline of every generation.",
+     "runner": {
+      "language": "lp-expr",
+      "version": 1
+     }
+    }
+   }
+  },
+  {
+   "type": "version",
+   "id": "lpv-82991157770eadb1",
+   "digest": "sha256-82991157770eadb147f8de4abc7e19b0dcccddff224569d28ccb96e5a1ab85bb",
+   "body": {
+    "kind": "living-paper/version",
+    "formatVersion": 1,
+    "workId": "work-6a9e7c9b96fd4195",
+    "parentId": "lpv-f706e3a60df94aab",
+    "generation": 3,
+    "publishedAt": "2026-11-16T12:03:38.811Z",
+    "publisher": {
+     "name": "Carol",
+     "selfDeclared": true
+    },
+    "role": "brancher",
+    "contribution": "Changed Total traffic (N) from 2000 to 3000 cars; published a conclusion about the whole domain: \"I found the point where the shortcut turns from helpful to harmful: at N = 3000 it is an exact tie.\".",
+    "change": {
+     "note": "I found the point where the shortcut turns from helpful to harmful: at N = 3000 it is an exact tie.",
+     "items": [
+      {
+       "section": "Baseline conditions",
+       "kind": "changed",
+       "text": "N (Total traffic): 2000 → 3000 cars"
+      },
+      {
+       "section": "Claims",
+       "kind": "same",
+       "text": "Claims unchanged (3 identical)"
+      },
+      {
+       "section": "Assumptions",
+       "kind": "same",
+       "text": "Assumptions unchanged (4)"
+      },
+      {
+       "section": "Formulas and program",
+       "kind": "same",
+       "text": "Formulas and program unchanged (8 expressions identical, runner lp-expr v1)"
+      },
+      {
+       "section": "Registered results",
+       "kind": "changed",
+       "text": "Baseline expected values: x_old = 1000, c_old = 10, T_old = 55, x_new = 2000, c_new = 20, T_new = 40, delta = −15, T_back = 65 → x_old = 1500, c_old = 15, T_old = 60, x_new = 3000, c_new = 30, T_new = 60, delta = 0, T_back = 75"
+      },
+      {
+       "section": "Sources",
+       "kind": "same",
+       "text": "Sources unchanged (3)"
+      }
+     ]
+    },
+    "branch": {
+     "type": "domain",
+     "statement": "I found the point where the shortcut turns from helpful to harmful: at N = 3000 it is an exact tie.",
+     "findingId": "fnd-ce4e52986688c111",
+     "claimId": "C3",
+     "fromInputs": {
+      "N": 2000
+     },
+     "toInputs": {
+      "N": 3000
+     }
+    },
+    "spec": {
+     "title": "Add a road to the city: who gets home sooner?",
+     "question": "If you could build this road for free, would everyone get home faster?",
+     "intro": "Every morning 4,000 cars drive from A (the suburbs) to B (downtown). There are two routes: the upper route through C, or the lower route through D. You can now open a shortcut between C and D that takes no time at all.",
+     "view": "braess-network",
+     "sources": [
+      {
+       "id": "S1",
+       "kind": "original-research",
+       "title": "On a Paradox of Traffic Planning (English translation of \"Über ein Paradoxon aus der Verkehrsplanung\")",
+       "authors": "Dietrich Braess; translated by Anna Nagurney and Tina Wakolbinger",
+       "year": "1968 (German original) / 2005 (translation)",
+       "url": "https://doi.org/10.1287/trsc.1050.0127",
+       "locator": "Abstract of the translation; Transportation Science 39(4), pp. 446–450",
+       "excerpt": "may cause a redistribution of the traffic that results in longer individual running times",
+       "excerptNote": "Only one short phrase from the abstract is carried. The full text belongs to the publisher; follow the link to read it."
+      },
+      {
+       "id": "S2",
+       "kind": "worked-example",
+       "title": "Networks, Crowds, and Markets: Reasoning about a Highly Connected World, Chapter 8, \"Modeling Network Traffic using Game Theory\"",
+       "authors": "David Easley and Jon Kleinberg",
+       "year": "2010",
+       "url": "https://www.cs.cornell.edu/home/kleinber/networks-book/networks-book-ch08.pdf",
+       "locator": "§8.1–8.2; Figure 8.1 (p. 230) and Figure 8.2 (p. 232)",
+       "excerpt": "the travel time at equilibrium is now 80 minutes",
+       "excerptNote": "The excerpt is from the caption of Figure 8.2 (p. 232). The 65 minutes without the shortcut is in the caption of Figure 8.1 (p. 230). Only the necessary excerpt is carried; the full chapter is in the preprint the authors publish at the link."
+      },
+      {
+       "id": "S3",
+       "kind": "teaching-variant",
+       "title": "Teaching variants of this work: traffic volumes other than 4,000",
+       "authors": "The work author (recomputed with the network and route-choice assumptions of S2)",
+       "year": "",
+       "url": "",
+       "locator": "Not in the textbook; every value can be recomputed inside this work",
+       "excerpt": "",
+       "excerptNote": "The textbook only works out the case of 4,000 cars. Travel times at other volumes are recomputed here with the same model, and the work author is responsible for them."
+      }
+     ],
+     "assumptions": [
+      {
+       "id": "A1",
+       "text": "Network: there are two routes from A to B, A→C→B and A→D→B. A→C and D→B are congestible roads that take x/100 minutes when x cars use them. C→B and A→D do not depend on traffic and always take 45 minutes."
+      },
+      {
+       "id": "A2",
+       "text": "Shortcut: once open, it adds a one-way road C→D that takes 0 minutes regardless of traffic."
+      },
+      {
+       "id": "A3",
+       "text": "Route choice: every driver picks the route that is fastest for themselves. What is compared is the travel time at equilibrium, when no one can get there sooner by switching route alone."
+      },
+      {
+       "id": "A4",
+       "text": "Domain: the total traffic N is 100, 200, …, 4000 cars. In this range a congestible road takes at most 40 minutes even if it carries all the traffic, which is less than the 45 minutes of a fixed road, so once the shortcut is open everyone drives A→C→D→B."
+      }
+     ],
+     "parameters": [
+      {
+       "name": "N",
+       "label": "Total traffic",
+       "unit": "cars",
+       "kind": "integer",
+       "min": 100,
+       "max": 4000,
+       "step": 100,
+       "baseline": 3000,
+       "assumptionIds": [
+        "A4"
+       ],
+       "note": "Number of cars driving from A to B in the morning rush."
+      }
+     ],
+     "outputs": [
+      {
+       "name": "x_old",
+       "label": "No shortcut: cars on each congestible road",
+       "unit": "cars",
+       "expr": "N/2",
+       "assumptionIds": [
+        "A1",
+        "A3"
+       ],
+       "note": "The two routes are symmetric, so at equilibrium half the cars take each.",
+       "primary": false
+      },
+      {
+       "name": "c_old",
+       "label": "No shortcut: time on a congestible road",
+       "unit": "min",
+       "expr": "x_old/100",
+       "assumptionIds": [
+        "A1"
+       ],
+       "note": "",
+       "primary": false
+      },
+      {
+       "name": "T_old",
+       "label": "No shortcut: travel time per driver",
+       "unit": "min",
+       "expr": "c_old + 45",
+       "assumptionIds": [
+        "A1",
+        "A3"
+       ],
+       "note": "One congestible road plus one fixed road. Equivalent to 45 + N/200.",
+       "primary": true
+      },
+      {
+       "name": "x_new",
+       "label": "Shortcut open: cars on each congestible road",
+       "unit": "cars",
+       "expr": "N",
+       "assumptionIds": [
+        "A2",
+        "A3",
+        "A4"
+       ],
+       "note": "Everyone drives A→C→D→B, so both congestible roads carry all the traffic.",
+       "primary": false
+      },
+      {
+       "name": "c_new",
+       "label": "Shortcut open: time on a congestible road",
+       "unit": "min",
+       "expr": "x_new/100",
+       "assumptionIds": [
+        "A1"
+       ],
+       "note": "",
+       "primary": false
+      },
+      {
+       "name": "T_new",
+       "label": "Shortcut open: travel time per driver",
+       "unit": "min",
+       "expr": "c_new + 0 + c_new",
+       "assumptionIds": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+       ],
+       "note": "Two congestible roads plus the shortcut that takes 0 minutes. Equivalent to 2N/100.",
+       "primary": true
+      },
+      {
+       "name": "delta",
+       "label": "Change after adding the road (new − old)",
+       "unit": "min",
+       "expr": "T_new - T_old",
+       "assumptionIds": [],
+       "note": "A positive value means slower. Equivalent to 3N/200 − 45.",
+       "primary": true
+      },
+      {
+       "name": "T_back",
+       "label": "Shortcut open: time for one driver who switches back to an old route",
+       "unit": "min",
+       "expr": "c_new + 45",
+       "assumptionIds": [
+        "A1",
+        "A3"
+       ],
+       "note": "Equilibrium check: this is never less than T_new, so no one wants to switch back alone.",
+       "primary": false
+      }
+     ],
+     "comparison": {
+      "output": "delta",
+      "positive": "the new road makes everyone slower",
+      "negative": "the new road makes everyone faster",
+      "zero": "exact tie"
+     },
+     "claims": [
+      {
+       "id": "C1",
+       "quantifier": "exists",
+       "predicate": "delta > 0",
+       "provenance": "source",
+       "text": "In a road network where every driver picks their own fastest route, extending the network can make the travel time longer for everyone.",
+       "scope": "The paper speaks about road networks in general and gives an example with different numbers. This work only tests \"there is such a case\" inside the four-node textbook network, for N from 100 to 4000.",
+       "author": "Dietrich Braess",
+       "sourceId": "S1",
+       "quote": "may cause a redistribution of the traffic that results in longer individual running times",
+       "locator": "Abstract of the translation",
+       "at": null,
+       "expected": null,
+       "expectedText": null
+      },
+      {
+       "id": "C2",
+       "quantifier": "instance",
+       "predicate": "delta > 0",
+       "provenance": "source",
+       "text": "Textbook example: with 4,000 cars, opening the shortcut changes the equilibrium travel time of every driver from 65 minutes to 80 minutes.",
+       "scope": "Only this one example: N = 4000.",
+       "author": "David Easley and Jon Kleinberg",
+       "sourceId": "S2",
+       "quote": "the travel time at equilibrium is now 80 minutes",
+       "locator": "Caption of Figure 8.2, p. 232; the 65 minutes is in the caption of Figure 8.1, p. 230",
+       "at": {
+        "N": 4000
+       },
+       "expectedText": {
+        "T_old": "65",
+        "T_new": "80"
+       },
+       "expected": {
+        "T_old": 65,
+        "T_new": 80
+       }
+      },
+      {
+       "id": "C3",
+       "text": "Across the whole adjustable domain of this model, adding the road always makes everyone strictly slower.",
+       "quantifier": "forall",
+       "predicate": "delta > 0",
+       "provenance": "reader",
+       "author": "Bob",
+       "scope": "The whole adjustable domain of this model.",
+       "sourceId": null,
+       "quote": "",
+       "locator": "",
+       "at": null,
+       "expected": null,
+       "expectedText": null
+      }
+     ],
+     "baseline": {
+      "evidenceType": "model-derivation",
+      "expectedText": {
+       "x_old": "1500",
+       "c_old": "15",
+       "T_old": "60",
+       "x_new": "3000",
+       "c_new": "30",
+       "T_new": "60",
+       "delta": "0",
+       "T_back": "75"
+      },
+      "expected": {
+       "x_old": 1500,
+       "c_old": 15,
+       "T_old": 60,
+       "x_new": 3000,
+       "c_new": 30,
+       "T_new": 60,
+       "delta": 0,
+       "T_back": 75
+      }
+     },
+     "checkpoints": [
+      {
+       "id": "K1",
+       "label": "just above the turning point",
+       "sourceId": "S3",
+       "inputs": {
+        "N": 3100
+       },
+       "expectedText": {
+        "T_old": "60.5",
+        "T_new": "62",
+        "delta": "1.5"
+       },
+       "expected": {
+        "T_old": 60.5,
+        "T_new": 62,
+        "delta": 1.5
+       }
+      },
+      {
+       "id": "K2",
+       "label": "tie",
+       "sourceId": "S3",
+       "inputs": {
+        "N": 3000
+       },
+       "expectedText": {
+        "T_old": "60",
+        "T_new": "60",
+        "delta": "0"
+       },
+       "expected": {
+        "T_old": 60,
+        "T_new": 60,
+        "delta": 0
+       }
+      },
+      {
+       "id": "K3",
+       "label": "just below the turning point",
+       "sourceId": "S3",
+       "inputs": {
+        "N": 2900
+       },
+       "expectedText": {
+        "T_old": "59.5",
+        "T_new": "58",
+        "delta": "-1.5"
+       },
+       "expected": {
+        "T_old": 59.5,
+        "T_new": 58,
+        "delta": -1.5
+       }
+      },
+      {
+       "id": "K4",
+       "label": "the road helps",
+       "sourceId": "S3",
+       "inputs": {
+        "N": 2000
+       },
+       "expectedText": {
+        "T_old": "55",
+        "T_new": "40",
+        "delta": "-15"
+       },
+       "expected": {
+        "T_old": 55,
+        "T_new": 40,
+        "delta": -15
+       }
+      }
+     ],
+     "tolerance": {
+      "abs": 1e-9
+     },
+     "challenge": {
+      "prompt": "Can you find a traffic volume where the shortcut really does help everyone?",
+      "guessPrompt": "Take a guess. Once the shortcut opens, each of these 4,000 drivers will…",
+      "guessOptions": [
+       {
+        "label": "get home sooner",
+        "when": "delta < 0"
+       },
+       {
+        "label": "see no difference",
+        "when": "delta == 0"
+       },
+       {
+        "label": "get home later",
+        "when": "delta > 0"
+       }
+      ]
+     },
+     "derivation": "1. No shortcut. The two routes are symmetric, so at equilibrium N/2 cars take each, and every driver needs T_old = (N/2)/100 + 45 = 45 + N/200.\n2. Shortcut open. As long as N ≤ 4000, a congestible road takes N/100 ≤ 40 minutes even with all the traffic on it, which is less than the 45 minutes of a fixed road. So whatever the others do, driving A→C, taking the shortcut to D and then D→B is always faster for you. Everyone drives A→C→D→B, and T_new = N/100 + 0 + N/100 = 2N/100.\n3. The difference is delta = T_new − T_old = 3N/200 − 45. Solving delta = 0 gives N = 3000: below 3000 the new road makes everyone faster, at 3000 it is a tie, and above 3000 it makes everyone slower.",
+     "license": "The existence result is due to Dietrich Braess. The network and the 4,000-car example come from Chapter 8 of the textbook by Easley and Kleinberg (the preprint the authors publish). This work carries only the necessary short excerpts and locators and does not redistribute the sources. The text, parameters and formulas of this work itself may be adapted with attribution: keep the sources and the byline of every generation.",
+     "runner": {
+      "language": "lp-expr",
+      "version": 1
+     }
+    }
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-0272dabf571f87dd",
+   "digest": "sha256-0272dabf571f87dd740000a84a3c1c812fe7278b9f8e52f1309e4242834adaa8",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "versionId": "lpv-f706e3a60df94aab",
+    "purpose": "verify",
+    "inputs": {
+     "N": 2900
+    },
+    "status": "ok",
+    "outputs": {
+     "x_old": 1450,
+     "c_old": 14.5,
+     "T_old": 59.5,
+     "x_new": 2900,
+     "c_new": 29,
+     "T_new": 58,
+     "delta": -1.5,
+     "T_back": 74
+    },
+    "units": {
+     "N": "cars",
+     "x_old": "cars",
+     "c_old": "min",
+     "T_old": "min",
+     "x_new": "cars",
+     "c_new": "min",
+     "T_new": "min",
+     "delta": "min",
+     "T_back": "min"
+    },
+    "evidenceType": "model-derivation",
+    "runner": {
+     "language": "lp-expr",
+     "version": 1
+    },
+    "trace": [
+     {
+      "name": "x_old",
+      "expr": "N / 2",
+      "substituted": "2900 / 2",
+      "value": 1450
+     },
+     {
+      "name": "c_old",
+      "expr": "x_old / 100",
+      "substituted": "1450 / 100",
+      "value": 14.5
+     },
+     {
+      "name": "T_old",
+      "expr": "c_old + 45",
+      "substituted": "14.5 + 45",
+      "value": 59.5
+     },
+     {
+      "name": "x_new",
+      "expr": "N",
+      "substituted": "2900",
+      "value": 2900
+     },
+     {
+      "name": "c_new",
+      "expr": "x_new / 100",
+      "substituted": "2900 / 100",
+      "value": 29
+     },
+     {
+      "name": "T_new",
+      "expr": "c_new + 0 + c_new",
+      "substituted": "29 + 0 + 29",
+      "value": 58
+     },
+     {
+      "name": "delta",
+      "expr": "T_new - T_old",
+      "substituted": "58 - 59.5",
+      "value": -1.5
+     },
+     {
+      "name": "T_back",
+      "expr": "c_new + 45",
+      "substituted": "29 + 45",
+      "value": 74
+     }
+    ],
+    "domainErrors": [],
+    "error": null,
+    "executedBy": {
+     "name": "Carol",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-16T12:03:37.516Z"
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-0e1697d65e8aedac",
+   "digest": "sha256-0e1697d65e8aedac320f39c59ab80127575c238eb5a936a05f509a6ac396f572",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "versionId": "lpv-29192a9c2c69e408",
+    "purpose": "baseline",
+    "inputs": {
+     "N": 4000
+    },
+    "status": "ok",
+    "outputs": {
+     "x_old": 2000,
+     "c_old": 20,
+     "T_old": 65,
+     "x_new": 4000,
+     "c_new": 40,
+     "T_new": 80,
+     "delta": 15,
+     "T_back": 85
+    },
+    "units": {
+     "N": "cars",
+     "x_old": "cars",
+     "c_old": "min",
+     "T_old": "min",
+     "x_new": "cars",
+     "c_new": "min",
+     "T_new": "min",
+     "delta": "min",
+     "T_back": "min"
+    },
+    "evidenceType": "model-derivation",
+    "runner": {
+     "language": "lp-expr",
+     "version": 1
+    },
+    "trace": [
+     {
+      "name": "x_old",
+      "expr": "N / 2",
+      "substituted": "4000 / 2",
+      "value": 2000
+     },
+     {
+      "name": "c_old",
+      "expr": "x_old / 100",
+      "substituted": "2000 / 100",
+      "value": 20
+     },
+     {
+      "name": "T_old",
+      "expr": "c_old + 45",
+      "substituted": "20 + 45",
+      "value": 65
+     },
+     {
+      "name": "x_new",
+      "expr": "N",
+      "substituted": "4000",
+      "value": 4000
+     },
+     {
+      "name": "c_new",
+      "expr": "x_new / 100",
+      "substituted": "4000 / 100",
+      "value": 40
+     },
+     {
+      "name": "T_new",
+      "expr": "c_new + 0 + c_new",
+      "substituted": "40 + 0 + 40",
+      "value": 80
+     },
+     {
+      "name": "delta",
+      "expr": "T_new - T_old",
+      "substituted": "80 - 65",
+      "value": 15
+     },
+     {
+      "name": "T_back",
+      "expr": "c_new + 45",
+      "substituted": "40 + 45",
+      "value": 85
+     }
+    ],
+    "domainErrors": [],
+    "error": null,
+    "executedBy": {
+     "name": "Alice",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-16T12:03:15.953Z"
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-11658ff7e57ec30e",
+   "digest": "sha256-11658ff7e57ec30e0f05ed6065f81a25d508cdbc18b8d9eee8416ea30ab7537c",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "versionId": "lpv-f706e3a60df94aab",
+    "purpose": "explore",
+    "inputs": {
+     "N": 3000
+    },
+    "status": "ok",
+    "outputs": {
+     "x_old": 1500,
+     "c_old": 15,
+     "T_old": 60,
+     "x_new": 3000,
+     "c_new": 30,
+     "T_new": 60,
+     "delta": 0,
+     "T_back": 75
+    },
+    "units": {
+     "N": "cars",
+     "x_old": "cars",
+     "c_old": "min",
+     "T_old": "min",
+     "x_new": "cars",
+     "c_new": "min",
+     "T_new": "min",
+     "delta": "min",
+     "T_back": "min"
+    },
+    "evidenceType": "model-derivation",
+    "runner": {
+     "language": "lp-expr",
+     "version": 1
+    },
+    "trace": [
+     {
+      "name": "x_old",
+      "expr": "N / 2",
+      "substituted": "3000 / 2",
+      "value": 1500
+     },
+     {
+      "name": "c_old",
+      "expr": "x_old / 100",
+      "substituted": "1500 / 100",
+      "value": 15
+     },
+     {
+      "name": "T_old",
+      "expr": "c_old + 45",
+      "substituted": "15 + 45",
+      "value": 60
+     },
+     {
+      "name": "x_new",
+      "expr": "N",
+      "substituted": "3000",
+      "value": 3000
+     },
+     {
+      "name": "c_new",
+      "expr": "x_new / 100",
+      "substituted": "3000 / 100",
+      "value": 30
+     },
+     {
+      "name": "T_new",
+      "expr": "c_new + 0 + c_new",
+      "substituted": "30 + 0 + 30",
+      "value": 60
+     },
+     {
+      "name": "delta",
+      "expr": "T_new - T_old",
+      "substituted": "60 - 60",
+      "value": 0
+     },
+     {
+      "name": "T_back",
+      "expr": "c_new + 45",
+      "substituted": "30 + 45",
+      "value": 75
+     }
+    ],
+    "domainErrors": [],
+    "error": null,
+    "executedBy": {
+     "name": "Carol",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-16T12:03:38.436Z"
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-1b33a44a1728a38a",
+   "digest": "sha256-1b33a44a1728a38a09f9f369f3a87a73896fc8b8ea018572b2359f93c9d5deb0",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "versionId": "lpv-f706e3a60df94aab",
+    "purpose": "verify",
+    "inputs": {
+     "N": 2000
+    },
+    "status": "ok",
+    "outputs": {
+     "x_old": 1000,
+     "c_old": 10,
+     "T_old": 55,
+     "x_new": 2000,
+     "c_new": 20,
+     "T_new": 40,
+     "delta": -15,
+     "T_back": 65
+    },
+    "units": {
+     "N": "cars",
+     "x_old": "cars",
+     "c_old": "min",
+     "T_old": "min",
+     "x_new": "cars",
+     "c_new": "min",
+     "T_new": "min",
+     "delta": "min",
+     "T_back": "min"
+    },
+    "evidenceType": "model-derivation",
+    "runner": {
+     "language": "lp-expr",
+     "version": 1
+    },
+    "trace": [
+     {
+      "name": "x_old",
+      "expr": "N / 2",
+      "substituted": "2000 / 2",
+      "value": 1000
+     },
+     {
+      "name": "c_old",
+      "expr": "x_old / 100",
+      "substituted": "1000 / 100",
+      "value": 10
+     },
+     {
+      "name": "T_old",
+      "expr": "c_old + 45",
+      "substituted": "10 + 45",
+      "value": 55
+     },
+     {
+      "name": "x_new",
+      "expr": "N",
+      "substituted": "2000",
+      "value": 2000
+     },
+     {
+      "name": "c_new",
+      "expr": "x_new / 100",
+      "substituted": "2000 / 100",
+      "value": 20
+     },
+     {
+      "name": "T_new",
+      "expr": "c_new + 0 + c_new",
+      "substituted": "20 + 0 + 20",
+      "value": 40
+     },
+     {
+      "name": "delta",
+      "expr": "T_new - T_old",
+      "substituted": "40 - 55",
+      "value": -15
+     },
+     {
+      "name": "T_back",
+      "expr": "c_new + 45",
+      "substituted": "20 + 45",
+      "value": 65
+     }
+    ],
+    "domainErrors": [],
+    "error": null,
+    "executedBy": {
+     "name": "Carol",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-16T12:03:37.516Z"
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-4f43a21fc77b334e",
+   "digest": "sha256-4f43a21fc77b334ec59b7afb0ff973a5c921bbac23deea43f7c5efd85ebb4d4e",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "versionId": "lpv-29192a9c2c69e408",
+    "purpose": "explore",
+    "inputs": {
+     "N": 3900
+    },
+    "status": "ok",
+    "outputs": {
+     "x_old": 1950,
+     "c_old": 19.5,
+     "T_old": 64.5,
+     "x_new": 3900,
+     "c_new": 39,
+     "T_new": 78,
+     "delta": 13.5,
+     "T_back": 84
+    },
+    "units": {
+     "N": "cars",
+     "x_old": "cars",
+     "c_old": "min",
+     "T_old": "min",
+     "x_new": "cars",
+     "c_new": "min",
+     "T_new": "min",
+     "delta": "min",
+     "T_back": "min"
+    },
+    "evidenceType": "model-derivation",
+    "runner": {
+     "language": "lp-expr",
+     "version": 1
+    },
+    "trace": [
+     {
+      "name": "x_old",
+      "expr": "N / 2",
+      "substituted": "3900 / 2",
+      "value": 1950
+     },
+     {
+      "name": "c_old",
+      "expr": "x_old / 100",
+      "substituted": "1950 / 100",
+      "value": 19.5
+     },
+     {
+      "name": "T_old",
+      "expr": "c_old + 45",
+      "substituted": "19.5 + 45",
+      "value": 64.5
+     },
+     {
+      "name": "x_new",
+      "expr": "N",
+      "substituted": "3900",
+      "value": 3900
+     },
+     {
+      "name": "c_new",
+      "expr": "x_new / 100",
+      "substituted": "3900 / 100",
+      "value": 39
+     },
+     {
+      "name": "T_new",
+      "expr": "c_new + 0 + c_new",
+      "substituted": "39 + 0 + 39",
+      "value": 78
+     },
+     {
+      "name": "delta",
+      "expr": "T_new - T_old",
+      "substituted": "78 - 64.5",
+      "value": 13.5
+     },
+     {
+      "name": "T_back",
+      "expr": "c_new + 45",
+      "substituted": "39 + 45",
+      "value": 84
+     }
+    ],
+    "domainErrors": [],
+    "error": null,
+    "executedBy": {
+     "name": "Alice",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-16T12:03:18.737Z"
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-7360bfd4e81c283e",
+   "digest": "sha256-7360bfd4e81c283e49bd2031dbfaaeffbd2a3d3dc1f21c48384b488b62c47d9e",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "versionId": "lpv-29192a9c2c69e408",
+    "purpose": "explore",
+    "inputs": {
+     "N": 4000
+    },
+    "status": "ok",
+    "outputs": {
+     "x_old": 2000,
+     "c_old": 20,
+     "T_old": 65,
+     "x_new": 4000,
+     "c_new": 40,
+     "T_new": 80,
+     "delta": 15,
+     "T_back": 85
+    },
+    "units": {
+     "N": "cars",
+     "x_old": "cars",
+     "c_old": "min",
+     "T_old": "min",
+     "x_new": "cars",
+     "c_new": "min",
+     "T_new": "min",
+     "delta": "min",
+     "T_back": "min"
+    },
+    "evidenceType": "model-derivation",
+    "runner": {
+     "language": "lp-expr",
+     "version": 1
+    },
+    "trace": [
+     {
+      "name": "x_old",
+      "expr": "N / 2",
+      "substituted": "4000 / 2",
+      "value": 2000
+     },
+     {
+      "name": "c_old",
+      "expr": "x_old / 100",
+      "substituted": "2000 / 100",
+      "value": 20
+     },
+     {
+      "name": "T_old",
+      "expr": "c_old + 45",
+      "substituted": "20 + 45",
+      "value": 65
+     },
+     {
+      "name": "x_new",
+      "expr": "N",
+      "substituted": "4000",
+      "value": 4000
+     },
+     {
+      "name": "c_new",
+      "expr": "x_new / 100",
+      "substituted": "4000 / 100",
+      "value": 40
+     },
+     {
+      "name": "T_new",
+      "expr": "c_new + 0 + c_new",
+      "substituted": "40 + 0 + 40",
+      "value": 80
+     },
+     {
+      "name": "delta",
+      "expr": "T_new - T_old",
+      "substituted": "80 - 65",
+      "value": 15
+     },
+     {
+      "name": "T_back",
+      "expr": "c_new + 45",
+      "substituted": "40 + 45",
+      "value": 85
+     }
+    ],
+    "domainErrors": [],
+    "error": null,
+    "executedBy": {
+     "name": "Alice",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-16T12:03:18.855Z"
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-786f34ee6ca5b109",
+   "digest": "sha256-786f34ee6ca5b109374aa30bcb69583cc35300ccc976f48ddb7e5990c6217c78",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "versionId": "lpv-29192a9c2c69e408",
+    "purpose": "explore",
+    "inputs": {
+     "N": 2000
+    },
+    "status": "ok",
+    "outputs": {
+     "x_old": 1000,
+     "c_old": 10,
+     "T_old": 55,
+     "x_new": 2000,
+     "c_new": 20,
+     "T_new": 40,
+     "delta": -15,
+     "T_back": 65
+    },
+    "units": {
+     "N": "cars",
+     "x_old": "cars",
+     "c_old": "min",
+     "T_old": "min",
+     "x_new": "cars",
+     "c_new": "min",
+     "T_new": "min",
+     "delta": "min",
+     "T_back": "min"
+    },
+    "evidenceType": "model-derivation",
+    "runner": {
+     "language": "lp-expr",
+     "version": 1
+    },
+    "trace": [
+     {
+      "name": "x_old",
+      "expr": "N / 2",
+      "substituted": "2000 / 2",
+      "value": 1000
+     },
+     {
+      "name": "c_old",
+      "expr": "x_old / 100",
+      "substituted": "1000 / 100",
+      "value": 10
+     },
+     {
+      "name": "T_old",
+      "expr": "c_old + 45",
+      "substituted": "10 + 45",
+      "value": 55
+     },
+     {
+      "name": "x_new",
+      "expr": "N",
+      "substituted": "2000",
+      "value": 2000
+     },
+     {
+      "name": "c_new",
+      "expr": "x_new / 100",
+      "substituted": "2000 / 100",
+      "value": 20
+     },
+     {
+      "name": "T_new",
+      "expr": "c_new + 0 + c_new",
+      "substituted": "20 + 0 + 20",
+      "value": 40
+     },
+     {
+      "name": "delta",
+      "expr": "T_new - T_old",
+      "substituted": "40 - 55",
+      "value": -15
+     },
+     {
+      "name": "T_back",
+      "expr": "c_new + 45",
+      "substituted": "20 + 45",
+      "value": 65
+     }
+    ],
+    "domainErrors": [],
+    "error": null,
+    "executedBy": {
+     "name": "Bob",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-16T12:03:29.838Z"
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-e74f60b54cef3f94",
+   "digest": "sha256-e74f60b54cef3f948e6829cbe3576e58afc5f0388972fb67ffff5a7cf1568edd",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "versionId": "lpv-29192a9c2c69e408",
+    "purpose": "baseline",
+    "inputs": {
+     "N": 4000
+    },
+    "status": "ok",
+    "outputs": {
+     "x_old": 2000,
+     "c_old": 20,
+     "T_old": 65,
+     "x_new": 4000,
+     "c_new": 40,
+     "T_new": 80,
+     "delta": 15,
+     "T_back": 85
+    },
+    "units": {
+     "N": "cars",
+     "x_old": "cars",
+     "c_old": "min",
+     "T_old": "min",
+     "x_new": "cars",
+     "c_new": "min",
+     "T_new": "min",
+     "delta": "min",
+     "T_back": "min"
+    },
+    "evidenceType": "model-derivation",
+    "runner": {
+     "language": "lp-expr",
+     "version": 1
+    },
+    "trace": [
+     {
+      "name": "x_old",
+      "expr": "N / 2",
+      "substituted": "4000 / 2",
+      "value": 2000
+     },
+     {
+      "name": "c_old",
+      "expr": "x_old / 100",
+      "substituted": "2000 / 100",
+      "value": 20
+     },
+     {
+      "name": "T_old",
+      "expr": "c_old + 45",
+      "substituted": "20 + 45",
+      "value": 65
+     },
+     {
+      "name": "x_new",
+      "expr": "N",
+      "substituted": "4000",
+      "value": 4000
+     },
+     {
+      "name": "c_new",
+      "expr": "x_new / 100",
+      "substituted": "4000 / 100",
+      "value": 40
+     },
+     {
+      "name": "T_new",
+      "expr": "c_new + 0 + c_new",
+      "substituted": "40 + 0 + 40",
+      "value": 80
+     },
+     {
+      "name": "delta",
+      "expr": "T_new - T_old",
+      "substituted": "80 - 65",
+      "value": 15
+     },
+     {
+      "name": "T_back",
+      "expr": "c_new + 45",
+      "substituted": "40 + 45",
+      "value": 85
+     }
+    ],
+    "domainErrors": [],
+    "error": null,
+    "executedBy": {
+     "name": "Bob",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-16T12:03:29.256Z"
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-ebc85c40ce09e613",
+   "digest": "sha256-ebc85c40ce09e613caa355eee14f371f349d1c650b9c6aa2ef69796116415f43",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "versionId": "lpv-29192a9c2c69e408",
+    "purpose": "baseline",
+    "inputs": {
+     "N": 4000
+    },
+    "status": "ok",
+    "outputs": {
+     "x_old": 2000,
+     "c_old": 20,
+     "T_old": 65,
+     "x_new": 4000,
+     "c_new": 40,
+     "T_new": 80,
+     "delta": 15,
+     "T_back": 85
+    },
+    "units": {
+     "N": "cars",
+     "x_old": "cars",
+     "c_old": "min",
+     "T_old": "min",
+     "x_new": "cars",
+     "c_new": "min",
+     "T_new": "min",
+     "delta": "min",
+     "T_back": "min"
+    },
+    "evidenceType": "model-derivation",
+    "runner": {
+     "language": "lp-expr",
+     "version": 1
+    },
+    "trace": [
+     {
+      "name": "x_old",
+      "expr": "N / 2",
+      "substituted": "4000 / 2",
+      "value": 2000
+     },
+     {
+      "name": "c_old",
+      "expr": "x_old / 100",
+      "substituted": "2000 / 100",
+      "value": 20
+     },
+     {
+      "name": "T_old",
+      "expr": "c_old + 45",
+      "substituted": "20 + 45",
+      "value": 65
+     },
+     {
+      "name": "x_new",
+      "expr": "N",
+      "substituted": "4000",
+      "value": 4000
+     },
+     {
+      "name": "c_new",
+      "expr": "x_new / 100",
+      "substituted": "4000 / 100",
+      "value": 40
+     },
+     {
+      "name": "T_new",
+      "expr": "c_new + 0 + c_new",
+      "substituted": "40 + 0 + 40",
+      "value": 80
+     },
+     {
+      "name": "delta",
+      "expr": "T_new - T_old",
+      "substituted": "80 - 65",
+      "value": 15
+     },
+     {
+      "name": "T_back",
+      "expr": "c_new + 45",
+      "substituted": "40 + 45",
+      "value": 85
+     }
+    ],
+    "domainErrors": [],
+    "error": null,
+    "executedBy": {
+     "name": "Alice",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-16T12:03:15.677Z"
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-fbf74c4695d3e409",
+   "digest": "sha256-fbf74c4695d3e409de916b20bfb534a6db07e4ff35c69bf19139b9bfdd2b6406",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "versionId": "lpv-f706e3a60df94aab",
+    "purpose": "verify",
+    "inputs": {
+     "N": 3100
+    },
+    "status": "ok",
+    "outputs": {
+     "x_old": 1550,
+     "c_old": 15.5,
+     "T_old": 60.5,
+     "x_new": 3100,
+     "c_new": 31,
+     "T_new": 62,
+     "delta": 1.5,
+     "T_back": 76
+    },
+    "units": {
+     "N": "cars",
+     "x_old": "cars",
+     "c_old": "min",
+     "T_old": "min",
+     "x_new": "cars",
+     "c_new": "min",
+     "T_new": "min",
+     "delta": "min",
+     "T_back": "min"
+    },
+    "evidenceType": "model-derivation",
+    "runner": {
+     "language": "lp-expr",
+     "version": 1
+    },
+    "trace": [
+     {
+      "name": "x_old",
+      "expr": "N / 2",
+      "substituted": "3100 / 2",
+      "value": 1550
+     },
+     {
+      "name": "c_old",
+      "expr": "x_old / 100",
+      "substituted": "1550 / 100",
+      "value": 15.5
+     },
+     {
+      "name": "T_old",
+      "expr": "c_old + 45",
+      "substituted": "15.5 + 45",
+      "value": 60.5
+     },
+     {
+      "name": "x_new",
+      "expr": "N",
+      "substituted": "3100",
+      "value": 3100
+     },
+     {
+      "name": "c_new",
+      "expr": "x_new / 100",
+      "substituted": "3100 / 100",
+      "value": 31
+     },
+     {
+      "name": "T_new",
+      "expr": "c_new + 0 + c_new",
+      "substituted": "31 + 0 + 31",
+      "value": 62
+     },
+     {
+      "name": "delta",
+      "expr": "T_new - T_old",
+      "substituted": "62 - 60.5",
+      "value": 1.5
+     },
+     {
+      "name": "T_back",
+      "expr": "c_new + 45",
+      "substituted": "31 + 45",
+      "value": 76
+     }
+    ],
+    "domainErrors": [],
+    "error": null,
+    "executedBy": {
+     "name": "Carol",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-16T12:03:37.516Z"
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-ffc75d5aa6628cfb",
+   "digest": "sha256-ffc75d5aa6628cfbe1fbb1765689b697056e0e1539cffee98515e2a8dd3e51a6",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "versionId": "lpv-f706e3a60df94aab",
+    "purpose": "verify",
+    "inputs": {
+     "N": 3000
+    },
+    "status": "ok",
+    "outputs": {
+     "x_old": 1500,
+     "c_old": 15,
+     "T_old": 60,
+     "x_new": 3000,
+     "c_new": 30,
+     "T_new": 60,
+     "delta": 0,
+     "T_back": 75
+    },
+    "units": {
+     "N": "cars",
+     "x_old": "cars",
+     "c_old": "min",
+     "T_old": "min",
+     "x_new": "cars",
+     "c_new": "min",
+     "T_new": "min",
+     "delta": "min",
+     "T_back": "min"
+    },
+    "evidenceType": "model-derivation",
+    "runner": {
+     "language": "lp-expr",
+     "version": 1
+    },
+    "trace": [
+     {
+      "name": "x_old",
+      "expr": "N / 2",
+      "substituted": "3000 / 2",
+      "value": 1500
+     },
+     {
+      "name": "c_old",
+      "expr": "x_old / 100",
+      "substituted": "1500 / 100",
+      "value": 15
+     },
+     {
+      "name": "T_old",
+      "expr": "c_old + 45",
+      "substituted": "15 + 45",
+      "value": 60
+     },
+     {
+      "name": "x_new",
+      "expr": "N",
+      "substituted": "3000",
+      "value": 3000
+     },
+     {
+      "name": "c_new",
+      "expr": "x_new / 100",
+      "substituted": "3000 / 100",
+      "value": 30
+     },
+     {
+      "name": "T_new",
+      "expr": "c_new + 0 + c_new",
+      "substituted": "30 + 0 + 30",
+      "value": 60
+     },
+     {
+      "name": "delta",
+      "expr": "T_new - T_old",
+      "substituted": "60 - 60",
+      "value": 0
+     },
+     {
+      "name": "T_back",
+      "expr": "c_new + 45",
+      "substituted": "30 + 45",
+      "value": 75
+     }
+    ],
+    "domainErrors": [],
+    "error": null,
+    "executedBy": {
+     "name": "Carol",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-16T12:03:37.516Z"
+   }
+  },
+  {
+   "type": "finding",
+   "id": "fnd-ce4e52986688c111",
+   "digest": "sha256-ce4e52986688c111e83c4b69948857838a663a8b0066530b5831d22535c4ad00",
+   "body": {
+    "kind": "living-paper/finding",
+    "formatVersion": 1,
+    "versionId": "lpv-f706e3a60df94aab",
+    "claimId": "C3",
+    "type": "domain",
+    "statement": "I found the point where the shortcut turns from helpful to harmful: at N = 3000 it is an exact tie.",
+    "inputs": {
+     "N": 3000
+    },
+    "runId": "run-11658ff7e57ec30e",
+    "observation": "About claim C3 \"Across the whole adjustable domain of this model, adding the road always makes everyone strictly slower.\" (For all inputs in the domain): Full enumeration of the domain (N: 100, 200, …, 4000 cars (step 100, 40 values)): 40 points. N = 100…2900: the new road makes everyone faster (29 points); N = 3000: exact tie (1 point); N = 3100…4000: the new road makes everyone slower (10 points). The test expression delta > 0 is true at 10 points and false at 30. For this claim (For all inputs in the domain): does not hold on the domain: 30 counterexamples, for example N = 100 cars.",
+    "judgments": [
+     {
+      "claimId": "C1",
+      "claimText": "In a road network where every driver picks their own fastest route, extending the network can make the travel time longer for everyone.",
+      "quantifier": "exists",
+      "code": "enumeration",
+      "label": "Full enumeration",
+      "text": "Full enumeration of 40 points: holds: 10 witnesses in the domain, for example N = 3100 cars."
+     },
+     {
+      "claimId": "C2",
+      "claimText": "Textbook example: with 4,000 cars, opening the shortcut changes the equilibrium travel time of every driver from 65 minutes to 80 minutes.",
+      "quantifier": "instance",
+      "code": "enumeration",
+      "label": "Full enumeration",
+      "text": "Full enumeration of 40 points: this sentence is about one example, so enumeration does not change its verdict."
+     },
+     {
+      "claimId": "C3",
+      "claimText": "Across the whole adjustable domain of this model, adding the road always makes everyone strictly slower.",
+      "quantifier": "forall",
+      "code": "enumeration",
+      "label": "Full enumeration",
+      "text": "Full enumeration of 40 points: does not hold on the domain: 30 counterexamples, for example N = 100 cars."
+     }
+    ],
+    "explanation": null,
+    "enumeration": {
+     "params": [
+      "N"
+     ],
+     "outputs": [
+      "T_old",
+      "T_new",
+      "delta"
+     ],
+     "rows": [
+      [
+       100,
+       45.5,
+       2,
+       -43.5
+      ],
+      [
+       200,
+       46,
+       4,
+       -42
+      ],
+      [
+       300,
+       46.5,
+       6,
+       -40.5
+      ],
+      [
+       400,
+       47,
+       8,
+       -39
+      ],
+      [
+       500,
+       47.5,
+       10,
+       -37.5
+      ],
+      [
+       600,
+       48,
+       12,
+       -36
+      ],
+      [
+       700,
+       48.5,
+       14,
+       -34.5
+      ],
+      [
+       800,
+       49,
+       16,
+       -33
+      ],
+      [
+       900,
+       49.5,
+       18,
+       -31.5
+      ],
+      [
+       1000,
+       50,
+       20,
+       -30
+      ],
+      [
+       1100,
+       50.5,
+       22,
+       -28.5
+      ],
+      [
+       1200,
+       51,
+       24,
+       -27
+      ],
+      [
+       1300,
+       51.5,
+       26,
+       -25.5
+      ],
+      [
+       1400,
+       52,
+       28,
+       -24
+      ],
+      [
+       1500,
+       52.5,
+       30,
+       -22.5
+      ],
+      [
+       1600,
+       53,
+       32,
+       -21
+      ],
+      [
+       1700,
+       53.5,
+       34,
+       -19.5
+      ],
+      [
+       1800,
+       54,
+       36,
+       -18
+      ],
+      [
+       1900,
+       54.5,
+       38,
+       -16.5
+      ],
+      [
+       2000,
+       55,
+       40,
+       -15
+      ],
+      [
+       2100,
+       55.5,
+       42,
+       -13.5
+      ],
+      [
+       2200,
+       56,
+       44,
+       -12
+      ],
+      [
+       2300,
+       56.5,
+       46,
+       -10.5
+      ],
+      [
+       2400,
+       57,
+       48,
+       -9
+      ],
+      [
+       2500,
+       57.5,
+       50,
+       -7.5
+      ],
+      [
+       2600,
+       58,
+       52,
+       -6
+      ],
+      [
+       2700,
+       58.5,
+       54,
+       -4.5
+      ],
+      [
+       2800,
+       59,
+       56,
+       -3
+      ],
+      [
+       2900,
+       59.5,
+       58,
+       -1.5
+      ],
+      [
+       3000,
+       60,
+       60,
+       0
+      ],
+      [
+       3100,
+       60.5,
+       62,
+       1.5
+      ],
+      [
+       3200,
+       61,
+       64,
+       3
+      ],
+      [
+       3300,
+       61.5,
+       66,
+       4.5
+      ],
+      [
+       3400,
+       62,
+       68,
+       6
+      ],
+      [
+       3500,
+       62.5,
+       70,
+       7.5
+      ],
+      [
+       3600,
+       63,
+       72,
+       9
+      ],
+      [
+       3700,
+       63.5,
+       74,
+       10.5
+      ],
+      [
+       3800,
+       64,
+       76,
+       12
+      ],
+      [
+       3900,
+       64.5,
+       78,
+       13.5
+      ],
+      [
+       4000,
+       65,
+       80,
+       15
+      ]
+     ]
+    },
+    "supports": null,
+    "author": {
+     "name": "Carol",
+     "selfDeclared": true
+    },
+    "createdAt": "2026-11-16T12:03:38.811Z"
+   }
+  },
+  {
+   "type": "finding",
+   "id": "fnd-d5c691b45d5213df",
+   "digest": "sha256-d5c691b45d5213df8dc6d58938581bb4a8679f0157c4797abe3a7721f29e7aca",
+   "body": {
+    "kind": "living-paper/finding",
+    "formatVersion": 1,
+    "versionId": "lpv-29192a9c2c69e408",
+    "claimId": "C2",
+    "type": "observation",
+    "statement": "With traffic down to 2000 the shortcut really does help everyone; \"adding a road always makes it slower\" fails here.",
+    "inputs": {
+     "N": 2000
+    },
+    "runId": "run-786f34ee6ca5b109",
+    "observation": "About claim C2 \"Textbook example: with 4,000 cars, opening the shortcut changes the equilibrium travel time of every driver from 65 minutes to 80 minutes.\" (This instance): at N = 2000 cars, observed T_old = 55 min, T_new = 40 min, delta = −15 min. Conditions changed · direction reversed: This run does not test this sentence: it only speaks about N = 4000 cars. Relative to that baseline, changing the conditions to N = 2000 cars reverses the direction: the new road makes everyone faster (delta = −15 min); at the baseline it was: the new road makes everyone slower (delta = 15 min).",
+    "judgments": [
+     {
+      "claimId": "C1",
+      "claimText": "In a road network where every driver picks their own fastest route, extending the network can make the travel time longer for everyone.",
+      "quantifier": "exists",
+      "code": "not-here",
+      "label": "Does not hold here · not a refutation",
+      "text": "At N = 2000 cars, the test expression delta > 0 is false (the new road makes everyone faster). An existence claim only needs one case, so one failing point does not refute it. The registered example still stands: N = 4000 cars."
+     },
+     {
+      "claimId": "C2",
+      "claimText": "Textbook example: with 4,000 cars, opening the shortcut changes the equilibrium travel time of every driver from 65 minutes to 80 minutes.",
+      "quantifier": "instance",
+      "code": "changed-reversed",
+      "label": "Conditions changed · direction reversed",
+      "text": "This run does not test this sentence: it only speaks about N = 4000 cars. Relative to that baseline, changing the conditions to N = 2000 cars reverses the direction: the new road makes everyone faster (delta = −15 min); at the baseline it was: the new road makes everyone slower (delta = 15 min)."
+     },
+     {
+      "claimId": "C3",
+      "claimText": "Across the whole adjustable domain of this model, adding the road always makes everyone strictly slower.",
+      "quantifier": "forall",
+      "code": "counterexample",
+      "label": "Counterexample in the domain",
+      "text": "N = 2000 cars is an allowed input, yet the test expression delta > 0 is false (the new road makes everyone faster (delta = −15 min)). One counterexample is enough to refute a claim about all inputs in the domain."
+     }
+    ],
+    "explanation": {
+     "text": "With few cars both congestible roads are nearly empty, so the shortcut lets everyone skip one 45-minute fixed road.",
+     "status": "author-conjecture"
+    },
+    "enumeration": null,
+    "supports": null,
+    "author": {
+     "name": "Bob",
+     "selfDeclared": true
+    },
+    "createdAt": "2026-11-16T12:03:31.673Z"
+   }
+  },
+  {
+   "type": "verification",
+   "id": "vrf-4a967d56556ddd02",
+   "digest": "sha256-4a967d56556ddd02f4cfe467d7239929b4aa127a18a3cb1d0322cd2add963080",
+   "body": {
+    "kind": "living-paper/verification",
+    "formatVersion": 1,
+    "versionId": "lpv-f706e3a60df94aab",
+    "status": "consistent",
+    "message": "",
+    "integrity": {
+     "ok": true,
+     "expected": "sha256-f706e3a60df94aab2235d04ca7720d79469209946b4d6d92bfe30adf402e50e9",
+     "actual": "sha256-f706e3a60df94aab2235d04ca7720d79469209946b4d6d92bfe30adf402e50e9"
+    },
+    "toleranceAbs": 1e-9,
+    "runner": {
+     "language": "lp-expr",
+     "version": 1
+    },
+    "items": [
+     {
+      "target": {
+       "type": "baseline",
+       "id": "baseline",
+       "label": "Baseline"
+      },
+      "inputs": {
+       "N": 2000
+      },
+      "status": "consistent",
+      "message": "",
+      "recordedStatus": "ok",
+      "recorded": {
+       "x_old": 1000,
+       "c_old": 10,
+       "T_old": 55,
+       "x_new": 2000,
+       "c_new": 20,
+       "T_new": 40,
+       "delta": -15,
+       "T_back": 65
+      },
+      "recomputed": {
+       "x_old": 1000,
+       "c_old": 10,
+       "T_old": 55,
+       "x_new": 2000,
+       "c_new": 20,
+       "T_new": 40,
+       "delta": -15,
+       "T_back": 65
+      },
+      "comparisons": [
+       {
+        "name": "x_old",
+        "unit": "cars",
+        "recorded": 1000,
+        "recomputed": 1000,
+        "absDiff": 0,
+        "tolerance": 1e-9,
+        "pass": true
+       },
+       {
+        "name": "c_old",
+        "unit": "min",
+        "recorded": 10,
+        "recomputed": 10,
+        "absDiff": 0,
+        "tolerance": 1e-9,
+        "pass": true
+       },
+       {
+        "name": "T_old",
+        "unit": "min",
+        "recorded": 55,
+        "recomputed": 55,
+        "absDiff": 0,
+        "tolerance": 1e-9,
+        "pass": true
+       },
+       {
+        "name": "x_new",
+        "unit": "cars",
+        "recorded": 2000,
+        "recomputed": 2000,
+        "absDiff": 0,
+        "tolerance": 1e-9,
+        "pass": true
+       },
+       {
+        "name": "c_new",
+        "unit": "min",
+        "recorded": 20,
+        "recomputed": 20,
+        "absDiff": 0,
+        "tolerance": 1e-9,
+        "pass": true
+       },
+       {
+        "name": "T_new",
+        "unit": "min",
+        "recorded": 40,
+        "recomputed": 40,
+        "absDiff": 0,
+        "tolerance": 1e-9,
+        "pass": true
+       },
+       {
+        "name": "delta",
+        "unit": "min",
+        "recorded": -15,
+        "recomputed": -15,
+        "absDiff": 0,
+        "tolerance": 1e-9,
+        "pass": true
+       },
+       {
+        "name": "T_back",
+        "unit": "min",
+        "recorded": 65,
+        "recomputed": 65,
+        "absDiff": 0,
+        "tolerance": 1e-9,
+        "pass": true
+       }
+      ],
+      "localRunId": "run-1b33a44a1728a38a"
+     },
+     {
+      "target": {
+       "type": "checkpoint",
+       "id": "K1",
+       "label": "Checkpoint K1 · just above the turning point"
+      },
+      "inputs": {
+       "N": 3100
+      },
+      "status": "consistent",
+      "message": "",
+      "recordedStatus": "ok",
+      "recorded": {
+       "T_old": 60.5,
+       "T_new": 62,
+       "delta": 1.5
+      },
+      "recomputed": {
+       "x_old": 1550,
+       "c_old": 15.5,
+       "T_old": 60.5,
+       "x_new": 3100,
+       "c_new": 31,
+       "T_new": 62,
+       "delta": 1.5,
+       "T_back": 76
+      },
+      "comparisons": [
+       {
+        "name": "T_old",
+        "unit": "min",
+        "recorded": 60.5,
+        "recomputed": 60.5,
+        "absDiff": 0,
+        "tolerance": 1e-9,
+        "pass": true
+       },
+       {
+        "name": "T_new",
+        "unit": "min",
+        "recorded": 62,
+        "recomputed": 62,
+        "absDiff": 0,
+        "tolerance": 1e-9,
+        "pass": true
+       },
+       {
+        "name": "delta",
+        "unit": "min",
+        "recorded": 1.5,
+        "recomputed": 1.5,
+        "absDiff": 0,
+        "tolerance": 1e-9,
+        "pass": true
+       }
+      ],
+      "localRunId": "run-fbf74c4695d3e409"
+     },
+     {
+      "target": {
+       "type": "checkpoint",
+       "id": "K2",
+       "label": "Checkpoint K2 · tie"
+      },
+      "inputs": {
+       "N": 3000
+      },
+      "status": "consistent",
+      "message": "",
+      "recordedStatus": "ok",
+      "recorded": {
+       "T_old": 60,
+       "T_new": 60,
+       "delta": 0
+      },
+      "recomputed": {
+       "x_old": 1500,
+       "c_old": 15,
+       "T_old": 60,
+       "x_new": 3000,
+       "c_new": 30,
+       "T_new": 60,
+       "delta": 0,
+       "T_back": 75
+      },
+      "comparisons": [
+       {
+        "name": "T_old",
+        "unit": "min",
+        "recorded": 60,
+        "recomputed": 60,
+        "absDiff": 0,
+        "tolerance": 1e-9,
+        "pass": true
+       },
+       {
+        "name": "T_new",
+        "unit": "min",
+        "recorded": 60,
+        "recomputed": 60,
+        "absDiff": 0,
+        "tolerance": 1e-9,
+        "pass": true
+       },
+       {
+        "name": "delta",
+        "unit": "min",
+        "recorded": 0,
+        "recomputed": 0,
+        "absDiff": 0,
+        "tolerance": 1e-9,
+        "pass": true
+       }
+      ],
+      "localRunId": "run-ffc75d5aa6628cfb"
+     },
+     {
+      "target": {
+       "type": "checkpoint",
+       "id": "K3",
+       "label": "Checkpoint K3 · just below the turning point"
+      },
+      "inputs": {
+       "N": 2900
+      },
+      "status": "consistent",
+      "message": "",
+      "recordedStatus": "ok",
+      "recorded": {
+       "T_old": 59.5,
+       "T_new": 58,
+       "delta": -1.5
+      },
+      "recomputed": {
+       "x_old": 1450,
+       "c_old": 14.5,
+       "T_old": 59.5,
+       "x_new": 2900,
+       "c_new": 29,
+       "T_new": 58,
+       "delta": -1.5,
+       "T_back": 74
+      },
+      "comparisons": [
+       {
+        "name": "T_old",
+        "unit": "min",
+        "recorded": 59.5,
+        "recomputed": 59.5,
+        "absDiff": 0,
+        "tolerance": 1e-9,
+        "pass": true
+       },
+       {
+        "name": "T_new",
+        "unit": "min",
+        "recorded": 58,
+        "recomputed": 58,
+        "absDiff": 0,
+        "tolerance": 1e-9,
+        "pass": true
+       },
+       {
+        "name": "delta",
+        "unit": "min",
+        "recorded": -1.5,
+        "recomputed": -1.5,
+        "absDiff": 0,
+        "tolerance": 1e-9,
+        "pass": true
+       }
+      ],
+      "localRunId": "run-0272dabf571f87dd"
+     },
+     {
+      "target": {
+       "type": "checkpoint",
+       "id": "K4",
+       "label": "Checkpoint K4 · the road helps"
+      },
+      "inputs": {
+       "N": 2000
+      },
+      "status": "consistent",
+      "message": "",
+      "recordedStatus": "ok",
+      "recorded": {
+       "T_old": 55,
+       "T_new": 40,
+       "delta": -15
+      },
+      "recomputed": {
+       "x_old": 1000,
+       "c_old": 10,
+       "T_old": 55,
+       "x_new": 2000,
+       "c_new": 20,
+       "T_new": 40,
+       "delta": -15,
+       "T_back": 65
+      },
+      "comparisons": [
+       {
+        "name": "T_old",
+        "unit": "min",
+        "recorded": 55,
+        "recomputed": 55,
+        "absDiff": 0,
+        "tolerance": 1e-9,
+        "pass": true
+       },
+       {
+        "name": "T_new",
+        "unit": "min",
+        "recorded": 40,
+        "recomputed": 40,
+        "absDiff": 0,
+        "tolerance": 1e-9,
+        "pass": true
+       },
+       {
+        "name": "delta",
+        "unit": "min",
+        "recorded": -15,
+        "recomputed": -15,
+        "absDiff": 0,
+        "tolerance": 1e-9,
+        "pass": true
+       }
+      ],
+      "localRunId": "run-1b33a44a1728a38a"
+     }
+    ],
+    "verifier": {
+     "name": "Carol",
+     "selfDeclared": true
+    },
+    "verifiedAt": "2026-11-16T12:03:37.516Z",
+    "environment": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36"
+   }
+  }
+ ]
+}

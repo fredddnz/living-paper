@@ -1,0 +1,444 @@
+{
+ "format": "living-paper/package",
+ "formatVersion": 1,
+ "head": "lpv-1fb4d2adf9c492a5",
+ "exportedAt": "2026-11-16T08:15:11.032Z",
+ "exportedBy": {
+  "name": "Dave",
+  "selfDeclared": true
+ },
+ "note": "Digests are only consistency checks (is the file complete, do references match). They do not prove who the author is.",
+ "manifestDigest": "sha256-634f01d68a8c1698bd9e05874b36503ab3235aeb6d29919c5dde06a84168fd6c",
+ "records": [
+  {
+   "type": "version",
+   "id": "lpv-1fb4d2adf9c492a5",
+   "digest": "sha256-1fb4d2adf9c492a59869a7d395c4b6e108898f388870f84e5aa107aa69e86557",
+   "body": {
+    "kind": "living-paper/version",
+    "formatVersion": 1,
+    "workId": "work-e699a1927ee05efd",
+    "parentId": null,
+    "generation": 1,
+    "publishedAt": "2026-11-16T08:15:10.068Z",
+    "publisher": {
+     "name": "Dave",
+     "selfDeclared": true
+    },
+    "role": "author",
+    "contribution": "Entered the idealised Amdahl formula from blank: two sources marked separately, three assumptions, three acceptance points; published generation 1.",
+    "change": null,
+    "branch": null,
+    "spec": {
+     "title": "Give a program eight cores: is it eight times faster?",
+     "question": "If you give a program eight cores, does it run eight times faster?",
+     "intro": "Split the work of a program into two parts: a serial part that has to be done in order, and a parallel part that can be shared among several processors at the same time.",
+     "view": "generic",
+     "sources": [
+      {
+       "id": "S1",
+       "kind": "original-research",
+       "title": "Validity of the single processor approach to achieving large scale computing capabilities",
+       "authors": "Gene M. Amdahl",
+       "year": "1967",
+       "url": "https://doi.org/10.1145/1465482.1465560",
+       "locator": "Proceedings of the AFIPS Spring Joint Computer Conference, 1967, pp. 483–485",
+       "excerpt": "",
+       "excerptNote": "This work carries no original wording from the paper: the text could not be checked when the work was created. The paper argues qualitatively and does not write out the formula used below. Follow the link to read it."
+      },
+      {
+       "id": "S2",
+       "kind": "worked-example",
+       "title": "Introduction to Parallel Computing Tutorial",
+       "authors": "Lawrence Livermore National Laboratory (LLNL)",
+       "year": "online tutorial, accessed November 2026",
+       "url": "https://hpc.llnl.gov/documentation/tutorials/introduction-parallel-computing-tutorial",
+       "locator": "Subsection \"Amdahl's Law\" (under \"Potential Benefits, Limits and Costs of Parallel Programming\")",
+       "excerpt": "can be incorporated by dividing the parallel portion by N",
+       "excerptNote": "The tutorial gives the idealised formula speedup = 1 / (P/N + S), where P is the parallel fraction, N the number of processors and S the serial fraction. This work writes S as s, N as p, and P as 1 − s."
+      }
+     ],
+     "assumptions": [
+      {
+       "id": "A1",
+       "text": "Fixed workload: the total amount of work does not change when processors are added."
+      },
+      {
+       "id": "A2",
+       "text": "The parallel part is shared out ideally: p processors share it evenly, so it takes 1/p of the time."
+      },
+      {
+       "id": "A3",
+       "text": "No overhead: communication, synchronisation and scheduling cost nothing."
+      }
+     ],
+     "parameters": [
+      {
+       "name": "s",
+       "label": "Serial fraction",
+       "unit": "",
+       "kind": "real",
+       "min": 0,
+       "max": 1,
+       "step": null,
+       "baseline": 0,
+       "assumptionIds": [],
+       "note": "The share of the program that must run serially."
+      },
+      {
+       "name": "p",
+       "label": "Processors",
+       "unit": "processors",
+       "kind": "integer",
+       "min": 1,
+       "max": 64,
+       "step": null,
+       "baseline": 8,
+       "assumptionIds": [],
+       "note": ""
+      }
+     ],
+     "outputs": [
+      {
+       "name": "S",
+       "label": "Speedup",
+       "unit": "×",
+       "expr": "1 / (s + (1 - s)/p)",
+       "assumptionIds": [
+        "A1",
+        "A2",
+        "A3"
+       ],
+       "note": "Take the single-processor time as 1. The serial part takes s and the parallel part takes (1 − s)/p.",
+       "primary": true
+      }
+     ],
+     "comparison": null,
+     "claims": [
+      {
+       "id": "C1",
+       "text": "By the idealised formula, a fully parallel program (s = 0) runs exactly 8 times faster on 8 processors.",
+       "quantifier": "instance",
+       "predicate": "S == 8",
+       "provenance": "adapter",
+       "author": "Dave (derived from the LLNL tutorial formula)",
+       "scope": "Only this one example: s = 0, p = 8.",
+       "sourceId": "S2",
+       "quote": "",
+       "locator": "The formula in the subsection \"Amdahl's Law\"",
+       "at": {
+        "s": 0,
+        "p": 8
+       },
+       "expectedText": {
+        "S": "8"
+       },
+       "expected": {
+        "S": 8
+       }
+      },
+      {
+       "id": "C2",
+       "text": "As long as there is a serial part (s > 0), the speedup never exceeds 1/s, however many processors are added.",
+       "quantifier": "forall",
+       "predicate": "s == 0 or S <= 1/s",
+       "provenance": "adapter",
+       "author": "Dave (a formula for Amdahl's argument)",
+       "scope": "The whole adjustable domain of this work. The paper argues qualitatively and does not write this expression.",
+       "sourceId": "S1",
+       "quote": "",
+       "locator": "The argument of the whole paper, pp. 483–485",
+       "at": null,
+       "expectedText": null,
+       "expected": null
+      }
+     ],
+     "baseline": {
+      "expectedText": {
+       "S": "8"
+      },
+      "expected": {
+       "S": 8
+      },
+      "evidenceType": "model-derivation"
+     },
+     "checkpoints": [
+      {
+       "id": "K1",
+       "label": "four processors, a quarter serial",
+       "sourceId": null,
+       "inputs": {
+        "s": 0.25,
+        "p": 4
+       },
+       "expectedText": {
+        "S": "16/7"
+       },
+       "expected": {
+        "S": 2.2857142857142856
+       }
+      },
+      {
+       "id": "K2",
+       "label": "eight processors, a quarter serial",
+       "sourceId": null,
+       "inputs": {
+        "s": 0.25,
+        "p": 8
+       },
+       "expectedText": {
+        "S": "32/11"
+       },
+       "expected": {
+        "S": 2.909090909090909
+       }
+      }
+     ],
+     "tolerance": {
+      "abs": 1e-9
+     },
+     "challenge": {
+      "prompt": "Change the serial fraction from 0 to 0.25, then raise the processors from 4 to 8. What happens?",
+      "guessPrompt": "Take a guess: how many times faster does a fully parallel program run on 8 cores?",
+      "guessOptions": [
+       {
+        "label": "exactly 8 times",
+        "when": "S == 8"
+       },
+       {
+        "label": "less than 8 times",
+        "when": "S < 8"
+       },
+       {
+        "label": "more than 8 times",
+        "when": "S > 8"
+       }
+      ]
+     },
+     "derivation": "Take the single-processor time as 1. The serial part takes s. The parallel part, 1 − s, takes (1 − s)/p when p processors share it evenly. The total time is s + (1 − s)/p, so the speedup is S = 1 / (s + (1 − s)/p). As p grows, S approaches 1/s but never exceeds it.",
+     "license": "The 1967 paper by Amdahl and the LLNL tutorial belong to their respective rights holders; this work carries only locators and one short excerpt. The original research (a qualitative argument) and the idealised formula used here are marked separately. The content of this work itself may be adapted with attribution.",
+     "runner": {
+      "language": "lp-expr",
+      "version": 1
+     }
+    }
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-0419640ef38aa6bc",
+   "digest": "sha256-0419640ef38aa6bc2baaef85bdb1db19d7f17827cb313a50556ecaf83535f84e",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "versionId": "lpv-1fb4d2adf9c492a5",
+    "purpose": "explore",
+    "inputs": {
+     "s": 0.25,
+     "p": 3.5
+    },
+    "status": "out-of-domain",
+    "outputs": {},
+    "units": {
+     "s": "",
+     "p": "processors",
+     "S": "×"
+    },
+    "evidenceType": "model-derivation",
+    "runner": {
+     "language": "lp-expr",
+     "version": 1
+    },
+    "trace": [],
+    "domainErrors": [
+     {
+      "name": "p",
+      "message": "p = 3.5 is not a whole number. This work only allows p to be any whole number from 1 to 64 processors."
+     }
+    ],
+    "error": null,
+    "executedBy": {
+     "name": "Dave",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-16T08:15:10.941Z"
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-2637ffe5e0261ba1",
+   "digest": "sha256-2637ffe5e0261ba13512a48d655b0504d7499b3903a3e634e392e22383d49403",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "versionId": "lpv-1fb4d2adf9c492a5",
+    "purpose": "explore",
+    "inputs": {
+     "s": 0.25,
+     "p": 4
+    },
+    "status": "ok",
+    "outputs": {
+     "S": 2.2857142857142856
+    },
+    "units": {
+     "s": "",
+     "p": "processors",
+     "S": "×"
+    },
+    "evidenceType": "model-derivation",
+    "runner": {
+     "language": "lp-expr",
+     "version": 1
+    },
+    "trace": [
+     {
+      "name": "S",
+      "expr": "1 / (s + (1 - s) / p)",
+      "substituted": "1 / (0.25 + (1 - 0.25) / 4)",
+      "value": 2.2857142857142856
+     }
+    ],
+    "domainErrors": [],
+    "error": null,
+    "executedBy": {
+     "name": "Dave",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-16T08:15:10.444Z"
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-33e29a9b397f0aa7",
+   "digest": "sha256-33e29a9b397f0aa75f3f6dcccb318760cd0a2dad387069d8d1d75b34f87d98ce",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "versionId": "lpv-1fb4d2adf9c492a5",
+    "purpose": "baseline",
+    "inputs": {
+     "s": 0,
+     "p": 8
+    },
+    "status": "ok",
+    "outputs": {
+     "S": 8
+    },
+    "units": {
+     "s": "",
+     "p": "processors",
+     "S": "×"
+    },
+    "evidenceType": "model-derivation",
+    "runner": {
+     "language": "lp-expr",
+     "version": 1
+    },
+    "trace": [
+     {
+      "name": "S",
+      "expr": "1 / (s + (1 - s) / p)",
+      "substituted": "1 / (0 + (1 - 0) / 8)",
+      "value": 8
+     }
+    ],
+    "domainErrors": [],
+    "error": null,
+    "executedBy": {
+     "name": "Dave",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-16T08:15:10.068Z"
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-b95be1fa9ecd7722",
+   "digest": "sha256-b95be1fa9ecd7722a515df0e7552329a78c351d777963b3333a84a0f0fb2e391",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "versionId": "lpv-1fb4d2adf9c492a5",
+    "purpose": "baseline",
+    "inputs": {
+     "s": 0,
+     "p": 8
+    },
+    "status": "ok",
+    "outputs": {
+     "S": 8
+    },
+    "units": {
+     "s": "",
+     "p": "processors",
+     "S": "×"
+    },
+    "evidenceType": "model-derivation",
+    "runner": {
+     "language": "lp-expr",
+     "version": 1
+    },
+    "trace": [
+     {
+      "name": "S",
+      "expr": "1 / (s + (1 - s) / p)",
+      "substituted": "1 / (0 + (1 - 0) / 8)",
+      "value": 8
+     }
+    ],
+    "domainErrors": [],
+    "error": null,
+    "executedBy": {
+     "name": "Dave",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-16T08:15:10.226Z"
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-c80780b39df51656",
+   "digest": "sha256-c80780b39df516567c86937ea7d5f9685ebb7ba7d767991617ce35ef09cd0f8c",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "versionId": "lpv-1fb4d2adf9c492a5",
+    "purpose": "explore",
+    "inputs": {
+     "s": 0.25,
+     "p": 8
+    },
+    "status": "ok",
+    "outputs": {
+     "S": 2.909090909090909
+    },
+    "units": {
+     "s": "",
+     "p": "processors",
+     "S": "×"
+    },
+    "evidenceType": "model-derivation",
+    "runner": {
+     "language": "lp-expr",
+     "version": 1
+    },
+    "trace": [
+     {
+      "name": "S",
+      "expr": "1 / (s + (1 - s) / p)",
+      "substituted": "1 / (0.25 + (1 - 0.25) / 8)",
+      "value": 2.909090909090909
+     }
+    ],
+    "domainErrors": [],
+    "error": null,
+    "executedBy": {
+     "name": "Dave",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-16T08:15:10.689Z"
+   }
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+  "channel": "msedge",
+  "started": "2026-11-17T09:15:33.864Z",
+  "checks": [
+    {
+      "name": "The library opens a real sample PDF directly into its automatically assembled story",
+      "pass": true
+    },
+    {
+      "name": "The method can be paused and each animated step resolves to its printed sentence",
+      "pass": true
+    },
+    {
+      "name": "Predicting the rebound reveals both reported heights and the source page",
+      "pass": true
+    },
+    {
+      "name": "The row control selects complete table rows",
+      "pass": true
+    },
+    {
+      "name": "The moving curve uses real printed inputs, stops, and preserves live numeric values",
+      "pass": true
+    },
+    {
+      "name": "An automatic equation draft publishes and exports through the normal studio",
+      "pass": true,
+      "actual": "lpv-b41df74cdce548e6"
+    },
+    {
+      "name": "A fresh reader independently recomputes the exported experiment",
+      "pass": true
+    },
+    {
+      "name": "A newly printed, unregistered PDF uses its own coefficients and flags a discordant observation",
+      "pass": true,
+      "actual": {
+        "equation": "E = 2 × z + 10",
+        "input": 6,
+        "computed": 22,
+        "printed": 25
+      }
+    },
+    {
+      "name": "A qualitative PDF with the same filename produces a different, source-grounded game on a narrow screen",
+      "pass": true
+    },
+    {
+      "name": "Scrubbing a term map changes the counted passage and the exact original page",
+      "pass": true
+    },
+    {
+      "name": "A Chinese source is readable in the English interface",
+      "pass": true
+    },
+    {
+      "name": "A new cooling paper animates the two signed measurements in the direction printed",
+      "pass": true
+    },
+    {
+      "name": "The real 19-page chapter also plays through the general reader with an unregistered edition fingerprint",
+      "pass": true
+    },
+    {
+      "name": "No remote requests, AI draft calls or browser errors",
+      "pass": true
+    }
+  ],
+  "issues": [],
+  "draftRequests": 0,
+  "browser": "157.0.4341.60",
+  "finished": "2026-11-17T09:15:47.164Z",
+  "passed": 14
+}

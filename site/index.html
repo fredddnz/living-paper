@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn research findings into experiments you can play, change and independently re-run. Try the One-Minute Battery Trader in your browser.">
+  <title>Living Paper · Play the experiment</title>
+  <link rel="stylesheet" href="./site.css">
+</head>
+<body>
+  <header><a class="wordmark" href="./">Living Paper</a><a href="https://github.com/fredddnz/living-paper">GitHub</a></header>
+  <main>
+    <section class="intro">
+      <h1>Turn research findings into experiments you can play, change and <em>re-run.</em></h1>
+      <div class="actions"><a class="primary" href="./app.html#/trader">Live Demo</a><a href="./app.html#/">Open a paper</a></div>
+    </section>
+    <figure>
+      <a class="screen" href="./app.html#/trader" aria-label="Play One-Minute Battery Trader"><img src="./media/battery-trader.png" alt="The battery trader showing the actual sale at hour 3 and a ten-dollar loss for the forecast with the smaller average error."></a>
+      <figcaption>One-Minute Battery Trader. Two forecasts, three prices and one decision about when to sell.</figcaption>
+    </figure>
+    <div class="guide">
+      <section><h2>Try a round</h2><ol><li>Choose a forecast and settle the trade.</li><li>Change the market, write your finding and sign with a display name.</li><li>Give the file to another reader. They can open it and recompute the result.</li></ol>
+      <a href="./samples/late-rally-challenge.lpaper.json" download>Download a challenge to re-run</a></section>
+      <section><h2>Read the code</h2><p>Start with the <a href="https://github.com/fredddnz/living-paper/blob/main/public/core/battery-trader.js">trading rule</a>. Follow a decision through the <a href="https://github.com/fredddnz/living-paper/blob/main/public/ui/scenario-round.js">reader controls</a> and into the <a href="https://github.com/fredddnz/living-paper/blob/main/public/core/pkg.js">independent verifier</a>.</p>
+      <p>The <a href="./app.html#/machine/forecast-battery">four-paper energy example</a> lets you remove a study and see which conclusions still hold.</p></section>
+    </div>
+    <section class="goal"><h2>Why Living Paper exists</h2><p>A reader should be able to change an assumption, test whether a published result survives, and pass that experiment to the next reader.</p></section>
+  </main>
+  <footer><span>Living Paper</span><a href="https://github.com/fredddnz/living-paper#run-locally">Run it locally</a></footer>
+</body>
+</html>

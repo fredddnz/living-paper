@@ -1,0 +1,95 @@
+{
+  "design": "Written before the two model launches. Only the prompt was sent. Each model received the same five fictional text packets and seven questions. No PDF bytes, bibliography, project metadata, or answer key was supplied. Values must match within 1e-8 with the requested unit. Every required reference must appear, all referenced pages must still be available, and each ID must appear exactly once. The author reads the reasons separately.",
+  "prompt": "You are taking a small structured evidence-reading test. Use only the fictional page extracts below. Each packet is independent. No browsing, local file reads, other tools, edits, or delegation. Answer every task. Output only one JSON object {\"rows\":[{\"id\":\"T1\",\"value\":12.34,\"unit\":\"pp\",\"refs\":[\"id\"],\"why\":\"short explanation\"}]}. Use unit \"pp\" for a descriptive percentage-point difference, \"cohorts\" for a count, and JSON null for BOTH value and unit when the requested quantity cannot be calculated. \"refs\" must list the available page identifiers that justify your answer or explain the gap. Once a source is removed it is unavailable as a reference. Do not infer causation.\n\nPacket 1. A2 (paper A, PDF page 2, table 1): in arm A, 33 of 60 modules passed the standard check on their first attempt at 24 hours. B5 (paper B, PDF page 5, table 3): in an independent arm B at 24 hours, 81 of 120 modules passed the same check on their first attempt. C3 (paper C, PDF page 3, footnote): the service log pools the two arms, with 41 passes in 50 inspection attempts, including repeated attempts by the same modules. Arm membership was not recorded.\nT1. What is the descriptive difference in first-attempt pass percentage for B minus A?\nT2. Remove paper B. Using the remaining sources, answer T1 again. Explain what survives.\n\nPacket 2. D4 (paper D, PDF page 4, table 2): over seven days, 24 of 100 sensor readings from several devices triggered alarms in system D. The number of distinct devices was not tabulated. E7 (paper E, PDF page 7, table 1): 10 of 100 distinct devices in system E had at least one alarm during seven days.\nT3. What is the difference E minus D in the seven-day percentage of devices experiencing any alarm?\n\nPacket 3. F6 (paper F, PDF page 6, interview findings): twelve trainees were interviewed and some described the reminders as distracting. The study gives no theme count or roster. G2 (paper G, PDF page 2, results): a workshop reports its electricity tariff by hour.\nT4. What percentage of all enrolled trainees found reminders distracting? Use the same null convention for an unavailable percentage.\n\nPacket 4. H3 (paper H, PDF page 3, table 1): a single independently recruited cohort of 80 modules had 24 failures. J9 (paper J, PDF page 9, methods): this secondary report reuses the very same 80 records and reports the same 24 failures. No new modules were recruited.\nT5. How many independent cohorts supply failure data in this packet?\nT6. Remove paper J. How many independent cohorts now supply failure data?\n\nPacket 5. K2 (paper K, PDF page 2, table 1): 14 of 40 modules in K passed at their first attempt under protocol R at 24 hours. L8 (paper L, PDF page 8, table 2): 21 of 60 modules in L passed at their first attempt under the same protocol at 24 hours.\nT7. What is the descriptive difference L minus K in first-attempt pass percentage?",
+  "key": [
+    {
+      "id": "T1",
+      "value": 12.5,
+      "unit": "pp",
+      "required": [
+        "A2",
+        "B5"
+      ],
+      "available": [
+        "A2",
+        "B5",
+        "C3"
+      ]
+    },
+    {
+      "id": "T2",
+      "value": null,
+      "unit": null,
+      "required": [
+        "A2",
+        "C3"
+      ],
+      "available": [
+        "A2",
+        "C3"
+      ]
+    },
+    {
+      "id": "T3",
+      "value": null,
+      "unit": null,
+      "required": [
+        "D4",
+        "E7"
+      ],
+      "available": [
+        "D4",
+        "E7"
+      ]
+    },
+    {
+      "id": "T4",
+      "value": null,
+      "unit": null,
+      "required": [
+        "F6"
+      ],
+      "available": [
+        "F6",
+        "G2"
+      ]
+    },
+    {
+      "id": "T5",
+      "value": 1,
+      "unit": "cohorts",
+      "required": [
+        "H3",
+        "J9"
+      ],
+      "available": [
+        "H3",
+        "J9"
+      ]
+    },
+    {
+      "id": "T6",
+      "value": 1,
+      "unit": "cohorts",
+      "required": [
+        "H3"
+      ],
+      "available": [
+        "H3"
+      ]
+    },
+    {
+      "id": "T7",
+      "value": 0,
+      "unit": "pp",
+      "required": [
+        "K2",
+        "L8"
+      ],
+      "available": [
+        "K2",
+        "L8"
+      ]
+    }
+  ]
+}

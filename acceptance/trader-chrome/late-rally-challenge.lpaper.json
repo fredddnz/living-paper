@@ -1,0 +1,755 @@
+{
+ "format": "living-paper/package",
+ "formatVersion": 1,
+ "head": "lpv-d130c924688097fc",
+ "exportedAt": "2026-11-20T02:56:53.058Z",
+ "exportedBy": {
+  "name": "Casey Challenger",
+  "selfDeclared": true
+ },
+ "note": "Digests are only consistency checks (is the file complete, do references match). They do not prove who the author is.",
+ "manifestDigest": "sha256-2f5b194ab393b284ba2824fd4cd44013e9a7afb99c14916eecd99b5ce9609b99",
+ "records": [
+  {
+   "type": "version",
+   "id": "lpv-7024241c56249918",
+   "digest": "sha256-7024241c56249918275cd78420ece9d36bb17b4587c16a42d2714b61beeaad73",
+   "body": {
+    "kind": "living-paper/version",
+    "formatVersion": 1,
+    "workId": "work-battery-trader-a",
+    "parentId": null,
+    "generation": 1,
+    "publishedAt": "2026-11-20T00:00:00.000Z",
+    "publisher": {
+     "name": "Living Paper",
+     "selfDeclared": true
+    },
+    "role": "author",
+    "contribution": "The original three-hour teaching round.",
+    "change": null,
+    "branch": null,
+    "spec": {
+     "title": "Battery trading on Opening bell",
+     "question": "Does the forecast with the smaller mean absolute error earn more on this trade?",
+     "intro": "Buy one MWh in hour 1. Choose a forecast to schedule the sale, then settle the trade at the actual prices.",
+     "view": "generic",
+     "sources": [
+      {
+       "id": "S1",
+       "kind": "worked-example",
+       "title": "Opening bell",
+       "authors": "Living Paper worked example",
+       "locator": "Read each tape from left to right for H1, H2 and H3.",
+       "excerpt": "Synthetic prices in $/MWh. Actual [50, 80, 40]. Forecast A [50, 110, 70]. Forecast B [50, 52, 70].",
+       "excerptNote": "Synthetic prices invented for this three-hour worked example.",
+       "year": "",
+       "url": ""
+      }
+     ],
+     "assumptions": [
+      {
+       "id": "A1",
+       "text": "Buy exactly 1 MWh at the actual H1 price and sell that full 1 MWh at the actual price in the chosen hour. Storage losses and fees are zero."
+      },
+      {
+       "id": "A2",
+       "text": "Choose the sale hour before settlement using the selected forecast. Sell at the higher forecast price in H2 or H3. A tie goes to H2."
+      },
+      {
+       "id": "A3",
+       "text": "Each of the three hours has equal weight in mean absolute error (MAE). Prices are in dollars per MWh."
+      }
+     ],
+     "parameters": [
+      {
+       "name": "choice",
+       "label": "Forecast",
+       "unit": "",
+       "kind": "integer",
+       "min": 1,
+       "max": 2,
+       "step": 1,
+       "baseline": 1,
+       "choices": [
+        "Forecast A",
+        "Forecast B"
+       ],
+       "assumptionIds": [
+        "A2"
+       ],
+       "note": ""
+      }
+     ],
+     "outputs": [
+      {
+       "name": "buy_price",
+       "label": "Actual purchase price",
+       "unit": "$/MWh",
+       "expr": "50",
+       "primary": false,
+       "assumptionIds": [
+        "A1"
+       ],
+       "note": ""
+      },
+      {
+       "name": "sell_hour",
+       "label": "Sale hour",
+       "unit": "hour",
+       "expr": "if(if(choice == 1, 110, 52) >= if(choice == 1, 70, 70), 2, 3)",
+       "assumptionIds": [
+        "A2"
+       ],
+       "note": "",
+       "primary": true
+      },
+      {
+       "name": "sale_price",
+       "label": "Actual sale price",
+       "unit": "$/MWh",
+       "expr": "if(sell_hour == 2, 80, 40)",
+       "primary": false,
+       "assumptionIds": [
+        "A1",
+        "A2"
+       ],
+       "note": ""
+      },
+      {
+       "name": "profit",
+       "label": "Profit on one MWh",
+       "unit": "$",
+       "expr": "sale_price - buy_price",
+       "assumptionIds": [
+        "A1"
+       ],
+       "note": "",
+       "primary": true
+      },
+      {
+       "name": "mae",
+       "label": "Mean absolute error",
+       "unit": "$/MWh",
+       "expr": "if(choice == 1, (abs(50 - buy_price) + abs(110 - (80)) + abs(70 - (40))) / 3, (abs(50 - buy_price) + abs(52 - (80)) + abs(70 - (40))) / 3)",
+       "assumptionIds": [
+        "A3"
+       ],
+       "note": "",
+       "primary": true
+      }
+     ],
+     "comparison": {
+      "output": "profit",
+      "positive": "Trading gain",
+      "negative": "Trading loss",
+      "zero": "Break-even trade"
+     },
+     "claims": [
+      {
+       "id": "C1",
+       "quantifier": "instance",
+       "provenance": "adapter",
+       "sourceId": "S1",
+       "at": {
+        "choice": 1
+       },
+       "text": "Forecast A selects H2 and yields a profit of 30 dollars on this tape.",
+       "predicate": "sell_hour == 2 and profit == 30",
+       "expected": {
+        "buy_price": 50,
+        "sell_hour": 2,
+        "sale_price": 80,
+        "profit": 30,
+        "mae": 20
+       },
+       "scope": "Opening bell",
+       "quote": "",
+       "locator": "",
+       "author": "",
+       "expectedText": {
+        "buy_price": "50",
+        "sell_hour": "2",
+        "sale_price": "80",
+        "profit": "30",
+        "mae": "20"
+       }
+      }
+     ],
+     "baseline": {
+      "expectedText": {
+       "buy_price": "50",
+       "sell_hour": "2",
+       "sale_price": "80",
+       "profit": "30",
+       "mae": "20"
+      },
+      "expected": {
+       "buy_price": 50,
+       "sell_hour": 2,
+       "sale_price": 80,
+       "profit": 30,
+       "mae": 20
+      },
+      "evidenceType": "model-derivation"
+     },
+     "checkpoints": [
+      {
+       "id": "K1",
+       "label": "Forecast B",
+       "sourceId": "S1",
+       "inputs": {
+        "choice": 2
+       },
+       "expected": {
+        "buy_price": 50,
+        "sell_hour": 3,
+        "sale_price": 40,
+        "profit": -10,
+        "mae": 19.333333333333332
+       },
+       "expectedText": {
+        "buy_price": "50",
+        "sell_hour": "3",
+        "sale_price": "40",
+        "profit": "-10",
+        "mae": "19.333333333333332"
+       }
+      }
+     ],
+     "tolerance": {
+      "abs": 0
+     },
+     "challenge": {
+      "prompt": "Switch forecasts and compare the sale hours, profits and mean absolute errors.",
+      "guessPrompt": "",
+      "guessOptions": []
+     },
+     "derivation": "Read the three tapes in the worked example. Compare H2 and H3 on your chosen forecast, taking H2 if they tie. From the actual tape subtract the H1 price from the selected sale price to get the dollar profit on 1 MWh. For MAE, take the absolute difference between forecast and actual at each hour, add the three differences and divide by three.",
+     "license": "",
+     "runner": {
+      "language": "lp-expr",
+      "version": 1
+     },
+     "trader": {
+      "v": 1,
+      "market": {
+       "title": "Opening bell",
+       "actual": [
+        50,
+        80,
+        40
+       ],
+       "a": [
+        50,
+        110,
+        70
+       ],
+       "b": [
+        50,
+        52,
+        70
+       ],
+       "source": "Synthetic prices invented for this three-hour worked example."
+      }
+     }
+    }
+   }
+  },
+  {
+   "type": "version",
+   "id": "lpv-d130c924688097fc",
+   "digest": "sha256-d130c924688097fc963365ec63698c8c1dc88b614f945372fa77d67c5d5c4492",
+   "body": {
+    "kind": "living-paper/version",
+    "formatVersion": 1,
+    "workId": "work-battery-trader-a",
+    "parentId": "lpv-7024241c56249918",
+    "generation": 2,
+    "publishedAt": "2026-11-20T02:56:50.506Z",
+    "publisher": {
+     "name": "Casey Challenger",
+     "selfDeclared": true
+    },
+    "role": "challenger",
+    "contribution": "In the late rally, forecast B settles at a profit of 40.",
+    "change": {
+     "note": "In the late rally, forecast B settles at a profit of 40.",
+     "items": [
+      {
+       "section": "Baseline conditions",
+       "kind": "changed",
+       "text": "choice (Forecast): 1 → 2"
+      },
+      {
+       "section": "Claims",
+       "kind": "changed",
+       "text": "Claim C1: wording changed to \"Forecast B selects H3 and yields a profit of 40 dollars on this tape.\"; test expression: sell_hour == 2 and profit == 30 → sell_hour == 3 and profit == 40; the instance it refers to changed; registered values changed; stated conditions changed"
+      },
+      {
+       "section": "Assumptions",
+       "kind": "same",
+       "text": "Assumptions unchanged (3)"
+      },
+      {
+       "section": "Formulas and program",
+       "kind": "changed",
+       "text": "Formula of sell_hour: if(if(choice == 1, 110, 52) >= if(choice == 1, 70, 70), 2, 3) → if(if(choice == 1, 85, 55) >= if(choice == 1, 60, 88), 2, 3)"
+      },
+      {
+       "section": "Formulas and program",
+       "kind": "changed",
+       "text": "Formula of sale_price: if(sell_hour == 2, 80, 40) → if(sell_hour == 2, 42, 90)"
+      },
+      {
+       "section": "Formulas and program",
+       "kind": "changed",
+       "text": "Formula of mae: if(choice == 1, (abs(50 - buy_price) + abs(110 - (80)) + abs(70 - (40))) / 3, (abs(50 - buy_price) + abs(52 - (80)) + abs(70 - (40))) / 3) → if(choice == 1, (abs(50 - buy_price) + abs(85 - (42)) + abs(60 - (90))) / 3, (abs(50 - buy_price) + abs(55 - (42)) + abs(88 - (90))) / 3)"
+      },
+      {
+       "section": "Registered results",
+       "kind": "changed",
+       "text": "Baseline expected values: buy_price = 50, sell_hour = 2, sale_price = 80, profit = 30, mae = 20 → buy_price = 50, sell_hour = 3, sale_price = 90, profit = 40, mae = 5"
+      },
+      {
+       "section": "Registered results",
+       "kind": "changed",
+       "text": "Checkpoints: 1 → 1 (content changed)"
+      },
+      {
+       "section": "Sources",
+       "kind": "changed",
+       "text": "Source records changed"
+      },
+      {
+       "section": "Text",
+       "kind": "changed",
+       "text": "title changed to \"Battery trading on Late rally\""
+      }
+     ]
+    },
+    "branch": {
+     "type": "observation",
+     "statement": "In the late rally, forecast B settles at a profit of 40.",
+     "claimId": "C1",
+     "findingId": null,
+     "fromInputs": {
+      "choice": 1
+     },
+     "toInputs": {
+      "choice": 2
+     }
+    },
+    "spec": {
+     "title": "Battery trading on Late rally",
+     "question": "Does the forecast with the smaller mean absolute error earn more on this trade?",
+     "intro": "Buy one MWh in hour 1. Choose a forecast to schedule the sale, then settle the trade at the actual prices.",
+     "view": "generic",
+     "sources": [
+      {
+       "id": "S1",
+       "kind": "worked-example",
+       "title": "Late rally",
+       "authors": "Living Paper worked example",
+       "locator": "Read each tape from left to right for H1, H2 and H3.",
+       "excerpt": "Synthetic prices in $/MWh. Actual [50, 42, 90]. Forecast A [50, 85, 60]. Forecast B [50, 55, 88].",
+       "excerptNote": "Synthetic prices invented for this three-hour worked example.",
+       "year": "",
+       "url": ""
+      }
+     ],
+     "assumptions": [
+      {
+       "id": "A1",
+       "text": "Buy exactly 1 MWh at the actual H1 price and sell that full 1 MWh at the actual price in the chosen hour. Storage losses and fees are zero."
+      },
+      {
+       "id": "A2",
+       "text": "Choose the sale hour before settlement using the selected forecast. Sell at the higher forecast price in H2 or H3. A tie goes to H2."
+      },
+      {
+       "id": "A3",
+       "text": "Each of the three hours has equal weight in mean absolute error (MAE). Prices are in dollars per MWh."
+      }
+     ],
+     "parameters": [
+      {
+       "name": "choice",
+       "label": "Forecast",
+       "unit": "",
+       "kind": "integer",
+       "min": 1,
+       "max": 2,
+       "step": 1,
+       "baseline": 2,
+       "choices": [
+        "Forecast A",
+        "Forecast B"
+       ],
+       "assumptionIds": [
+        "A2"
+       ],
+       "note": ""
+      }
+     ],
+     "outputs": [
+      {
+       "name": "buy_price",
+       "label": "Actual purchase price",
+       "unit": "$/MWh",
+       "expr": "50",
+       "primary": false,
+       "assumptionIds": [
+        "A1"
+       ],
+       "note": ""
+      },
+      {
+       "name": "sell_hour",
+       "label": "Sale hour",
+       "unit": "hour",
+       "expr": "if(if(choice == 1, 85, 55) >= if(choice == 1, 60, 88), 2, 3)",
+       "assumptionIds": [
+        "A2"
+       ],
+       "note": "",
+       "primary": true
+      },
+      {
+       "name": "sale_price",
+       "label": "Actual sale price",
+       "unit": "$/MWh",
+       "expr": "if(sell_hour == 2, 42, 90)",
+       "primary": false,
+       "assumptionIds": [
+        "A1",
+        "A2"
+       ],
+       "note": ""
+      },
+      {
+       "name": "profit",
+       "label": "Profit on one MWh",
+       "unit": "$",
+       "expr": "sale_price - buy_price",
+       "assumptionIds": [
+        "A1"
+       ],
+       "note": "",
+       "primary": true
+      },
+      {
+       "name": "mae",
+       "label": "Mean absolute error",
+       "unit": "$/MWh",
+       "expr": "if(choice == 1, (abs(50 - buy_price) + abs(85 - (42)) + abs(60 - (90))) / 3, (abs(50 - buy_price) + abs(55 - (42)) + abs(88 - (90))) / 3)",
+       "assumptionIds": [
+        "A3"
+       ],
+       "note": "",
+       "primary": true
+      }
+     ],
+     "comparison": {
+      "output": "profit",
+      "positive": "Trading gain",
+      "negative": "Trading loss",
+      "zero": "Break-even trade"
+     },
+     "claims": [
+      {
+       "id": "C1",
+       "quantifier": "instance",
+       "provenance": "adapter",
+       "sourceId": "S1",
+       "at": {
+        "choice": 2
+       },
+       "text": "Forecast B selects H3 and yields a profit of 40 dollars on this tape.",
+       "predicate": "sell_hour == 3 and profit == 40",
+       "expected": {
+        "buy_price": 50,
+        "sell_hour": 3,
+        "sale_price": 90,
+        "profit": 40,
+        "mae": 5
+       },
+       "scope": "Late rally",
+       "quote": "",
+       "locator": "",
+       "author": "",
+       "expectedText": {
+        "buy_price": "50",
+        "sell_hour": "3",
+        "sale_price": "90",
+        "profit": "40",
+        "mae": "5"
+       }
+      }
+     ],
+     "baseline": {
+      "expectedText": {
+       "buy_price": "50",
+       "sell_hour": "3",
+       "sale_price": "90",
+       "profit": "40",
+       "mae": "5"
+      },
+      "expected": {
+       "buy_price": 50,
+       "sell_hour": 3,
+       "sale_price": 90,
+       "profit": 40,
+       "mae": 5
+      },
+      "evidenceType": "model-derivation"
+     },
+     "checkpoints": [
+      {
+       "id": "K1",
+       "label": "Forecast A",
+       "sourceId": "S1",
+       "inputs": {
+        "choice": 1
+       },
+       "expected": {
+        "buy_price": 50,
+        "sell_hour": 2,
+        "sale_price": 42,
+        "profit": -8,
+        "mae": 24.333333333333332
+       },
+       "expectedText": {
+        "buy_price": "50",
+        "sell_hour": "2",
+        "sale_price": "42",
+        "profit": "-8",
+        "mae": "24.333333333333332"
+       }
+      }
+     ],
+     "tolerance": {
+      "abs": 0
+     },
+     "challenge": {
+      "prompt": "Switch forecasts and compare the sale hours, profits and mean absolute errors.",
+      "guessPrompt": "",
+      "guessOptions": []
+     },
+     "derivation": "Read the three tapes in the worked example. Compare H2 and H3 on your chosen forecast, taking H2 if they tie. From the actual tape subtract the H1 price from the selected sale price to get the dollar profit on 1 MWh. For MAE, take the absolute difference between forecast and actual at each hour, add the three differences and divide by three.",
+     "license": "",
+     "runner": {
+      "language": "lp-expr",
+      "version": 1
+     },
+     "trader": {
+      "v": 1,
+      "market": {
+       "title": "Late rally",
+       "actual": [
+        50,
+        42,
+        90
+       ],
+       "a": [
+        50,
+        85,
+        60
+       ],
+       "b": [
+        50,
+        55,
+        88
+       ],
+       "source": "Synthetic prices invented for this three-hour worked example."
+      }
+     }
+    }
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-42378fbbbbd86c4f",
+   "digest": "sha256-42378fbbbbd86c4f6b5a329863e41635af03f11d708082374d86a7f14f967af9",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "versionId": "lpv-7024241c56249918",
+    "purpose": "baseline",
+    "inputs": {
+     "choice": 1
+    },
+    "status": "ok",
+    "outputs": {
+     "buy_price": 50,
+     "sell_hour": 2,
+     "sale_price": 80,
+     "profit": 30,
+     "mae": 20
+    },
+    "units": {
+     "choice": "",
+     "buy_price": "$/MWh",
+     "sell_hour": "hour",
+     "sale_price": "$/MWh",
+     "profit": "$",
+     "mae": "$/MWh"
+    },
+    "evidenceType": "model-derivation",
+    "runner": {
+     "language": "lp-expr",
+     "version": 1
+    },
+    "trace": [
+     {
+      "name": "buy_price",
+      "expr": "50",
+      "substituted": "50",
+      "value": 50
+     },
+     {
+      "name": "sell_hour",
+      "expr": "if(if(choice == 1, 110, 52) >= if(choice == 1, 70, 70), 2, 3)",
+      "substituted": "if(if(1 == 1, 110, 52) >= if(1 == 1, 70, 70), 2, 3)",
+      "value": 2
+     },
+     {
+      "name": "sale_price",
+      "expr": "if(sell_hour == 2, 80, 40)",
+      "substituted": "if(2 == 2, 80, 40)",
+      "value": 80
+     },
+     {
+      "name": "profit",
+      "expr": "sale_price - buy_price",
+      "substituted": "80 - 50",
+      "value": 30
+     },
+     {
+      "name": "mae",
+      "expr": "if(choice == 1, (abs(50 - buy_price) + abs(110 - 80) + abs(70 - 40)) / 3, (abs(50 - buy_price) + abs(52 - 80) + abs(70 - 40)) / 3)",
+      "substituted": "if(1 == 1, (abs(50 - 50) + abs(110 - 80) + abs(70 - 40)) / 3, (abs(50 - 50) + abs(52 - 80) + abs(70 - 40)) / 3)",
+      "value": 20
+     }
+    ],
+    "domainErrors": [],
+    "error": null,
+    "executedBy": {
+     "name": "Living Paper",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-20T00:00:00.000Z"
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-6b32e73c3eb78b33",
+   "digest": "sha256-6b32e73c3eb78b3338edf913c3240d578277efbe27948783955888f0e197060c",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "versionId": "lpv-d130c924688097fc",
+    "purpose": "baseline",
+    "inputs": {
+     "choice": 2
+    },
+    "status": "ok",
+    "outputs": {
+     "buy_price": 50,
+     "sell_hour": 3,
+     "sale_price": 90,
+     "profit": 40,
+     "mae": 5
+    },
+    "units": {
+     "choice": "",
+     "buy_price": "$/MWh",
+     "sell_hour": "hour",
+     "sale_price": "$/MWh",
+     "profit": "$",
+     "mae": "$/MWh"
+    },
+    "evidenceType": "model-derivation",
+    "runner": {
+     "language": "lp-expr",
+     "version": 1
+    },
+    "trace": [
+     {
+      "name": "buy_price",
+      "expr": "50",
+      "substituted": "50",
+      "value": 50
+     },
+     {
+      "name": "sell_hour",
+      "expr": "if(if(choice == 1, 85, 55) >= if(choice == 1, 60, 88), 2, 3)",
+      "substituted": "if(if(2 == 1, 85, 55) >= if(2 == 1, 60, 88), 2, 3)",
+      "value": 3
+     },
+     {
+      "name": "sale_price",
+      "expr": "if(sell_hour == 2, 42, 90)",
+      "substituted": "if(3 == 2, 42, 90)",
+      "value": 90
+     },
+     {
+      "name": "profit",
+      "expr": "sale_price - buy_price",
+      "substituted": "90 - 50",
+      "value": 40
+     },
+     {
+      "name": "mae",
+      "expr": "if(choice == 1, (abs(50 - buy_price) + abs(85 - 42) + abs(60 - 90)) / 3, (abs(50 - buy_price) + abs(55 - 42) + abs(88 - 90)) / 3)",
+      "substituted": "if(2 == 1, (abs(50 - 50) + abs(85 - 42) + abs(60 - 90)) / 3, (abs(50 - 50) + abs(55 - 42) + abs(88 - 90)) / 3)",
+      "value": 5
+     }
+    ],
+    "domainErrors": [],
+    "error": null,
+    "executedBy": {
+     "name": "Casey Challenger",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-20T02:56:50.506Z"
+   }
+  },
+  {
+   "type": "finding",
+   "id": "fnd-43c9209e253cbd09",
+   "digest": "sha256-43c9209e253cbd097e0cd917c4102b10ba2a847e7be408e582b3a7dba902ded6",
+   "body": {
+    "kind": "living-paper/finding",
+    "formatVersion": 1,
+    "versionId": "lpv-d130c924688097fc",
+    "claimId": "C1",
+    "type": "observation",
+    "statement": "In the late rally, forecast B settles at a profit of 40.",
+    "inputs": {
+     "choice": 2
+    },
+    "runId": "run-6b32e73c3eb78b33",
+    "observation": "At choice = 2 (Forecast B), observed buy_price = 50 $/MWh, sell_hour = 3 hour, sale_price = 90 $/MWh, profit = 40 $, mae = 5 $/MWh.",
+    "judgments": [
+     {
+      "claimId": "C1",
+      "claimText": "Forecast B selects H3 and yields a profit of 40 dollars on this tape.",
+      "quantifier": "instance",
+      "code": "reproduced",
+      "label": "Reproduced as stated",
+      "text": "At choice = 2 (Forecast B) this machine computed buy_price = 50 $/MWh, sell_hour = 3 hour, sale_price = 90 $/MWh, profit = 40 $, mae = 5 $/MWh, which matches the values registered for this sentence within the tolerance 0."
+     }
+    ],
+    "explanation": null,
+    "enumeration": null,
+    "supports": null,
+    "author": {
+     "name": "Casey Challenger",
+     "selfDeclared": true
+    },
+    "createdAt": "2026-11-20T02:56:50.506Z"
+   }
+  }
+ ]
+}

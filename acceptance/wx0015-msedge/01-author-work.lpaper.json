@@ -1,0 +1,110 @@
+{
+ "format": "living-paper/package",
+ "formatVersion": 1,
+ "head": "lpv-4692c4382ffa64f8",
+ "exportedAt": "2026-11-16T12:03:15.241Z",
+ "exportedBy": {
+  "name": "WX0015 case editor",
+  "selfDeclared": true
+ },
+ "note": "Digests are only consistency checks (is the file complete, do references match). They do not prove who the author is.",
+ "manifestDigest": "sha256-8c3a85dc2fc14b3de08fc91dad4605dafbf1c8eae9961bb12ec87995d964acab",
+ "records": [
+  {
+   "type": "version",
+   "id": "lpv-4692c4382ffa64f8",
+   "digest": "sha256-4692c4382ffa64f853f06398f1712ac2f36685c6b82ac0e982d10d9b76c5f48d",
+   "body": {
+    "kind": "living-paper/version",
+    "formatVersion": 1,
+    "workId": "work-68bb25073497d895d1e2d5c89e8a5a32",
+    "parentId": null,
+    "parentDigest": null,
+    "generation": 1,
+    "publishedAt": "2026-11-16T12:03:14.889Z",
+    "publisher": {
+     "name": "WX0015 case editor",
+     "selfDeclared": true
+    },
+    "role": "author",
+    "contribution": "Registered the sources and whole-clip challenge.",
+    "change": null,
+    "branch": null,
+    "spec": {
+     "title": "Can a straight line beat the football repair model?",
+     "question": "Does a straight line win on any short, naturally missing gap on this clip?",
+     "protocol": "wx0015-natural-gaps-v1",
+     "runner": {
+      "language": "wx0015-natural-gaps",
+      "version": 1
+     },
+     "science": {
+      "paper": "Computer Vision-Based Ball-Center Trajectory Reconstruction in Football Game Videos with Player Context",
+      "authors": "Fucheng Zheng, Shu Su, Peter Han Joo Chong, Xue Jun Li and Arun Kumar",
+      "locator": "Corrected WX0015: section 3 and equation (1), tables 1 (p. 6), 2 (p. 8) and 4 (p. 9).",
+      "manuscriptSha256": "bc953efe268ab4d61ff3a7208ad44c2670b72cb13d9a023e4d8389d7f306231b",
+      "paperComparison": "Raw YOLO26s vs archived BR-26s-Full on annotated frames; time-linear interpolation is a new opponent.",
+      "paperPopulations": {
+       "development": {
+        "clips": 10,
+        "sourceFramesPerClip": 750,
+        "annotated": 7236,
+        "rawHits": 3760,
+        "fullHits": 5692
+       },
+       "external46": {
+        "clips": 46,
+        "sourceFramesPerClip": 750,
+        "annotated": 31623,
+        "rawHits": 17429,
+        "fullHits": 19931
+       }
+      },
+      "evidence": "Re-scored archived predictions",
+      "scoringProgram": "public/core/wx0015-natural-gaps-v1.js#scoreClip",
+      "scoringProgramSha256": "4115a02106ada6355c13543262cdc167a774bcd331e3712ce8bbce55c9d859bd",
+      "methods": [
+       "BR-26s-Full (frozen)",
+       "time-linear interpolation between immediately adjacent finite raw YOLO26s endpoints"
+      ],
+      "unit": "original image pixels",
+      "hit": "Euclidean distance <= 20 px",
+      "tolerancePx": 20,
+      "population": "Maximal natural detector gaps; all required inputs known, one matching ball and unchanged track throughout.",
+      "aggregation": "Four frame outcomes; whole-gap Full-only minus line-only; all eligible gaps on one clip."
+     },
+     "binding": {
+      "clip": "SNGS-021",
+      "split": "development",
+      "roles": {
+       "reference": "8e57230078702d4185d1343584a4ff5c2407598624b81b22c681ad6b481435ed",
+       "raw": "8d13fde65e62e78de5d78891daeb931617ad399b12eed0d4d03d73f29f6b6a1c",
+       "full": "a226d8ec8354a0cff4a36cee3a4b2d99bd35cf980d6e3b0eb5af4c5be861e11c",
+       "labels": "b0cc0802499a6e5e7b80ef8b76b27c4f9757c49feccb2d3f72971e5b3c0d4e7f",
+       "media": "e7f496a9c71eed80f778fd949ec089d7703622a04310b5c0f09cdbff32776c8d"
+      },
+      "mapping": {
+       "width": 1920,
+       "height": 1080,
+       "fps": 25,
+       "length": 750,
+       "frameBase": 1,
+       "mediaIndexBase": 0,
+       "kind": "mp4"
+      },
+      "digest": "be23796e419dd33150d3d58834b402b0540d28d01c11787ceb430fe9eb614253"
+     },
+     "rule": {
+      "minGap": 1,
+      "maxGap": 3,
+      "maxStep": null,
+      "quantifier": "exists"
+     }
+    },
+    "football": {
+     "stage": "work"
+    }
+   }
+  }
+ ]
+}

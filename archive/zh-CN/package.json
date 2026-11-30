@@ -1,0 +1,15 @@
+{
+  "name": "living-paper",
+  "version": "0.1.0",
+  "private": true,
+  "description": "活的论文：在浏览器里创作、发行、改编和独立复验实验作品",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "e2e": "node e2e/run.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1"
+  }
+}

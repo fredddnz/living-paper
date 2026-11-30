@@ -1,0 +1,177 @@
+{
+ "title": "What does a forecast's error cost a home battery?",
+ "question": "A solar home with a battery buys, stores and sells power on the day-ahead market. How much more does it earn than by selling its power at once, and how much of that does the price forecast's error take away?",
+ "intro": "Tamás Miseta, Attila Fodor and Ágnes Vathy-Fogarassy simulated household solar systems whose battery trades on the Hungarian day-ahead market, planning every day from a neural-network price forecast. Here you can switch one of their systems between three ways of running it: selling its power at once, trading on the forecast, and trading on the real prices known in advance.",
+ "sources": [
+  {
+   "id": "S1",
+   "kind": "original-research",
+   "title": "Energy trading strategy for storage-based renewable power plants",
+   "authors": "Tamás Miseta, Attila Fodor and Ágnes Vathy-Fogarassy",
+   "year": "2022",
+   "url": "https://doi.org/10.1016/j.energy.2022.123788",
+   "locator": "Energy 250 (2022) 123788, Section 6 (pp. 9-12)",
+   "excerpt": "Profit optimization is based on electricity price prediction and effective trading strategies that match the projected electricity prices.",
+   "excerpt_page": 1,
+   "excerpt_note": "From the abstract. The results used in this work are printed in Section 6 on PDF pages 11 and 12."
+  }
+ ],
+ "assumptions": [
+  { "id": "A1", "text": "One system: 3 kW of solar panels, a 3 kW inverter, a 12 kWh battery and a storage efficiency of 0.95. It is the system for which the paper prints both the forecast and the real-price result (p. 11)." },
+  { "id": "A2", "text": "Each way of trading uses the step size the paper found best for it: 25 with the real prices (Fig. 3), 50 with the forecast (Fig. 4)." },
+  { "id": "A3", "text": "Profit is the money from selling and buying on the day-ahead market, averaged over one year of days. Battery wear is not charged; the paper says a penalty for battery use was not part of this research phase (p. 4)." },
+  { "id": "A4", "text": "The paper writes money as \"EUR/1000\". This work reads that as thousandths of a euro, so the forecast's mean absolute error of 7.89 is 0.789 euro cents per kWh. The reading is the work author's." },
+  { "id": "A5", "text": "The daily profits of this system are the work author's calculation from printed values: 465.48 (the largest system, real prices) minus the printed gap of 82.51 to the 3 kW system gives 382.97 thousandths of a euro a day with the real prices; dividing by 1.5294 gives selling at once, and multiplying that by 1.4626 gives trading on the forecast." }
+ ],
+ "parameters": [
+  {
+   "name": "sc",
+   "label": "How the system is run",
+   "unit": "",
+   "kind": "integer",
+   "min": 1, "max": 3, "step": 0, "baseline": 2,
+   "note": "The paper's three scenarios (p. 9): the non-controlled, predicted and non-predicted cases.",
+   "assumption_ids": ["A1", "A2"],
+   "choices": ["Sell the solar power at once", "Trade on the price forecast", "Trade on the real prices (known in advance)"]
+  }
+ ],
+ "outputs": [
+  { "name": "uplift", "label": "Earns more than selling at once by", "unit": "%", "expr": "if(sc == 1, 0, if(sc == 2, 46.26, 52.94))", "primary": true, "note": "p. 11: 46.26% with the forecast, 52.94% with the real prices.", "assumption_ids": ["A1", "A2"] },
+  { "name": "daily", "label": "Profit per day", "unit": "thousandths of a euro", "expr": "382.97 / 1.5294 * (1 + uplift / 100)", "primary": true, "note": "Work author's calculation from printed values (A5).", "assumption_ids": ["A3", "A4", "A5"] },
+  { "name": "battery_add", "label": "What trading with the battery adds per day", "unit": "thousandths of a euro", "expr": "daily - 382.97 / 1.5294", "primary": false, "note": "Profit per day minus the profit of selling at once.", "assumption_ids": ["A5"] },
+  { "name": "per_kwh", "label": "Added per kWh of battery, per day", "unit": "euro cents", "expr": "battery_add / 12 / 10", "primary": true, "note": "Divided by the 12 kWh battery; ten thousandths of a euro make one cent.", "assumption_ids": ["A4", "A5"] },
+  { "name": "lost", "label": "What the forecast's errors cost", "unit": "% of the profit with the real prices", "expr": "100 * (1 - 146.26 / 152.94)", "primary": true, "note": "Work author's calculation from 46.26% and 52.94%: both are measured against the same profit of selling at once.", "assumption_ids": ["A1", "A2"] }
+ ],
+ "comparison": { "output": "uplift", "positive": "more than selling the power at once", "negative": "less than selling the power at once", "zero": "the same as selling the power at once" },
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Trading on the forecast, this system earns 46.26% more than by selling its power at once.",
+   "quantifier": "instance",
+   "predicate": "near(uplift, 46.26, 0.005)",
+   "provenance": "source",
+   "author": "Tamás Miseta, Attila Fodor and Ágnes Vathy-Fogarassy",
+   "scope": "PV 3 kW, inverter 3 kW, battery 12 kWh, efficiency 0.95, Hungarian day-ahead prices.",
+   "source_id": "S1",
+   "quote": "the profit of the system can be increased by up to 46.26% with predicted exchange rates",
+   "quote_page": 11,
+   "locator": "Section 6, p. 11",
+   "at": [ { "name": "sc", "value": 2 } ],
+   "expected": [ { "name": "uplift", "value": "46.26" } ]
+  },
+  {
+   "id": "C2",
+   "text": "With the real prices known in advance, the same system earns 52.94% more.",
+   "quantifier": "instance",
+   "predicate": "near(uplift, 52.94, 0.005)",
+   "provenance": "source",
+   "author": "Tamás Miseta, Attila Fodor and Ágnes Vathy-Fogarassy",
+   "scope": "The same system; a theoretical case, since tomorrow's prices are not known in real life.",
+   "source_id": "S1",
+   "quote": "The largest percentage profit (52.94%) was more than 50% compared to the non-controlled case",
+   "quote_page": 11,
+   "locator": "Section 6, p. 11",
+   "at": [ { "name": "sc", "value": 3 } ],
+   "expected": [ { "name": "uplift", "value": "52.94" }, { "name": "daily", "value": "382.97" } ]
+  },
+  {
+   "id": "C3",
+   "text": "The forecast's errors cost this system less than a twentieth of what it would earn with the real prices.",
+   "quantifier": "instance",
+   "predicate": "lost < 5",
+   "provenance": "adapter",
+   "author": "The work author",
+   "scope": "Calculated from the two printed percentages for this one system. Across all 42 systems the paper reports differences between 1.93% and 6.93% (pp. 11-12).",
+   "source_id": "S1",
+   "quote": "",
+   "quote_page": 0,
+   "locator": "Section 6, pp. 11-12",
+   "at": [ { "name": "sc", "value": 2 } ],
+   "expected": [ { "name": "lost", "value": "4.3677259" } ]
+  },
+  {
+   "id": "C4",
+   "text": "In this system, trading with the battery never earns less than selling the power at once.",
+   "quantifier": "forall",
+   "predicate": "uplift >= 0",
+   "provenance": "adapter",
+   "author": "The work author",
+   "scope": "The three ways of running this one system.",
+   "source_id": "S1",
+   "quote": "",
+   "quote_page": 0,
+   "locator": "",
+   "at": [],
+   "expected": []
+  }
+ ],
+ "baseline_expected": [ { "name": "uplift", "value": "46.26" }, { "name": "daily", "value": "366.2429201" }, { "name": "per_kwh", "value": "0.9653128" } ],
+ "checkpoints": [
+  { "id": "K1", "label": "Selling at once", "source_id": "S1", "inputs": [ { "name": "sc", "value": 1 } ], "expected": [ { "name": "uplift", "value": "0" }, { "name": "daily", "value": "250.4053877" }, { "name": "per_kwh", "value": "0" } ] },
+  { "id": "K2", "label": "Real prices, p. 11", "source_id": "S1", "inputs": [ { "name": "sc", "value": 3 } ], "expected": [ { "name": "uplift", "value": "52.94" }, { "name": "daily", "value": "382.97" } ] }
+ ],
+ "tolerance_abs": 0.0000005,
+ "challenge": "Switch between the forecast and the real prices. How much of the battery's extra profit does the forecast keep?",
+ "guess_prompt": "Take a guess. Trading on a price forecast, how much more does this solar home earn than by selling its power at once?",
+ "guess_options": [
+  { "label": "less than 10% more", "when": "uplift < 10" },
+  { "label": "10% to 30% more", "when": "uplift >= 10 and uplift <= 30" },
+  { "label": "more than 30% more", "when": "uplift > 30" }
+ ],
+ "derivation": "The paper models a DC-coupled hybrid inverter with a battery (Eqs. 1-11). Every day an LSTM network forecasts the next 24 hourly prices of the Hungarian day-ahead market, and a gradient-descent search picks how much to buy or sell in each hour. One year of days is simulated for 42 systems and three scenarios: selling the solar power at once, trading on the forecast, and trading on the real prices. This work takes the printed results for one system and works out its daily profit in each scenario.",
+ "license_note": "The paper is open access under the Creative Commons CC BY licence (© 2022 The Authors, published by Elsevier). This work carries short excerpts, page numbers and values printed on pages 11 and 12.",
+ "visuals": [
+  {
+   "id": "V1", "kind": "bars", "title": "Profit per day (thousandths of a euro)", "unit": "",
+   "items": [
+    { "label": "Sell at once", "value": "382.97 / 1.5294", "icon": "☀️", "note": "" },
+    { "label": "Trade on the forecast", "value": "382.97 / 1.5294 * 1.4626", "icon": "🔮", "note": "" },
+    { "label": "Trade on the real prices", "value": "382.97", "icon": "🎯", "note": "" }
+   ],
+   "value": "", "min": "", "max": "", "total": 0, "better": "", "highlight": "sc", "filled_label": "", "empty_label": "", "icon": ""
+  },
+  {
+   "id": "V2", "kind": "gauge", "title": "More than selling at once", "unit": "%",
+   "items": [],
+   "value": "uplift", "min": "0", "max": "60", "total": 0, "better": "", "highlight": "", "filled_label": "", "empty_label": "", "icon": ""
+  },
+  {
+   "id": "V3", "kind": "steps", "title": "How each day is planned", "unit": "",
+   "items": [
+    { "label": "Forecast", "value": "", "icon": "🔮", "note": "A neural network predicts the next 24 hourly prices" },
+    { "label": "Plan", "value": "", "icon": "🗓️", "note": "Choose how much to buy or sell in every hour" },
+    { "label": "Trade", "value": "", "icon": "🔋", "note": "Buy when cheap, store, sell when dear" },
+    { "label": "Score", "value": "", "icon": "💶", "note": "Add up the money over a year of days" }
+   ],
+   "value": "", "min": "", "max": "", "total": 0, "better": "", "highlight": "", "filled_label": "", "empty_label": "", "icon": ""
+  },
+  {
+   "id": "V4", "kind": "parts", "title": "Where the profit with the real prices goes", "unit": "thousandths of a euro",
+   "items": [
+    { "label": "Selling the solar power", "value": "382.97 / 1.5294", "icon": "☀️", "note": "" },
+    { "label": "Kept by trading on the forecast", "value": "382.97 / 1.5294 * 0.4626", "icon": "🔋", "note": "" },
+    { "label": "Lost to forecast errors", "value": "382.97 / 1.5294 * 0.0668", "icon": "🌫️", "note": "" }
+   ],
+   "value": "", "min": "", "max": "", "total": 0, "better": "", "highlight": "", "filled_label": "", "empty_label": "", "icon": ""
+  }
+ ],
+ "tour": [
+  { "kind": "title", "narration": "A solar home with a battery can do more than sell its power at once. It can buy cheap, store, and sell dear. But only if it guesses tomorrow's prices well.", "page": 0, "quote": "", "inputs": [], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "", "view": "" },
+  { "kind": "set", "narration": "Every day the system forecasts the next twenty four hours of prices, plans each hour, trades, and keeps score.", "page": 0, "quote": "", "inputs": [], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "", "view": "V3" },
+  { "kind": "ask", "narration": "Take a guess. Trading on a forecast, how much more does this home earn than by selling its power at once?", "page": 0, "quote": "", "inputs": [], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "", "view": "" },
+  { "kind": "set", "narration": "Forty six percent more, for three kilowatts of panels and a twelve kilowatt hour battery.", "page": 0, "quote": "", "inputs": [ { "name": "sc", "value": 2 } ], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "", "view": "V2" },
+  { "kind": "page", "narration": "Here is the paper's sentence, with the forecast's error included.", "page": 11, "quote": "the profit of the system can be increased by up to 46.26% with predicted exchange rates", "inputs": [], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "", "view": "" },
+  { "kind": "sweep", "narration": "Now step from selling at once, to the forecast, to the real prices known in advance. Watch how little the last step adds.", "page": 0, "quote": "", "inputs": [], "param": "sc", "from": 1, "to": 3, "seconds": 6, "claim_id": "", "view": "V1" },
+  { "kind": "page", "narration": "Knowing the real prices is a theoretical case. The authors use it to measure what the forecast's error costs.", "page": 9, "quote": "Note that this scenario does not reflect the real-world operation", "inputs": [], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "", "view": "" },
+  { "kind": "set", "narration": "Of the profit a perfect forecast would bring, the real forecast keeps all but about four percent.", "page": 0, "quote": "", "inputs": [ { "name": "sc", "value": 3 } ], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "", "view": "V4" },
+  { "kind": "claim", "narration": "Check it live. The forecast's errors cost less than a twentieth of the profit with the real prices.", "page": 0, "quote": "", "inputs": [ ], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "C3", "view": "" },
+  { "kind": "handoff", "narration": "Your turn. Switch between the forecast and the real prices, and see how much of the battery's extra profit the forecast keeps.", "page": 0, "quote": "", "inputs": [], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "", "view": "" }
+ ],
+ "fit": { "mode": "data", "reason": "Switch one of the paper's systems between selling at once, trading on the forecast and trading on the real prices, using the results printed in Section 6." },
+ "notes_for_author": [
+  "Only one of the 42 systems is shown: the one with both percentages printed in the text (p. 11).",
+  "Reading \"EUR/1000\" as thousandths of a euro is my interpretation (A4); it makes the forecast error of 7.89 and the daily profits of a few hundred both plausible for a household system.",
+  "The daily profits are my calculation from three printed values (A5); the 0.0668 in picture V4 is 52.94% minus 46.26%.",
+  "The two scenarios use different step sizes, each the best for its case (A2)."
+ ]
+}

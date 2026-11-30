@@ -1,0 +1,109 @@
+/* The trader game's forecast chart (ui/trader-chart.js): forecasts A and B, the settled price after the reveal. */
+
+.tc {
+  --tc-a: #11807a;      /* forecast A, teal */
+  --tc-b: #7a2a68;      /* forecast B, plum: darker than A, so the two differ in lightness as well as hue */
+  --tc-ink: #1f2933;    /* the settled price */
+  --tc-sell: #9a5418;   /* the hour sold */
+  --tc-band: rgba(230, 160, 92, .14);
+  --tc-surface: var(--cream, #fffdf7);
+  --tc-muted: #5b6673;
+  margin: 0; min-width: 0; display: grid; gap: 10px; color: var(--tc-ink); font-family: var(--sans);
+}
+
+/* ---------- the chart ---------- */
+.tc-svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--sans); }
+.tc-svg text { font-size: 11.5px; fill: var(--tc-muted); font-variant-numeric: tabular-nums; }
+.tc-grid line { stroke: #e9e2d1; stroke-width: 1; shape-rendering: crispEdges; }
+.tc-grid line.tc-zero { stroke: #8a8f87; }
+.tc-base { stroke: #c9c0ac; stroke-width: 1; shape-rendering: crispEdges; }
+.tc-svg .tc-caption { font-size: 11px; font-weight: 600; letter-spacing: .02em; }
+.tc-svg .tc-hour { font-size: 12px; fill: #3e4954; }
+.tc-svg .tc-hour.is-sell { font-weight: 700; fill: var(--tc-sell); }
+
+.tc-band { fill: var(--tc-band); stroke: rgba(154, 84, 24, .35); stroke-width: 1; stroke-dasharray: 3 3; }
+.tc[data-revealed="true"] .tc-band { stroke-dasharray: none; }
+.tc-svg .tc-band-label { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; fill: var(--tc-sell); }
+
+.tc-line { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.tc-line.tc-a { stroke: var(--tc-a); }
+.tc-line.tc-b { stroke: var(--tc-b); }
+.tc-line.is-picked { stroke-width: 3.6; }
+.tc-casing { fill: none; stroke-width: 8.5; stroke-linecap: butt; }
+.tc-casing.tc-a { stroke: var(--tc-a); }
+.tc-casing.tc-b { stroke: var(--tc-b); }
+.tc-line.tc-actual { stroke: var(--tc-ink); stroke-width: 2.4; stroke-dasharray: 7 5; stroke-linecap: butt; }
+.tc-mark { stroke: var(--tc-surface); stroke-width: 1.6; }
+.tc-mark.tc-a { fill: var(--tc-a); }
+.tc-mark.tc-b { fill: var(--tc-b); }
+.tc-svg .is-other { opacity: .45; }
+.tc-svg .tc-end { font-size: 12.5px; font-weight: 800; }
+.tc-svg .tc-end.tc-a { fill: var(--tc-a); }
+.tc-svg .tc-end.tc-b { fill: var(--tc-b); }
+
+.tc-dot { fill: var(--tc-ink); stroke: var(--tc-surface); stroke-width: 1.4; }
+.tc-now { fill: var(--tc-surface); stroke: var(--tc-ink); stroke-width: 2; }
+.tc-halo, .tc-echo { fill: none; opacity: 0; pointer-events: none; }
+.tc-halo { stroke: var(--tc-ink); stroke-width: 1.5; }
+.tc-echo { stroke: var(--tc-sell); stroke-width: 2; }
+.tc-svg .tc-now-label { font-size: 11px; font-weight: 700; fill: var(--tc-ink); }
+.tc-sold-ring { fill: none; stroke: var(--tc-sell); stroke-width: 2.5; }
+.tc-svg .tc-sold-value {
+  font-size: 13px; font-weight: 800; fill: var(--tc-sell);
+  paint-order: stroke; stroke: var(--tc-surface); stroke-width: 4px; stroke-linejoin: round;
+}
+
+/* ---------- the values, which are also the legend ---------- */
+.tc-table { width: 100%; border-collapse: collapse; font: 13px/1.3 var(--sans); font-variant-numeric: tabular-nums; color: var(--tc-ink); }
+.tc-table th, .tc-table td { padding: 5px 8px; text-align: right; border-bottom: 1px solid #ece5d3; vertical-align: middle; }
+.tc-table thead th { font-size: 11.5px; font-weight: 600; color: var(--tc-muted); vertical-align: bottom; white-space: nowrap; }
+.tc-table tbody th { text-align: left; font-weight: 600; }
+.tc-table tbody tr:last-child > * { border-bottom: 0; }
+.tc-table tr.is-picked th { font-weight: 750; }
+.tc-table .is-sell { background: var(--tc-band); }
+.tc-table thead .is-sell { color: var(--tc-sell); }
+.tc-name { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.tc-key { flex: none; overflow: visible; }
+.tc-key .tc-line { stroke-width: 2.4; }
+.tc-key .tc-actual { stroke-dasharray: 4 3; }
+.tc-hidden { color: #8a8f87; font-weight: 700; }
+.tc-tag {
+  display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; white-space: nowrap;
+  font: 700 10px/1.5 var(--sans); letter-spacing: .06em; text-transform: uppercase;
+}
+.tc-sell-tag { display: block; width: max-content; margin: 3px 0 0 auto; background: #f3e3cf; color: #7a4210; }
+.tc-pick-a { background: #ddefec; color: #0b5c57; }
+.tc-pick-b { background: #f1e1ec; color: #651f55; }
+.tc-sr {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 420px) {
+  .tc-table { font-size: 12px; }
+  .tc-table th, .tc-table td { padding: 4px 5px; }
+  .tc-table tbody th .tc-tag { margin: 2px 0 0; display: table; }
+}
+
+/* ---------- the reveal: the axis makes room, the settled line draws in, the hour sold rings ---------- */
+.tc-anim .tc-morph { transform-box: view-box; transform-origin: 0 0; animation: tc-morph 560ms cubic-bezier(.4, 0, .2, 1) both; }
+.tc-anim .tc-slide { animation: tc-slide 560ms cubic-bezier(.4, 0, .2, 1) both; }
+.tc-anim .tc-regrid { animation: tc-appear 420ms ease-out both; }
+.tc-anim .tc-draw { stroke-dasharray: 1 2; animation: tc-draw 1000ms cubic-bezier(.45, .05, .25, 1) var(--tc-delay, 0ms) both; }
+.tc-anim .tc-pop { transform-box: fill-box; transform-origin: center; animation: tc-pop 440ms cubic-bezier(.3, 1.6, .5, 1) var(--tc-delay, 0ms) both; }
+.tc-anim .tc-fade { animation: tc-fade 380ms ease-out var(--tc-delay, 0ms) both; }
+.tc-anim .tc-appear { animation: tc-appear 380ms ease-out var(--tc-delay, 0ms) both; }
+.tc-anim .tc-halo { transform-box: fill-box; transform-origin: center; animation: tc-ripple 1.8s ease-out .4s 2; }
+.tc-anim .tc-echo { transform-box: fill-box; transform-origin: center; animation: tc-ripple 1s ease-out calc(var(--tc-delay, 0ms) + 300ms) 2; }
+
+@keyframes tc-morph { from { transform: var(--tc-from); } }
+@keyframes tc-slide { from { transform: translateY(var(--tc-dy, 0px)); } }
+@keyframes tc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes tc-pop { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes tc-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes tc-appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tc-ripple { from { transform: scale(1); opacity: .55; } to { transform: scale(2.6); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tc *, .tc *::before, .tc *::after { animation: none !important; transition: none !important; }
+}

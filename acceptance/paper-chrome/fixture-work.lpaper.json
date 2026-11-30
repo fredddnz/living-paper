@@ -1,0 +1,478 @@
+{
+ "format": "living-paper/package",
+ "formatVersion": 1,
+ "head": "lpv-206cd2bf82b8146c",
+ "exportedAt": "2026-11-18T05:48:19.807Z",
+ "exportedBy": {
+  "name": "Mira",
+  "selfDeclared": true
+ },
+ "note": "Digests are only consistency checks (is the file complete, do references match). They do not prove who the author is.",
+ "manifestDigest": "sha256-fb22301b67901a0d6833370b466c92444dbe03cbbeb1bf29f6748d89ed9809e2",
+ "records": [
+  {
+   "type": "version",
+   "id": "lpv-206cd2bf82b8146c",
+   "digest": "sha256-206cd2bf82b8146cd834d26577943eaad521d3dabe4c21dcc7991c7ac717ccdc",
+   "body": {
+    "kind": "living-paper/version",
+    "formatVersion": 1,
+    "workId": "work-4a173e85799aaaf3",
+    "parentId": null,
+    "generation": 1,
+    "publishedAt": "2026-11-18T05:48:08.599Z",
+    "publisher": {
+     "name": "Mira",
+     "selfDeclared": true
+    },
+    "role": "author",
+    "contribution": "Created and published generation 1.",
+    "change": null,
+    "branch": null,
+    "spec": {
+     "title": "A quarter serial, eight processors: how fast can it go?",
+     "question": "If a quarter of a program must run serially, how much faster do eight processors make it?",
+     "intro": "A program's work splits into a part that has to run in order and a part that can be shared among processors. This note asks how much the shared part can buy.",
+     "view": "generic",
+     "sources": [
+      {
+       "id": "S1",
+       "kind": "original-research",
+       "title": "A note on the idealised speedup of a parallel program",
+       "authors": "Living Paper test fixture",
+       "year": "2026",
+       "url": "",
+       "locator": "Abstract, p. 1",
+       "excerpt": "With a quarter of the work serial, eight processors give a speedup below three.",
+       "excerptNote": "One sentence from the abstract. The document is dedicated to the public domain.",
+       "excerptPage": 1
+      }
+     ],
+     "assumptions": [
+      {
+       "id": "A1",
+       "text": "The total amount of work is fixed and does not grow with the number of processors."
+      },
+      {
+       "id": "A2",
+       "text": "The parallel part is shared evenly by the processors."
+      },
+      {
+       "id": "A3",
+       "text": "Communication, synchronisation and scheduling cost nothing."
+      }
+     ],
+     "parameters": [
+      {
+       "name": "s",
+       "label": "Serial fraction",
+       "unit": "",
+       "kind": "real",
+       "min": 0,
+       "max": 1,
+       "step": null,
+       "baseline": 0.25,
+       "note": "The share of the work that must run in order.",
+       "assumptionIds": [
+        "A1"
+       ]
+      },
+      {
+       "name": "p",
+       "label": "Processors",
+       "unit": "processors",
+       "kind": "integer",
+       "min": 1,
+       "max": 64,
+       "step": null,
+       "baseline": 8,
+       "note": "",
+       "assumptionIds": []
+      }
+     ],
+     "outputs": [
+      {
+       "name": "T",
+       "label": "Running time relative to one processor",
+       "unit": "",
+       "expr": "s + (1 - s) / p",
+       "primary": false,
+       "note": "The serial part takes s and the parallel part takes (1 - s) / p.",
+       "assumptionIds": [
+        "A1",
+        "A2",
+        "A3"
+       ]
+      },
+      {
+       "name": "S",
+       "label": "Speedup",
+       "unit": "×",
+       "expr": "1 / T",
+       "primary": true,
+       "note": "Equation (1) of the note.",
+       "assumptionIds": [
+        "A1",
+        "A2",
+        "A3"
+       ]
+      }
+     ],
+     "comparison": null,
+     "claims": [
+      {
+       "id": "C1",
+       "text": "With no serial work, eight processors make the program exactly eight times faster.",
+       "quantifier": "instance",
+       "predicate": "S == 8",
+       "provenance": "source",
+       "author": "The note",
+       "scope": "Only this example: s = 0, p = 8.",
+       "sourceId": "S1",
+       "quote": "With eight processors and no serial work the program runs eight times faster.",
+       "locator": "Abstract, p. 1",
+       "quotePage": 1,
+       "at": {
+        "s": 0,
+        "p": 8
+       },
+       "expectedText": {
+        "S": "8"
+       },
+       "expected": {
+        "S": 8
+       }
+      },
+      {
+       "id": "C2",
+       "text": "As long as some work is serial, the speedup never exceeds one divided by the serial fraction.",
+       "quantifier": "forall",
+       "predicate": "s == 0 or S <= 1/s",
+       "provenance": "source",
+       "author": "The note",
+       "scope": "Every allowed serial fraction and number of processors.",
+       "sourceId": "S1",
+       "quote": "As p grows, the speedup approaches 1/s and never exceeds it.",
+       "locator": "Section 1, after equation (1), p. 1",
+       "quotePage": 1,
+       "at": null,
+       "expectedText": null,
+       "expected": null
+      }
+     ],
+     "baseline": {
+      "evidenceType": "model-derivation",
+      "expected": {
+       "S": 2.909
+      },
+      "expectedText": {
+       "S": "2.909"
+      }
+     },
+     "checkpoints": [
+      {
+       "id": "K1",
+       "label": "Table 1, row 1 (printed)",
+       "sourceId": "S1",
+       "inputs": {
+        "s": 0,
+        "p": 8
+       },
+       "expectedText": {
+        "S": "8.000"
+       },
+       "expected": {
+        "S": 8
+       }
+      },
+      {
+       "id": "K2",
+       "label": "Table 1, row 2 (printed)",
+       "sourceId": "S1",
+       "inputs": {
+        "s": 0.25,
+        "p": 4
+       },
+       "expectedText": {
+        "S": "2.286"
+       },
+       "expected": {
+        "S": 2.286
+       }
+      },
+      {
+       "id": "K3",
+       "label": "Table 1, row 4 (printed)",
+       "sourceId": "S1",
+       "inputs": {
+        "s": 0.25,
+        "p": 64
+       },
+       "expectedText": {
+        "S": "3.821"
+       },
+       "expected": {
+        "S": 3.821
+       }
+      }
+     ],
+     "tolerance": {
+      "abs": 0.0005
+     },
+     "challenge": {
+      "prompt": "Keep a quarter of the work serial. How many processors does it take to pass a speedup of 3.5, and can any number reach 4?",
+      "guessPrompt": "Take a guess: with a quarter of the work serial, eight processors make the program…",
+      "guessOptions": [
+       {
+        "label": "about eight times faster",
+        "when": "S > 7"
+       },
+       {
+        "label": "about three times faster",
+        "when": "S > 2 and S <= 4"
+       },
+       {
+        "label": "hardly faster at all",
+        "when": "S <= 2"
+       }
+      ]
+     },
+     "derivation": "Take the running time on one processor as 1. The serial part takes s. The parallel part, 1 - s, takes (1 - s) / p when p processors share it evenly. The total time is T = s + (1 - s) / p, so the speedup is S = 1 / T. As p grows, T approaches s, so S approaches 1 / s.",
+     "license": "The note is dedicated to the public domain (CC0). This work carries short excerpts and locators.",
+     "runner": {
+      "language": "lp-expr",
+      "version": 1
+     },
+     "tour": {
+      "scenes": [
+       {
+        "id": "T1",
+        "kind": "title",
+        "narration": "This is a two-page note about one question. How much faster does a program run when you give it more processors?"
+       },
+       {
+        "id": "T2",
+        "kind": "page",
+        "narration": "The model is simple. A fraction of the work has to run in order. The rest is shared evenly among the processors, at no extra cost.",
+        "page": 1,
+        "quote": "A fraction s of the work is serial and the rest is shared evenly by p processors, with no overhead."
+       },
+       {
+        "id": "T3",
+        "kind": "ask",
+        "narration": "Before we compute anything, take a guess. A quarter of the work is serial, and we have eight processors."
+       },
+       {
+        "id": "T4",
+        "kind": "set",
+        "narration": "Here is the answer, computed on your machine. Eight processors give a speedup of about two point nine. Not eight.",
+        "view": "auto",
+        "inputs": {
+         "s": 0.25,
+         "p": 8
+        }
+       },
+       {
+        "id": "T5",
+        "kind": "sweep",
+        "narration": "Now watch what happens as we add processors, from eight up to sixty-four. The curve flattens out.",
+        "view": "auto",
+        "param": "p",
+        "from": 8,
+        "to": 64,
+        "seconds": 6
+       },
+       {
+        "id": "T6",
+        "kind": "claim",
+        "narration": "The note says the speedup never exceeds one over the serial fraction. With a quarter serial, that ceiling is four.",
+        "claimId": "C2"
+       },
+       {
+        "id": "T7",
+        "kind": "page",
+        "narration": "The table on page two prints the same numbers, and the discussion draws the conclusion.",
+        "page": 2,
+        "quote": "Doubling the processors from four to eight raises the speedup by less than a third"
+       },
+       {
+        "id": "T8",
+        "kind": "handoff",
+        "narration": "Your turn. Change the serial fraction and see how quickly the ceiling drops."
+       }
+      ]
+     },
+     "paper": {
+      "sourceId": "S1",
+      "fileName": "mini-paper.pdf",
+      "sha256": "9ba8e8cfd86a136c60ebc3b7369d0fb812c8469a46484a75143cc0751b38c9e3",
+      "pages": 2,
+      "printedPageOffset": 0,
+      "quoteCheck": {
+       "checkedAt": "2026-11-18T05:48:08.598Z",
+       "total": 5,
+       "found": 5
+      },
+      "draftOrigin": "fixture-model"
+     }
+    }
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-4dc2276232b06186",
+   "digest": "sha256-4dc2276232b06186349514906cffd3ba30b21910a3476c9f4a340ea5cff3cf72",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "versionId": "lpv-206cd2bf82b8146c",
+    "purpose": "explore",
+    "inputs": {
+     "s": 0.25,
+     "p": 4
+    },
+    "status": "ok",
+    "outputs": {
+     "T": 0.4375,
+     "S": 2.2857142857142856
+    },
+    "units": {
+     "s": "",
+     "p": "processors",
+     "T": "",
+     "S": "×"
+    },
+    "evidenceType": "model-derivation",
+    "runner": {
+     "language": "lp-expr",
+     "version": 1
+    },
+    "trace": [
+     {
+      "name": "T",
+      "expr": "s + (1 - s) / p",
+      "substituted": "0.25 + (1 - 0.25) / 4",
+      "value": 0.4375
+     },
+     {
+      "name": "S",
+      "expr": "1 / T",
+      "substituted": "1 / 0.4375",
+      "value": 2.2857142857142856
+     }
+    ],
+    "domainErrors": [],
+    "error": null,
+    "executedBy": {
+     "name": "Mira",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-18T05:48:18.064Z"
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-79b7802862da082d",
+   "digest": "sha256-79b7802862da082d467af92fc2fb7ce8b7b5a5480158839a83b61185d2db4f56",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "versionId": "lpv-206cd2bf82b8146c",
+    "purpose": "explore",
+    "inputs": {
+     "s": 0.25,
+     "p": 12
+    },
+    "status": "ok",
+    "outputs": {
+     "T": 0.3125,
+     "S": 3.2
+    },
+    "units": {
+     "s": "",
+     "p": "processors",
+     "T": "",
+     "S": "×"
+    },
+    "evidenceType": "model-derivation",
+    "runner": {
+     "language": "lp-expr",
+     "version": 1
+    },
+    "trace": [
+     {
+      "name": "T",
+      "expr": "s + (1 - s) / p",
+      "substituted": "0.25 + (1 - 0.25) / 12",
+      "value": 0.3125
+     },
+     {
+      "name": "S",
+      "expr": "1 / T",
+      "substituted": "1 / 0.3125",
+      "value": 3.2
+     }
+    ],
+    "domainErrors": [],
+    "error": null,
+    "executedBy": {
+     "name": "Mira",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-18T05:48:16.290Z"
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-a487fe896eea43c6",
+   "digest": "sha256-a487fe896eea43c623feb50ab415fa2d58e796ba03357eaf6504b37e8d8e7079",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "versionId": "lpv-206cd2bf82b8146c",
+    "purpose": "baseline",
+    "inputs": {
+     "s": 0.25,
+     "p": 8
+    },
+    "status": "ok",
+    "outputs": {
+     "T": 0.34375,
+     "S": 2.909090909090909
+    },
+    "units": {
+     "s": "",
+     "p": "processors",
+     "T": "",
+     "S": "×"
+    },
+    "evidenceType": "model-derivation",
+    "runner": {
+     "language": "lp-expr",
+     "version": 1
+    },
+    "trace": [
+     {
+      "name": "T",
+      "expr": "s + (1 - s) / p",
+      "substituted": "0.25 + (1 - 0.25) / 8",
+      "value": 0.34375
+     },
+     {
+      "name": "S",
+      "expr": "1 / T",
+      "substituted": "1 / 0.34375",
+      "value": 2.909090909090909
+     }
+    ],
+    "domainErrors": [],
+    "error": null,
+    "executedBy": {
+     "name": "Mira",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-18T05:48:08.599Z"
+   }
+  }
+ ]
+}

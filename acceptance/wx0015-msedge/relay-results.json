@@ -1,0 +1,251 @@
+{
+  "date": "2026-11-16T12:04:04.801Z",
+  "browser": "msedge",
+  "profiles": 4,
+  "roles": "automated independent persistent browser profiles",
+  "checks": [
+    {
+      "step": "Publisher starts with an empty library"
+    },
+    {
+      "step": "Library offers the football authoring entry"
+    },
+    {
+      "step": "Media alone previews locally and cannot publish a scored study"
+    },
+    {
+      "step": "01-author-work export validates",
+      "observed": "lpv-4692c4382ffa64f8"
+    },
+    {
+      "step": "01-author-work package contains no footage, source frame arrays or workstation path",
+      "observed": {
+        "bytes": 4010
+      }
+    },
+    {
+      "step": "Reader starts with an empty library"
+    },
+    {
+      "step": "Fresh reader sees required original binding and no scored frames"
+    },
+    {
+      "step": "A reader can supply the original manuscript to inspect its tables"
+    },
+    {
+      "step": "The matched manuscript opens its two original tables from a local PDF"
+    },
+    {
+      "step": "A one-byte change is rejected before scoring"
+    },
+    {
+      "step": "Real MP4 context playback stops at source frame 208 before reveal"
+    },
+    {
+      "step": "Answers are hidden before choosing or revealing"
+    },
+    {
+      "step": "Frame 208 comes from the bound film and has the two measured errors"
+    },
+    {
+      "step": "A clip-wide scan scores every short gap",
+      "observed": {
+        "gaps": 48,
+        "frames": 65,
+        "both": 3,
+        "full_only": 27,
+        "linear_only": 1,
+        "neither": 34,
+        "full_hits": 30,
+        "linear_hits": 4,
+        "full_win_gaps": 17,
+        "tied_gaps": 30,
+        "linear_win_gaps": 1
+      }
+    },
+    {
+      "step": "The second one-frame gap reverses the outcome"
+    },
+    {
+      "step": "An edited condition cannot sign or display the previous whole-clip score"
+    },
+    {
+      "step": "Applying an observable endpoint-step filter recomputes the clip",
+      "observed": {
+        "gaps": 19,
+        "frames": 19,
+        "full_hits": 6,
+        "linear_hits": 3
+      }
+    },
+    {
+      "step": "A filter matching no frames explicitly yields insufficient evidence",
+      "observed": {
+        "gaps": 0,
+        "frames": 0
+      }
+    },
+    {
+      "step": "02-reader-finding export validates",
+      "observed": "lpv-1f478906f493bff4"
+    },
+    {
+      "step": "02-reader-finding package contains no footage, source frame arrays or workstation path",
+      "observed": {
+        "bytes": 11365
+      }
+    },
+    {
+      "step": "Verifier starts with an empty library"
+    },
+    {
+      "step": "Imported results cannot authorize an independent replay"
+    },
+    {
+      "step": "Original replay rejects another valid clip"
+    },
+    {
+      "step": "A independently reproduces",
+      "observed": {
+        "gaps": 48,
+        "frames": 65,
+        "both": 3,
+        "full_only": 27,
+        "linear_only": 1,
+        "neither": 34,
+        "full_hits": 30,
+        "linear_hits": 4,
+        "full_win_gaps": 17,
+        "tied_gaps": 30,
+        "linear_win_gaps": 1
+      }
+    },
+    {
+      "step": "03-independent-replay export validates",
+      "observed": "lpv-abeed363ff85b5a3"
+    },
+    {
+      "step": "03-independent-replay package contains no footage, source frame arrays or workstation path",
+      "observed": {
+        "bytes": 18764
+      }
+    },
+    {
+      "step": "Reusing A is rejected as a cross-video test"
+    },
+    {
+      "step": "B is locked with the inherited rule before any B outcome is shown"
+    },
+    {
+      "step": "The same unscored target lock survives refresh and rebinding"
+    },
+    {
+      "step": "B retains a separately signed negative repeat",
+      "observed": {
+        "gaps": 12,
+        "frames": 16,
+        "both": 3,
+        "full_only": 3,
+        "linear_only": 0,
+        "neither": 10,
+        "full_hits": 6,
+        "linear_hits": 3,
+        "full_win_gaps": 3,
+        "tied_gaps": 9,
+        "linear_win_gaps": 0
+      }
+    },
+    {
+      "step": "04-cross-video-not-reproduced export validates",
+      "observed": "lpv-0f0dcafd9006cb2a"
+    },
+    {
+      "step": "04-cross-video-not-reproduced package contains no footage, source frame arrays or workstation path",
+      "observed": {
+        "bytes": 28015
+      }
+    },
+    {
+      "step": "Four generations preserve the three bylines and independent parent links",
+      "observed": [
+        {
+          "id": "lpv-4692c4382ffa64f8",
+          "parent": null,
+          "by": "WX0015 case editor"
+        },
+        {
+          "id": "lpv-1f478906f493bff4",
+          "parent": "lpv-4692c4382ffa64f8",
+          "by": "Research relay · Reader"
+        },
+        {
+          "id": "lpv-abeed363ff85b5a3",
+          "parent": "lpv-1f478906f493bff4",
+          "by": "Research relay · Verifier"
+        },
+        {
+          "id": "lpv-0f0dcafd9006cb2a",
+          "parent": "lpv-abeed363ff85b5a3",
+          "by": "Research relay · Verifier"
+        }
+      ]
+    },
+    {
+      "step": "An explicitly post-hoc second external clip preserves its positive outcome",
+      "observed": {
+        "gaps": 20,
+        "frames": 26,
+        "both": 2,
+        "full_only": 7,
+        "linear_only": 1,
+        "neither": 16,
+        "full_hits": 9,
+        "linear_hits": 3,
+        "full_win_gaps": 6,
+        "tied_gaps": 13,
+        "linear_win_gaps": 1
+      }
+    },
+    {
+      "step": "05-post-hoc-positive export validates",
+      "observed": "lpv-98ac9f7c6f7dc380"
+    },
+    {
+      "step": "05-post-hoc-positive package contains no footage, source frame arrays or workstation path",
+      "observed": {
+        "bytes": 37261
+      }
+    },
+    {
+      "step": "Recipient starts with an empty library"
+    },
+    {
+      "step": "A fourth empty profile can open B as a recorded result"
+    },
+    {
+      "step": "An imported verification does not unlock a local retest"
+    },
+    {
+      "step": "Fourth profile independently confirms the negative record from B source bytes"
+    },
+    {
+      "step": "The external JPEG sequence displays the bound real frame and its scores"
+    },
+    {
+      "step": "The shared lineage page shows all four empirical generations"
+    },
+    {
+      "step": "Comparing the replay and external retest identifies both source clips and the negative outcome"
+    },
+    {
+      "step": "Raw case folder is absent from the static app"
+    },
+    {
+      "step": "Browser relay used no external origins and raised no page errors",
+      "observed": {
+        "errors": [],
+        "external": []
+      }
+    }
+  ]
+}

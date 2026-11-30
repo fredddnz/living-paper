@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-11-16T12:10:06.514Z",
+  "archive": "LivingPaper-WX0015.zip",
+  "sha256": "6c3fa6718de8ac455ca52d6efd7c14a356c03cd9aeb97a4a4995d4fbdaa8c291",
+  "bytes": 163646,
+  "entryCount": 44,
+  "verifiedWorkHeads": [
+    "lpv-7bb57ef6194ae21c",
+    "lpv-b6c6addbc72b036c",
+    "lpv-58880dbb6f3075f8",
+    "lpv-66ecf75acbf65d6d",
+    "lpv-4acec0d5276cc815"
+  ],
+  "launch": "Unpacked app in an empty temporary directory, no node_modules, new Chrome context",
+  "privateAssetsInArchive": 0,
+  "outsideRequestCount": 0,
+  "pageErrors": [],
+  "separatelyBoundTarget": "SNGS-117",
+  "signedVerdict": "not-reproduced",
+  "recomputation": "This machine independently confirms the signed target result. 12 gaps, 16 interior frames."
+}

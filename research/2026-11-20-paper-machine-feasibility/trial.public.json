@@ -1,0 +1,156 @@
+{
+  "date": "2026-11-20",
+  "casebook": "casebook.json",
+  "scope": "Five fictional text packets with preselected page identifiers. Seven dependent reading tasks in a single request per provider. This checks reasoning on supplied extracts, separate from PDF extraction, evidence discovery, UI and customer validation.",
+  "attempts": [
+    {
+      "review": "X1",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "outcome": "Interrupted before a complete JSON answer while the Orca runtime changed from 1.4.263 to 1.4.264. Unscored."
+    },
+    {
+      "review": "X2",
+      "modelRequested": "claude-opus-5-5",
+      "effortRequested": "xhigh",
+      "outcome": "Claude Code reported its account spending limit. No evidence-test answer."
+    },
+    {
+      "review": "X1",
+      "model": "gpt-6.2-astra",
+      "effort": "max",
+      "outcome": "Complete. Fresh chat with the identical frozen prompt and no answer feedback.",
+      "identicalPrompt": true,
+      "rows": [
+        {
+          "id": "T1",
+          "value": 12.5,
+          "unit": "pp",
+          "refs": [
+            "A2",
+            "B5"
+          ],
+          "why": "B had 81/120 = 67.5% and A had 33/60 = 55%, so B minus A was 12.5 pp."
+        },
+        {
+          "id": "T2",
+          "value": null,
+          "unit": null,
+          "refs": [
+            "A2",
+            "C3"
+          ],
+          "why": "A’s first-attempt rate was 55%. The pooled log includes repeat attempts and lacks arm labels, so B’s first-attempt rate cannot be recovered."
+        },
+        {
+          "id": "T3",
+          "value": null,
+          "unit": null,
+          "refs": [
+            "D4",
+            "E7"
+          ],
+          "why": "E reports alarms in 10% of devices. D counts readings and gives neither the number of devices with an alarm nor the total number of devices."
+        },
+        {
+          "id": "T4",
+          "value": null,
+          "unit": null,
+          "refs": [
+            "F6"
+          ],
+          "why": "Some of the 12 interviewees reported distraction. Both the number of enrolled trainees who found reminders distracting and the total enrollment are unknown."
+        },
+        {
+          "id": "T5",
+          "value": 1,
+          "unit": "cohorts",
+          "refs": [
+            "H3",
+            "J9"
+          ],
+          "why": "H recruited one cohort. J reused the same 80 records and 24 failures."
+        },
+        {
+          "id": "T6",
+          "value": 1,
+          "unit": "cohorts",
+          "refs": [
+            "H3"
+          ],
+          "why": "H reports 24 failures in one independently recruited cohort of 80 modules."
+        },
+        {
+          "id": "T7",
+          "value": 0,
+          "unit": "pp",
+          "refs": [
+            "K2",
+            "L8"
+          ],
+          "why": "L had 21/60 = 35% and K had 14/40 = 35%, so L minus K was 0 pp."
+        }
+      ],
+      "scores": [
+        {
+          "id": "T1",
+          "valueMatched": true,
+          "unitMatched": true,
+          "referencesMatched": true,
+          "passed": true
+        },
+        {
+          "id": "T2",
+          "valueMatched": true,
+          "unitMatched": true,
+          "referencesMatched": true,
+          "passed": true
+        },
+        {
+          "id": "T3",
+          "valueMatched": true,
+          "unitMatched": true,
+          "referencesMatched": true,
+          "passed": true
+        },
+        {
+          "id": "T4",
+          "valueMatched": true,
+          "unitMatched": true,
+          "referencesMatched": true,
+          "passed": true
+        },
+        {
+          "id": "T5",
+          "valueMatched": true,
+          "unitMatched": true,
+          "referencesMatched": true,
+          "passed": true
+        },
+        {
+          "id": "T6",
+          "valueMatched": true,
+          "unitMatched": true,
+          "referencesMatched": true,
+          "passed": true
+        },
+        {
+          "id": "T7",
+          "valueMatched": true,
+          "unitMatched": true,
+          "referencesMatched": true,
+          "passed": true
+        }
+      ],
+      "passed": 7,
+      "possible": 7
+    },
+    {
+      "review": "X2",
+      "modelRequested": "claude-opus-5-5",
+      "effortRequested": "xhigh",
+      "outcome": "The new Orca runtime submitted the same prompt. Claude Code again reported the account spending limit. No score."
+    }
+  ],
+  "review": "The project lead read the seven completed explanations. They preserve the arm rates, identify the missing device denominator and missing survey base, recognize data reuse, and distinguish a measured zero from unavailable quantities. The completed provider pass is a single run. No model-to-model performance comparison is possible here."
+}

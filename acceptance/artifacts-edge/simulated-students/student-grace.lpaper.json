@@ -1,0 +1,898 @@
+{
+ "format": "living-paper/package",
+ "formatVersion": 1,
+ "head": "lpv-3d140ffc7da76e72",
+ "exportedAt": "2026-11-16T08:15:14.502Z",
+ "exportedBy": {
+  "name": "Grace",
+  "selfDeclared": true
+ },
+ "note": "Digests are only consistency checks (is the file complete, do references match). They do not prove who the author is.",
+ "manifestDigest": "sha256-ef11c34df5840c1e758408ab7e4c87673f45091e571c0f10c8ab450cedcd8ff4",
+ "records": [
+  {
+   "type": "version",
+   "id": "lpv-5f07004bc25488a4",
+   "digest": "sha256-5f07004bc25488a4f0a03dcd68843ea4558ba99cbd3a44f79c6c7a2c9df431d7",
+   "body": {
+    "kind": "living-paper/version",
+    "formatVersion": 1,
+    "workId": "work-66a3dcfabb6257cc",
+    "parentId": null,
+    "generation": 1,
+    "publishedAt": "2026-11-16T08:14:25.985Z",
+    "publisher": {
+     "name": "Alice",
+     "selfDeclared": true
+    },
+    "role": "author",
+    "contribution": "Created the traffic experiment from the network in Chapter 8 of the textbook; registered sources, assumptions, formulas and four teaching-variant checkpoints; published generation 1.",
+    "change": null,
+    "branch": null,
+    "spec": {
+     "title": "Add a road to the city: who gets home sooner?",
+     "question": "If you could build this road for free, would everyone get home faster?",
+     "intro": "Every morning 4,000 cars drive from A (the suburbs) to B (downtown). There are two routes: the upper route through C, or the lower route through D. You can now open a shortcut between C and D that takes no time at all.",
+     "view": "braess-network",
+     "sources": [
+      {
+       "id": "S1",
+       "kind": "original-research",
+       "title": "On a Paradox of Traffic Planning (English translation of \"Über ein Paradoxon aus der Verkehrsplanung\")",
+       "authors": "Dietrich Braess; translated by Anna Nagurney and Tina Wakolbinger",
+       "year": "1968 (German original) / 2005 (translation)",
+       "url": "https://doi.org/10.1287/trsc.1050.0127",
+       "locator": "Abstract of the translation; Transportation Science 39(4), pp. 446–450",
+       "excerpt": "may cause a redistribution of the traffic that results in longer individual running times",
+       "excerptNote": "Only one short phrase from the abstract is carried. The full text belongs to the publisher; follow the link to read it."
+      },
+      {
+       "id": "S2",
+       "kind": "worked-example",
+       "title": "Networks, Crowds, and Markets: Reasoning about a Highly Connected World, Chapter 8, \"Modeling Network Traffic using Game Theory\"",
+       "authors": "David Easley and Jon Kleinberg",
+       "year": "2010",
+       "url": "https://www.cs.cornell.edu/home/kleinber/networks-book/networks-book-ch08.pdf",
+       "locator": "§8.1–8.2; Figure 8.1 (p. 230) and Figure 8.2 (p. 232)",
+       "excerpt": "the travel time at equilibrium is now 80 minutes",
+       "excerptNote": "The excerpt is from the caption of Figure 8.2 (p. 232). The 65 minutes without the shortcut is in the caption of Figure 8.1 (p. 230). Only the necessary excerpt is carried; the full chapter is in the preprint the authors publish at the link."
+      },
+      {
+       "id": "S3",
+       "kind": "teaching-variant",
+       "title": "Teaching variants of this work: traffic volumes other than 4,000",
+       "authors": "The work author (recomputed with the network and route-choice assumptions of S2)",
+       "year": "",
+       "url": "",
+       "locator": "Not in the textbook; every value can be recomputed inside this work",
+       "excerpt": "",
+       "excerptNote": "The textbook only works out the case of 4,000 cars. Travel times at other volumes are recomputed here with the same model, and the work author is responsible for them."
+      }
+     ],
+     "assumptions": [
+      {
+       "id": "A1",
+       "text": "Network: there are two routes from A to B, A→C→B and A→D→B. A→C and D→B are congestible roads that take x/100 minutes when x cars use them. C→B and A→D do not depend on traffic and always take 45 minutes."
+      },
+      {
+       "id": "A2",
+       "text": "Shortcut: once open, it adds a one-way road C→D that takes 0 minutes regardless of traffic."
+      },
+      {
+       "id": "A3",
+       "text": "Route choice: every driver picks the route that is fastest for themselves. What is compared is the travel time at equilibrium, when no one can get there sooner by switching route alone."
+      },
+      {
+       "id": "A4",
+       "text": "Domain: the total traffic N is 100, 200, …, 4000 cars. In this range a congestible road takes at most 40 minutes even if it carries all the traffic, which is less than the 45 minutes of a fixed road, so once the shortcut is open everyone drives A→C→D→B."
+      }
+     ],
+     "parameters": [
+      {
+       "name": "N",
+       "label": "Total traffic",
+       "unit": "cars",
+       "kind": "integer",
+       "min": 100,
+       "max": 4000,
+       "step": 100,
+       "baseline": 4000,
+       "assumptionIds": [
+        "A4"
+       ],
+       "note": "Number of cars driving from A to B in the morning rush."
+      }
+     ],
+     "outputs": [
+      {
+       "name": "x_old",
+       "label": "No shortcut: cars on each congestible road",
+       "unit": "cars",
+       "expr": "N/2",
+       "assumptionIds": [
+        "A1",
+        "A3"
+       ],
+       "note": "The two routes are symmetric, so at equilibrium half the cars take each.",
+       "primary": false
+      },
+      {
+       "name": "c_old",
+       "label": "No shortcut: time on a congestible road",
+       "unit": "min",
+       "expr": "x_old/100",
+       "assumptionIds": [
+        "A1"
+       ],
+       "note": "",
+       "primary": false
+      },
+      {
+       "name": "T_old",
+       "label": "No shortcut: travel time per driver",
+       "unit": "min",
+       "expr": "c_old + 45",
+       "assumptionIds": [
+        "A1",
+        "A3"
+       ],
+       "note": "One congestible road plus one fixed road. Equivalent to 45 + N/200.",
+       "primary": true
+      },
+      {
+       "name": "x_new",
+       "label": "Shortcut open: cars on each congestible road",
+       "unit": "cars",
+       "expr": "N",
+       "assumptionIds": [
+        "A2",
+        "A3",
+        "A4"
+       ],
+       "note": "Everyone drives A→C→D→B, so both congestible roads carry all the traffic.",
+       "primary": false
+      },
+      {
+       "name": "c_new",
+       "label": "Shortcut open: time on a congestible road",
+       "unit": "min",
+       "expr": "x_new/100",
+       "assumptionIds": [
+        "A1"
+       ],
+       "note": "",
+       "primary": false
+      },
+      {
+       "name": "T_new",
+       "label": "Shortcut open: travel time per driver",
+       "unit": "min",
+       "expr": "c_new + 0 + c_new",
+       "assumptionIds": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+       ],
+       "note": "Two congestible roads plus the shortcut that takes 0 minutes. Equivalent to 2N/100.",
+       "primary": true
+      },
+      {
+       "name": "delta",
+       "label": "Change after adding the road (new − old)",
+       "unit": "min",
+       "expr": "T_new - T_old",
+       "assumptionIds": [],
+       "note": "A positive value means slower. Equivalent to 3N/200 − 45.",
+       "primary": true
+      },
+      {
+       "name": "T_back",
+       "label": "Shortcut open: time for one driver who switches back to an old route",
+       "unit": "min",
+       "expr": "c_new + 45",
+       "assumptionIds": [
+        "A1",
+        "A3"
+       ],
+       "note": "Equilibrium check: this is never less than T_new, so no one wants to switch back alone.",
+       "primary": false
+      }
+     ],
+     "comparison": {
+      "output": "delta",
+      "positive": "the new road makes everyone slower",
+      "negative": "the new road makes everyone faster",
+      "zero": "exact tie"
+     },
+     "claims": [
+      {
+       "id": "C1",
+       "quantifier": "exists",
+       "predicate": "delta > 0",
+       "provenance": "source",
+       "text": "In a road network where every driver picks their own fastest route, extending the network can make the travel time longer for everyone.",
+       "scope": "The paper speaks about road networks in general and gives an example with different numbers. This work only tests \"there is such a case\" inside the four-node textbook network, for N from 100 to 4000.",
+       "author": "Dietrich Braess",
+       "sourceId": "S1",
+       "quote": "may cause a redistribution of the traffic that results in longer individual running times",
+       "locator": "Abstract of the translation",
+       "at": null,
+       "expected": null,
+       "expectedText": null
+      },
+      {
+       "id": "C2",
+       "quantifier": "instance",
+       "predicate": "delta > 0",
+       "provenance": "source",
+       "text": "Textbook example: with 4,000 cars, opening the shortcut changes the equilibrium travel time of every driver from 65 minutes to 80 minutes.",
+       "scope": "Only this one example: N = 4000.",
+       "author": "David Easley and Jon Kleinberg",
+       "sourceId": "S2",
+       "quote": "the travel time at equilibrium is now 80 minutes",
+       "locator": "Caption of Figure 8.2, p. 232; the 65 minutes is in the caption of Figure 8.1, p. 230",
+       "at": {
+        "N": 4000
+       },
+       "expectedText": {
+        "T_old": "65",
+        "T_new": "80"
+       },
+       "expected": {
+        "T_old": 65,
+        "T_new": 80
+       }
+      }
+     ],
+     "baseline": {
+      "evidenceType": "model-derivation",
+      "expectedText": {
+       "T_old": "65",
+       "T_new": "80",
+       "delta": "15"
+      },
+      "expected": {
+       "T_old": 65,
+       "T_new": 80,
+       "delta": 15
+      }
+     },
+     "checkpoints": [
+      {
+       "id": "K1",
+       "label": "just above the turning point",
+       "sourceId": "S3",
+       "inputs": {
+        "N": 3100
+       },
+       "expectedText": {
+        "T_old": "60.5",
+        "T_new": "62",
+        "delta": "1.5"
+       },
+       "expected": {
+        "T_old": 60.5,
+        "T_new": 62,
+        "delta": 1.5
+       }
+      },
+      {
+       "id": "K2",
+       "label": "tie",
+       "sourceId": "S3",
+       "inputs": {
+        "N": 3000
+       },
+       "expectedText": {
+        "T_old": "60",
+        "T_new": "60",
+        "delta": "0"
+       },
+       "expected": {
+        "T_old": 60,
+        "T_new": 60,
+        "delta": 0
+       }
+      },
+      {
+       "id": "K3",
+       "label": "just below the turning point",
+       "sourceId": "S3",
+       "inputs": {
+        "N": 2900
+       },
+       "expectedText": {
+        "T_old": "59.5",
+        "T_new": "58",
+        "delta": "-1.5"
+       },
+       "expected": {
+        "T_old": 59.5,
+        "T_new": 58,
+        "delta": -1.5
+       }
+      },
+      {
+       "id": "K4",
+       "label": "the road helps",
+       "sourceId": "S3",
+       "inputs": {
+        "N": 2000
+       },
+       "expectedText": {
+        "T_old": "55",
+        "T_new": "40",
+        "delta": "-15"
+       },
+       "expected": {
+        "T_old": 55,
+        "T_new": 40,
+        "delta": -15
+       }
+      }
+     ],
+     "tolerance": {
+      "abs": 1e-9
+     },
+     "challenge": {
+      "prompt": "Can you find a traffic volume where the shortcut really does help everyone?",
+      "guessPrompt": "Take a guess. Once the shortcut opens, each of these 4,000 drivers will…",
+      "guessOptions": [
+       {
+        "label": "get home sooner",
+        "when": "delta < 0"
+       },
+       {
+        "label": "see no difference",
+        "when": "delta == 0"
+       },
+       {
+        "label": "get home later",
+        "when": "delta > 0"
+       }
+      ]
+     },
+     "derivation": "1. No shortcut. The two routes are symmetric, so at equilibrium N/2 cars take each, and every driver needs T_old = (N/2)/100 + 45 = 45 + N/200.\n2. Shortcut open. As long as N ≤ 4000, a congestible road takes N/100 ≤ 40 minutes even with all the traffic on it, which is less than the 45 minutes of a fixed road. So whatever the others do, driving A→C, taking the shortcut to D and then D→B is always faster for you. Everyone drives A→C→D→B, and T_new = N/100 + 0 + N/100 = 2N/100.\n3. The difference is delta = T_new − T_old = 3N/200 − 45. Solving delta = 0 gives N = 3000: below 3000 the new road makes everyone faster, at 3000 it is a tie, and above 3000 it makes everyone slower.",
+     "license": "The existence result is due to Dietrich Braess. The network and the 4,000-car example come from Chapter 8 of the textbook by Easley and Kleinberg (the preprint the authors publish). This work carries only the necessary short excerpts and locators and does not redistribute the sources. The text, parameters and formulas of this work itself may be adapted with attribution: keep the sources and the byline of every generation.",
+     "runner": {
+      "language": "lp-expr",
+      "version": 1
+     }
+    }
+   }
+  },
+  {
+   "type": "version",
+   "id": "lpv-3d140ffc7da76e72",
+   "digest": "sha256-3d140ffc7da76e720980ea39c0b3a12410a6420dfce28af2b7c4a8ae3837dc54",
+   "body": {
+    "kind": "living-paper/version",
+    "formatVersion": 1,
+    "workId": "work-66a3dcfabb6257cc",
+    "parentId": "lpv-5f07004bc25488a4",
+    "generation": 2,
+    "publishedAt": "2026-11-16T08:15:14.502Z",
+    "publisher": {
+     "name": "Grace",
+     "selfDeclared": true
+    },
+    "role": "brancher",
+    "contribution": "Changed the total traffic to 3500 cars and published a finding.",
+    "change": {
+     "note": "At 3500 cars the new road still makes everyone slower, only by less.",
+     "items": [
+      {
+       "section": "Baseline conditions",
+       "kind": "changed",
+       "text": "N (Total traffic): 4000 → 3500 cars"
+      },
+      {
+       "section": "Claims",
+       "kind": "same",
+       "text": "Claims unchanged (2 identical)"
+      },
+      {
+       "section": "Assumptions",
+       "kind": "same",
+       "text": "Assumptions unchanged (4)"
+      },
+      {
+       "section": "Formulas and program",
+       "kind": "same",
+       "text": "Formulas and program unchanged (8 expressions identical, runner lp-expr v1)"
+      },
+      {
+       "section": "Registered results",
+       "kind": "changed",
+       "text": "Baseline expected values: T_old = 65, T_new = 80, delta = 15 → x_old = 1750, c_old = 17.5, T_old = 62.5, x_new = 3500, c_new = 35, T_new = 70, delta = 7.5, T_back = 80"
+      },
+      {
+       "section": "Sources",
+       "kind": "same",
+       "text": "Sources unchanged (3)"
+      }
+     ]
+    },
+    "branch": {
+     "type": "observation",
+     "statement": "At 3500 cars the new road still makes everyone slower, only by less.",
+     "findingId": "fnd-ca4d9c0702b352b9",
+     "claimId": "C2",
+     "fromInputs": {
+      "N": 4000
+     },
+     "toInputs": {
+      "N": 3500
+     }
+    },
+    "spec": {
+     "title": "Add a road to the city: who gets home sooner?",
+     "question": "If you could build this road for free, would everyone get home faster?",
+     "intro": "Every morning 4,000 cars drive from A (the suburbs) to B (downtown). There are two routes: the upper route through C, or the lower route through D. You can now open a shortcut between C and D that takes no time at all.",
+     "view": "braess-network",
+     "sources": [
+      {
+       "id": "S1",
+       "kind": "original-research",
+       "title": "On a Paradox of Traffic Planning (English translation of \"Über ein Paradoxon aus der Verkehrsplanung\")",
+       "authors": "Dietrich Braess; translated by Anna Nagurney and Tina Wakolbinger",
+       "year": "1968 (German original) / 2005 (translation)",
+       "url": "https://doi.org/10.1287/trsc.1050.0127",
+       "locator": "Abstract of the translation; Transportation Science 39(4), pp. 446–450",
+       "excerpt": "may cause a redistribution of the traffic that results in longer individual running times",
+       "excerptNote": "Only one short phrase from the abstract is carried. The full text belongs to the publisher; follow the link to read it."
+      },
+      {
+       "id": "S2",
+       "kind": "worked-example",
+       "title": "Networks, Crowds, and Markets: Reasoning about a Highly Connected World, Chapter 8, \"Modeling Network Traffic using Game Theory\"",
+       "authors": "David Easley and Jon Kleinberg",
+       "year": "2010",
+       "url": "https://www.cs.cornell.edu/home/kleinber/networks-book/networks-book-ch08.pdf",
+       "locator": "§8.1–8.2; Figure 8.1 (p. 230) and Figure 8.2 (p. 232)",
+       "excerpt": "the travel time at equilibrium is now 80 minutes",
+       "excerptNote": "The excerpt is from the caption of Figure 8.2 (p. 232). The 65 minutes without the shortcut is in the caption of Figure 8.1 (p. 230). Only the necessary excerpt is carried; the full chapter is in the preprint the authors publish at the link."
+      },
+      {
+       "id": "S3",
+       "kind": "teaching-variant",
+       "title": "Teaching variants of this work: traffic volumes other than 4,000",
+       "authors": "The work author (recomputed with the network and route-choice assumptions of S2)",
+       "year": "",
+       "url": "",
+       "locator": "Not in the textbook; every value can be recomputed inside this work",
+       "excerpt": "",
+       "excerptNote": "The textbook only works out the case of 4,000 cars. Travel times at other volumes are recomputed here with the same model, and the work author is responsible for them."
+      }
+     ],
+     "assumptions": [
+      {
+       "id": "A1",
+       "text": "Network: there are two routes from A to B, A→C→B and A→D→B. A→C and D→B are congestible roads that take x/100 minutes when x cars use them. C→B and A→D do not depend on traffic and always take 45 minutes."
+      },
+      {
+       "id": "A2",
+       "text": "Shortcut: once open, it adds a one-way road C→D that takes 0 minutes regardless of traffic."
+      },
+      {
+       "id": "A3",
+       "text": "Route choice: every driver picks the route that is fastest for themselves. What is compared is the travel time at equilibrium, when no one can get there sooner by switching route alone."
+      },
+      {
+       "id": "A4",
+       "text": "Domain: the total traffic N is 100, 200, …, 4000 cars. In this range a congestible road takes at most 40 minutes even if it carries all the traffic, which is less than the 45 minutes of a fixed road, so once the shortcut is open everyone drives A→C→D→B."
+      }
+     ],
+     "parameters": [
+      {
+       "name": "N",
+       "label": "Total traffic",
+       "unit": "cars",
+       "kind": "integer",
+       "min": 100,
+       "max": 4000,
+       "step": 100,
+       "baseline": 3500,
+       "assumptionIds": [
+        "A4"
+       ],
+       "note": "Number of cars driving from A to B in the morning rush."
+      }
+     ],
+     "outputs": [
+      {
+       "name": "x_old",
+       "label": "No shortcut: cars on each congestible road",
+       "unit": "cars",
+       "expr": "N/2",
+       "assumptionIds": [
+        "A1",
+        "A3"
+       ],
+       "note": "The two routes are symmetric, so at equilibrium half the cars take each.",
+       "primary": false
+      },
+      {
+       "name": "c_old",
+       "label": "No shortcut: time on a congestible road",
+       "unit": "min",
+       "expr": "x_old/100",
+       "assumptionIds": [
+        "A1"
+       ],
+       "note": "",
+       "primary": false
+      },
+      {
+       "name": "T_old",
+       "label": "No shortcut: travel time per driver",
+       "unit": "min",
+       "expr": "c_old + 45",
+       "assumptionIds": [
+        "A1",
+        "A3"
+       ],
+       "note": "One congestible road plus one fixed road. Equivalent to 45 + N/200.",
+       "primary": true
+      },
+      {
+       "name": "x_new",
+       "label": "Shortcut open: cars on each congestible road",
+       "unit": "cars",
+       "expr": "N",
+       "assumptionIds": [
+        "A2",
+        "A3",
+        "A4"
+       ],
+       "note": "Everyone drives A→C→D→B, so both congestible roads carry all the traffic.",
+       "primary": false
+      },
+      {
+       "name": "c_new",
+       "label": "Shortcut open: time on a congestible road",
+       "unit": "min",
+       "expr": "x_new/100",
+       "assumptionIds": [
+        "A1"
+       ],
+       "note": "",
+       "primary": false
+      },
+      {
+       "name": "T_new",
+       "label": "Shortcut open: travel time per driver",
+       "unit": "min",
+       "expr": "c_new + 0 + c_new",
+       "assumptionIds": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+       ],
+       "note": "Two congestible roads plus the shortcut that takes 0 minutes. Equivalent to 2N/100.",
+       "primary": true
+      },
+      {
+       "name": "delta",
+       "label": "Change after adding the road (new − old)",
+       "unit": "min",
+       "expr": "T_new - T_old",
+       "assumptionIds": [],
+       "note": "A positive value means slower. Equivalent to 3N/200 − 45.",
+       "primary": true
+      },
+      {
+       "name": "T_back",
+       "label": "Shortcut open: time for one driver who switches back to an old route",
+       "unit": "min",
+       "expr": "c_new + 45",
+       "assumptionIds": [
+        "A1",
+        "A3"
+       ],
+       "note": "Equilibrium check: this is never less than T_new, so no one wants to switch back alone.",
+       "primary": false
+      }
+     ],
+     "comparison": {
+      "output": "delta",
+      "positive": "the new road makes everyone slower",
+      "negative": "the new road makes everyone faster",
+      "zero": "exact tie"
+     },
+     "claims": [
+      {
+       "id": "C1",
+       "quantifier": "exists",
+       "predicate": "delta > 0",
+       "provenance": "source",
+       "text": "In a road network where every driver picks their own fastest route, extending the network can make the travel time longer for everyone.",
+       "scope": "The paper speaks about road networks in general and gives an example with different numbers. This work only tests \"there is such a case\" inside the four-node textbook network, for N from 100 to 4000.",
+       "author": "Dietrich Braess",
+       "sourceId": "S1",
+       "quote": "may cause a redistribution of the traffic that results in longer individual running times",
+       "locator": "Abstract of the translation",
+       "at": null,
+       "expected": null,
+       "expectedText": null
+      },
+      {
+       "id": "C2",
+       "quantifier": "instance",
+       "predicate": "delta > 0",
+       "provenance": "source",
+       "text": "Textbook example: with 4,000 cars, opening the shortcut changes the equilibrium travel time of every driver from 65 minutes to 80 minutes.",
+       "scope": "Only this one example: N = 4000.",
+       "author": "David Easley and Jon Kleinberg",
+       "sourceId": "S2",
+       "quote": "the travel time at equilibrium is now 80 minutes",
+       "locator": "Caption of Figure 8.2, p. 232; the 65 minutes is in the caption of Figure 8.1, p. 230",
+       "at": {
+        "N": 4000
+       },
+       "expectedText": {
+        "T_old": "65",
+        "T_new": "80"
+       },
+       "expected": {
+        "T_old": 65,
+        "T_new": 80
+       }
+      }
+     ],
+     "baseline": {
+      "evidenceType": "model-derivation",
+      "expectedText": {
+       "x_old": "1750",
+       "c_old": "17.5",
+       "T_old": "62.5",
+       "x_new": "3500",
+       "c_new": "35",
+       "T_new": "70",
+       "delta": "7.5",
+       "T_back": "80"
+      },
+      "expected": {
+       "x_old": 1750,
+       "c_old": 17.5,
+       "T_old": 62.5,
+       "x_new": 3500,
+       "c_new": 35,
+       "T_new": 70,
+       "delta": 7.5,
+       "T_back": 80
+      }
+     },
+     "checkpoints": [
+      {
+       "id": "K1",
+       "label": "just above the turning point",
+       "sourceId": "S3",
+       "inputs": {
+        "N": 3100
+       },
+       "expectedText": {
+        "T_old": "60.5",
+        "T_new": "62",
+        "delta": "1.5"
+       },
+       "expected": {
+        "T_old": 60.5,
+        "T_new": 62,
+        "delta": 1.5
+       }
+      },
+      {
+       "id": "K2",
+       "label": "tie",
+       "sourceId": "S3",
+       "inputs": {
+        "N": 3000
+       },
+       "expectedText": {
+        "T_old": "60",
+        "T_new": "60",
+        "delta": "0"
+       },
+       "expected": {
+        "T_old": 60,
+        "T_new": 60,
+        "delta": 0
+       }
+      },
+      {
+       "id": "K3",
+       "label": "just below the turning point",
+       "sourceId": "S3",
+       "inputs": {
+        "N": 2900
+       },
+       "expectedText": {
+        "T_old": "59.5",
+        "T_new": "58",
+        "delta": "-1.5"
+       },
+       "expected": {
+        "T_old": 59.5,
+        "T_new": 58,
+        "delta": -1.5
+       }
+      },
+      {
+       "id": "K4",
+       "label": "the road helps",
+       "sourceId": "S3",
+       "inputs": {
+        "N": 2000
+       },
+       "expectedText": {
+        "T_old": "55",
+        "T_new": "40",
+        "delta": "-15"
+       },
+       "expected": {
+        "T_old": 55,
+        "T_new": 40,
+        "delta": -15
+       }
+      }
+     ],
+     "tolerance": {
+      "abs": 1e-9
+     },
+     "challenge": {
+      "prompt": "Can you find a traffic volume where the shortcut really does help everyone?",
+      "guessPrompt": "Take a guess. Once the shortcut opens, each of these 4,000 drivers will…",
+      "guessOptions": [
+       {
+        "label": "get home sooner",
+        "when": "delta < 0"
+       },
+       {
+        "label": "see no difference",
+        "when": "delta == 0"
+       },
+       {
+        "label": "get home later",
+        "when": "delta > 0"
+       }
+      ]
+     },
+     "derivation": "1. No shortcut. The two routes are symmetric, so at equilibrium N/2 cars take each, and every driver needs T_old = (N/2)/100 + 45 = 45 + N/200.\n2. Shortcut open. As long as N ≤ 4000, a congestible road takes N/100 ≤ 40 minutes even with all the traffic on it, which is less than the 45 minutes of a fixed road. So whatever the others do, driving A→C, taking the shortcut to D and then D→B is always faster for you. Everyone drives A→C→D→B, and T_new = N/100 + 0 + N/100 = 2N/100.\n3. The difference is delta = T_new − T_old = 3N/200 − 45. Solving delta = 0 gives N = 3000: below 3000 the new road makes everyone faster, at 3000 it is a tie, and above 3000 it makes everyone slower.",
+     "license": "The existence result is due to Dietrich Braess. The network and the 4,000-car example come from Chapter 8 of the textbook by Easley and Kleinberg (the preprint the authors publish). This work carries only the necessary short excerpts and locators and does not redistribute the sources. The text, parameters and formulas of this work itself may be adapted with attribution: keep the sources and the byline of every generation.",
+     "runner": {
+      "language": "lp-expr",
+      "version": 1
+     }
+    }
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-ebf56d66fc34f2bc",
+   "digest": "sha256-ebf56d66fc34f2bcebd811ac7ccc0b7f41ae1c1216fb395b0bc01b6ee5d6e750",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "versionId": "lpv-5f07004bc25488a4",
+    "purpose": "explore",
+    "inputs": {
+     "N": 3500
+    },
+    "status": "ok",
+    "outputs": {
+     "x_old": 1750,
+     "c_old": 17.5,
+     "T_old": 62.5,
+     "x_new": 3500,
+     "c_new": 35,
+     "T_new": 70,
+     "delta": 7.5,
+     "T_back": 80
+    },
+    "units": {
+     "N": "cars",
+     "x_old": "cars",
+     "c_old": "min",
+     "T_old": "min",
+     "x_new": "cars",
+     "c_new": "min",
+     "T_new": "min",
+     "delta": "min",
+     "T_back": "min"
+    },
+    "evidenceType": "model-derivation",
+    "runner": {
+     "language": "lp-expr",
+     "version": 1
+    },
+    "trace": [
+     {
+      "name": "x_old",
+      "expr": "N / 2",
+      "substituted": "3500 / 2",
+      "value": 1750
+     },
+     {
+      "name": "c_old",
+      "expr": "x_old / 100",
+      "substituted": "1750 / 100",
+      "value": 17.5
+     },
+     {
+      "name": "T_old",
+      "expr": "c_old + 45",
+      "substituted": "17.5 + 45",
+      "value": 62.5
+     },
+     {
+      "name": "x_new",
+      "expr": "N",
+      "substituted": "3500",
+      "value": 3500
+     },
+     {
+      "name": "c_new",
+      "expr": "x_new / 100",
+      "substituted": "3500 / 100",
+      "value": 35
+     },
+     {
+      "name": "T_new",
+      "expr": "c_new + 0 + c_new",
+      "substituted": "35 + 0 + 35",
+      "value": 70
+     },
+     {
+      "name": "delta",
+      "expr": "T_new - T_old",
+      "substituted": "70 - 62.5",
+      "value": 7.5
+     },
+     {
+      "name": "T_back",
+      "expr": "c_new + 45",
+      "substituted": "35 + 45",
+      "value": 80
+     }
+    ],
+    "domainErrors": [],
+    "error": null,
+    "executedBy": {
+     "name": "Grace",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-16T08:15:14.502Z"
+   }
+  },
+  {
+   "type": "finding",
+   "id": "fnd-ca4d9c0702b352b9",
+   "digest": "sha256-ca4d9c0702b352b95919473bee6078841561d1f2cabd3d89e62e2f1492869c76",
+   "body": {
+    "kind": "living-paper/finding",
+    "formatVersion": 1,
+    "versionId": "lpv-5f07004bc25488a4",
+    "claimId": "C2",
+    "type": "observation",
+    "statement": "At 3500 cars the new road still makes everyone slower, only by less.",
+    "inputs": {
+     "N": 3500
+    },
+    "runId": "run-ebf56d66fc34f2bc",
+    "observation": "Observation at N = 3500 cars.",
+    "judgments": [],
+    "explanation": null,
+    "enumeration": null,
+    "supports": null,
+    "author": {
+     "name": "Grace",
+     "selfDeclared": true
+    },
+    "createdAt": "2026-11-16T08:15:14.502Z"
+   }
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+  "preparedMachines": 1,
+  "parts": 4,
+  "runnableParts": 3,
+  "baselineConditionalProfitUpliftPercent": 0.14534098367335646,
+  "baselineConditionalCostRecoveryPercent": 4.197012042233099,
+  "afterForecastSourceRemoval": {
+    "forecastAnswer": "unknown",
+    "costRecoveryPercent": 4.197012042233099,
+    "restorationReproducesEveryStep": true
+  },
+  "corruptedDisplayUnit": {
+    "original": "%",
+    "altered": "minutes",
+    "structuralGateAccepted": true,
+    "quoteCounts": {
+      "checked": 7,
+      "originalFound": 7,
+      "alteredFound": 7
+    }
+  },
+  "zeroNumericAnswersAccepted": false,
+  "catalogLookup": [
+    {
+      "unseenFingerprints": 2,
+      "curatedMatches": 0
+    },
+    {
+      "unseenFingerprints": 5,
+      "curatedMatches": 0
+    },
+    {
+      "unseenFingerprints": 10,
+      "curatedMatches": 0
+    }
+  ],
+  "twoKnownAndOneUnseen": {
+    "selected": 3,
+    "selectedPapersInTemplate": 2,
+    "papersInTemplate": 4,
+    "unselectedPapersInTemplate": 2
+  }
+}

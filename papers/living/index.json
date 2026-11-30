@@ -1,0 +1,26 @@
+[
+ {
+  "draft": "julch-2016-lcos.draft.json",
+  "title": "Which way of storing electricity is cheapest?",
+  "paper": "Verena Jülch (2016), Comparison of electricity storage options using levelized cost of storage (LCOS) method, Applied Energy 183",
+  "sha256": "1093de94483c2e85e6960e8a1284772ab28031a3a66ed6dfb93dc20786117b7e",
+  "pages": 13,
+  "mode": "data"
+ },
+ {
+  "draft": "kapoor-2023-nz-price-forecasting.draft.json",
+  "title": "Can plain statistics out-forecast deep learning?",
+  "paper": "Gaurav Kapoor and Nuttanan Wichitaksorn (2023), Electricity price forecasting in New Zealand, Applied Energy 347 (open access, CC BY)",
+  "sha256": "1b6b2db16c25faed7de025aa3454dd0d2ffa9a1f49a2907a4f86aae61596621d",
+  "pages": 13,
+  "mode": "data"
+ },
+ {
+  "draft": "miseta-2022-storage-trading.draft.json",
+  "title": "What does a forecast's error cost a home battery?",
+  "paper": "Tamás Miseta, Attila Fodor and Ágnes Vathy-Fogarassy (2022), Energy trading strategy for storage-based renewable power plants, Energy 250 (open access, CC BY)",
+  "sha256": "9a60de0e6f1464c2a8154015b027057497d9f20015d5399848b0c4fc5fea442b",
+  "pages": 14,
+  "mode": "data"
+ }
+]

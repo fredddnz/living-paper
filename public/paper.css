@@ -1,0 +1,42 @@
+/* The paper (PDF) panel and the page view with highlights. */
+
+.paper-card { border-left: 6px solid var(--accent); }
+.paper-entry { display: grid; gap: clamp(16px, 4vw, 52px); grid-template-columns: 1.15fr 1fr; align-items: center; }
+.paper-entry h1 { max-width: 14ch; }
+.paper-entry .pdf-drop { display: grid; justify-items: center; gap: 6px; padding: 16px; }
+.pdf-drop strong { font: 700 1.3rem var(--serif); }
+.pdf-drop .hint:empty { display: none; }
+.paper-card.over { outline: 3px dashed var(--accent); }
+.paper-card .tour { margin: 12px 0; }
+.paper-card, .paper-entry > *, .tour, .tour-stage { min-width: 0; }
+.paper-bar p { margin: .3em 0; }
+.paper-bar .btn { margin: 0 4px; }
+.paper-bar label.btn { display: inline-flex; }
+.paper-viewer { margin-top: 10px; }
+.pv-holder { margin-top: 8px; }
+
+/* one page of the PDF in a fixed window; the sheet glides from the whole page to the quoted words */
+.pv { position: relative; overflow: hidden; background: #55606d; border-radius: 10px; max-width: 100%; }
+.pv-sheet { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: #fff; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); }
+.pv-sheet.pv-moving { transition: transform 1.5s cubic-bezier(.2, .7, .2, 1); }
+.pv-canvas { display: block; }
+.pv-mark { position: absolute; background: rgba(255, 214, 10, .45); mix-blend-mode: multiply; border-radius: 2px; box-shadow: 0 0 0 2px rgba(214, 140, 0, .75); animation: pv-pulse 1.4s ease-out 1; }
+@keyframes pv-pulse { from { box-shadow: 0 0 0 10px rgba(214, 140, 0, 0); background: rgba(255, 214, 10, .85); } }
+
+/* the tour itself is styled in show.css */
+
+/* studio: the paper, the AI draft and the scene editor */
+.quote-check { list-style: none; padding: 0; margin: 8px 0; }
+.quote-check li { border-top: 1px dashed var(--line); padding: 8px 0; }
+.scene { background: #f7fbfd; }
+.scene .row { margin-top: 6px; }
+.ai-note { border-left: 4px solid var(--find); padding: 6px 12px; background: var(--find-bg); border-radius: 0 8px 8px 0; margin: 8px 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-sheet.pv-moving { transition: none; }
+  .pv-mark { animation: none; }
+}
+@media (max-width: 650px) {
+  .paper-entry { grid-template-columns: 1fr; }
+  .paper-entry h1 { max-width: none; }
+}

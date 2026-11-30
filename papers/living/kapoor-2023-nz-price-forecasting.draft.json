@@ -1,0 +1,156 @@
+{
+ "title": "Can plain statistics out-forecast deep learning?",
+ "question": "Which model predicts New Zealand's daily electricity price with the smallest error: a deep neural network, or a statistical model that first picks its inputs carefully?",
+ "intro": "Gaurav Kapoor and Nuttanan Wichitaksorn trained statistical and machine-learning models on daily electricity prices in New Zealand and scored their forecasts. Here you can step through six of the models they compared for the Central North Island region and see how large each one's error is.",
+ "sources": [
+  {
+   "id": "S1",
+   "kind": "original-research",
+   "title": "Electricity price forecasting in New Zealand: A comparative analysis of statistical and machine learning models with feature selection",
+   "authors": "Gaurav Kapoor and Nuttanan Wichitaksorn",
+   "year": "2023",
+   "url": "https://doi.org/10.1016/j.apenergy.2023.121446",
+   "locator": "Applied Energy 347 (2023) 121446, Table 5 (p. 9)",
+   "excerpt": "Our best-performing model improves the symmetric mean absolute percentage error (sMAPE) and mean absolute scaled error (MASE) by 2% to 3%",
+   "excerpt_page": 1,
+   "excerpt_note": "From the abstract. The error values used in this work are the Central North Island columns of Table 5."
+  }
+ ],
+ "assumptions": [
+  { "id": "A1", "text": "The errors are those printed in Table 5 for the Central North Island region; other regions give other numbers." },
+  { "id": "A2", "text": "MASE is the mean absolute scaled error: a smaller value means a better forecast." },
+  { "id": "A3", "text": "The improvement over the LEAR benchmark is the work author's own calculation from two printed MASE values; the paper prints the errors, not this percentage." }
+ ],
+ "parameters": [
+  {
+   "name": "m",
+   "label": "Forecasting model",
+   "unit": "",
+   "kind": "integer",
+   "min": 1, "max": 6, "step": 0, "baseline": 2,
+   "note": "Six of the models in Table 5. LE- means the inputs were chosen with LASSO first.",
+   "assumption_ids": ["A1"],
+   "choices": ["LEAR (linear benchmark)", "Deep neural network", "LSTM network", "XGBoost", "GARCH-t", "GARCH-t with LASSO inputs"]
+  }
+ ],
+ "outputs": [
+  { "name": "mase", "label": "Forecast error (MASE)", "unit": "", "expr": "if(m == 1, 1.3041, if(m == 2, 1.5015, if(m == 3, 1.5186, if(m == 4, 1.6434, if(m == 5, 2.0248, 1.2626)))))", "primary": true, "note": "Table 5, Central North Island, MASE column", "assumption_ids": ["A1", "A2"] },
+  { "name": "smape", "label": "Symmetric percentage error (sMAPE)", "unit": "", "expr": "if(m == 1, 0.686, if(m == 2, 0.7801, if(m == 3, 0.7492, if(m == 4, 0.7408, if(m == 5, 0.8539, 0.6704)))))", "primary": false, "note": "Table 5, Central North Island, sMAPE column", "assumption_ids": ["A1"] },
+  { "name": "gain", "label": "Better than the LEAR benchmark by", "unit": "%", "expr": "100 * (1 - mase / 1.3041)", "primary": true, "note": "Negative means worse than the benchmark.", "assumption_ids": ["A3"] }
+ ],
+ "comparison": { "output": "gain", "positive": "better than the LEAR benchmark", "negative": "worse than the LEAR benchmark", "zero": "the same as the benchmark" },
+ "claims": [
+  {
+   "id": "C1",
+   "text": "With LASSO choosing its inputs, the GARCH-t model forecasts Central North Island prices with a MASE of 1.2626.",
+   "quantifier": "instance",
+   "predicate": "near(mase, 1.2626, 0.00005)",
+   "provenance": "source",
+   "author": "Gaurav Kapoor and Nuttanan Wichitaksorn",
+   "scope": "Table 5, Central North Island, model LE-GARCH-t.",
+   "source_id": "S1",
+   "quote": "",
+   "quote_page": 0,
+   "locator": "Table 5, p. 9",
+   "at": [ { "name": "m", "value": 6 } ],
+   "expected": [ { "name": "mase", "value": "1.2626" }, { "name": "smape", "value": "0.6704" } ]
+  },
+  {
+   "id": "C2",
+   "text": "No model shown here has a smaller error than GARCH-t with LASSO inputs.",
+   "quantifier": "forall",
+   "predicate": "mase >= 1.2626",
+   "provenance": "adapter",
+   "author": "The work author",
+   "scope": "The six models shown, Central North Island. Table 5 has 32 models; LE-SV comes close at 1.2694.",
+   "source_id": "S1",
+   "quote": "",
+   "quote_page": 0,
+   "locator": "",
+   "at": [],
+   "expected": []
+  },
+  {
+   "id": "C3",
+   "text": "Paired with LASSO feature selection, the statistical models outperform the machine-learning models in most scenarios.",
+   "quantifier": "exists",
+   "predicate": "m == 6 and mase < 1.5015 and mase < 1.5186 and mase < 1.6434",
+   "provenance": "source",
+   "author": "Gaurav Kapoor and Nuttanan Wichitaksorn",
+   "scope": "Shown here for the Central North Island: LE-GARCH-t against the DNN, LSTM and XGBoost models.",
+   "source_id": "S1",
+   "quote": "In most scenarios considered, these models outperform machine learning models when coupled with LASSO feature selection",
+   "quote_page": 1,
+   "locator": "Abstract, p. 1",
+   "at": [],
+   "expected": []
+  }
+ ],
+ "baseline_expected": [ { "name": "mase", "value": "1.5015" }, { "name": "smape", "value": "0.7801" } ],
+ "checkpoints": [
+  { "id": "K1", "label": "LEAR, Table 5", "source_id": "S1", "inputs": [ { "name": "m", "value": 1 } ], "expected": [ { "name": "mase", "value": "1.3041" }, { "name": "smape", "value": "0.686" } ] },
+  { "id": "K2", "label": "LSTM, Table 5", "source_id": "S1", "inputs": [ { "name": "m", "value": 3 } ], "expected": [ { "name": "mase", "value": "1.5186" }, { "name": "smape", "value": "0.7492" } ] },
+  { "id": "K3", "label": "XGBoost, Table 5", "source_id": "S1", "inputs": [ { "name": "m", "value": 4 } ], "expected": [ { "name": "mase", "value": "1.6434" }, { "name": "smape", "value": "0.7408" } ] },
+  { "id": "K4", "label": "GARCH-t, Table 5", "source_id": "S1", "inputs": [ { "name": "m", "value": 5 } ], "expected": [ { "name": "mase", "value": "2.0248" }, { "name": "smape", "value": "0.8539" } ] }
+ ],
+ "tolerance_abs": 0.00005,
+ "challenge": "Compare GARCH-t with and without LASSO choosing its inputs. How much smaller does the error get?",
+ "guess_prompt": "Take a guess. Against the simple linear benchmark LEAR, the deep neural network is…",
+ "guess_options": [
+  { "label": "clearly better", "when": "gain > 5" },
+  { "label": "about the same", "when": "gain >= -5 and gain <= 5" },
+  { "label": "clearly worse", "when": "gain < -5" }
+ ],
+ "derivation": "Each model is trained on 1456 days of daily prices and explanatory variables and then forecasts the following 364 days; this is repeated over five folds. The errors of the forecasts are summarised as MAE, RMSE, MAPE, sMAPE and MASE (Table 5). This work looks up the MASE and sMAPE of six models and compares each MASE with that of the LEAR benchmark.",
+ "license_note": "The paper is open access under the Creative Commons CC BY licence (© 2023 The Authors, published by Elsevier). This work carries short excerpts, page numbers and values from Table 5.",
+ "visuals": [
+  {
+   "id": "V1", "kind": "race", "title": "Smaller error wins", "unit": "",
+   "items": [
+    { "label": "Your pick", "value": "mase", "icon": "🤖", "note": "" },
+    { "label": "LEAR benchmark", "value": "1.3041", "icon": "📏", "note": "" }
+   ],
+   "value": "", "min": "", "max": "", "total": 0, "better": "lower", "highlight": "", "filled_label": "", "empty_label": "", "icon": ""
+  },
+  {
+   "id": "V2", "kind": "bars", "title": "Forecast error of each model (MASE, smaller is better)", "unit": "",
+   "items": [
+    { "label": "LEAR", "value": "1.3041", "icon": "📏", "note": "" },
+    { "label": "DNN", "value": "1.5015", "icon": "🧠", "note": "" },
+    { "label": "LSTM", "value": "1.5186", "icon": "🔁", "note": "" },
+    { "label": "XGBoost", "value": "1.6434", "icon": "🌳", "note": "" },
+    { "label": "GARCH-t", "value": "2.0248", "icon": "📈", "note": "" },
+    { "label": "LASSO + GARCH-t", "value": "1.2626", "icon": "🎯", "note": "" }
+   ],
+   "value": "", "min": "", "max": "", "total": 0, "better": "", "highlight": "m", "filled_label": "", "empty_label": "", "icon": ""
+  },
+  {
+   "id": "V3", "kind": "steps", "title": "How every model was tested", "unit": "",
+   "items": [
+    { "label": "Learn", "value": "", "icon": "📚", "note": "Train on 1456 days of prices and other data" },
+    { "label": "Forecast", "value": "", "icon": "🔮", "note": "Predict each of the next 364 days" },
+    { "label": "Repeat", "value": "", "icon": "🔁", "note": "Five folds, moving forward in time" },
+    { "label": "Score", "value": "", "icon": "🎯", "note": "Compare forecasts with real prices: MAE, RMSE, MAPE, sMAPE, MASE" }
+   ],
+   "value": "", "min": "", "max": "", "total": 0, "better": "", "highlight": "", "filled_label": "", "empty_label": "", "icon": ""
+  }
+ ],
+ "tour": [
+  { "kind": "title", "narration": "Every day, New Zealand's power companies bet on tomorrow's electricity price. Can a deep neural network forecast it better than old-fashioned statistics?", "page": 0, "quote": "", "inputs": [], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "", "view": "" },
+  { "kind": "set", "narration": "Every model got the same fair test. Learn from four years of prices, forecast the next year day by day, repeat five times, and score the errors.", "page": 0, "quote": "", "inputs": [], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "", "view": "V3" },
+  { "kind": "page", "narration": "Here is how the paper describes the test: about four years to learn from, then the next year to forecast.", "page": 5, "quote": "each training set is 1456 days long, and each test set consists of the 364 days immediately succeeding", "inputs": [], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "", "view": "" },
+  { "kind": "ask", "narration": "First, a deep neural network against a simple linear benchmark called LEAR. Take a guess. Which one makes the smaller error?", "page": 0, "quote": "", "inputs": [], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "", "view": "" },
+  { "kind": "set", "narration": "The deep network loses. Its error is about fifteen percent larger than the simple benchmark's.", "page": 0, "quote": "", "inputs": [ { "name": "m", "value": 2 } ], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "", "view": "V1" },
+  { "kind": "sweep", "narration": "Now step through all six models. Watch for the shortest bar: shorter means a smaller error.", "page": 0, "quote": "", "inputs": [], "param": "m", "from": 1, "to": 6, "seconds": 7, "claim_id": "", "view": "V2" },
+  { "kind": "set", "narration": "The winner is a statistical model called GARCH, after a method named LASSO chose which inputs it should use.", "page": 0, "quote": "", "inputs": [ { "name": "m", "value": 6 } ], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "", "view": "V1" },
+  { "kind": "page", "narration": "The authors put it in one sentence. Statistics with careful feature selection beat machine learning in most of their tests.", "page": 1, "quote": "In most scenarios considered, these models outperform machine learning models when coupled with LASSO feature selection", "inputs": [], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "", "view": "" },
+  { "kind": "claim", "narration": "Check it live. Of the six models here, none has a smaller error than this one.", "page": 0, "quote": "", "inputs": [], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "C2", "view": "" },
+  { "kind": "handoff", "narration": "Your turn. Compare GARCH with and without LASSO choosing its inputs. How much smaller does the error get?", "page": 0, "quote": "", "inputs": [], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "", "view": "" }
+ ],
+ "fit": { "mode": "data", "reason": "Step through six of the forecasting models the paper compares and see how large each one's error is in Table 5." },
+ "notes_for_author": [
+  "Only six of the 32 models in Table 5 are included, and only the Central North Island columns.",
+  "The percentage improvement over LEAR is my calculation (A3). The abstract's '2% to 3%' refers to the best model overall; here the MASE improvement in this one region is about 3.2%.",
+  "The values in Table 5 are read from the text layer of the PDF; check them against the printed table by eye."
+ ]
+}

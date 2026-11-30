@@ -1,0 +1,49 @@
+/* The library page (ui/home.js). The hero itself is styled in story.css (.motion-*). */
+.motion-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.motion-actions .motion-local { margin: 0; }
+.motion-status:empty { display: none; }
+.motion-status { margin-top: 10px; }
+
+/* the whole window takes a dropped file */
+.home-drop-overlay { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: rgba(22, 36, 31, .78); backdrop-filter: blur(2px); pointer-events: none; }
+.home-drop-overlay[hidden] { display: none; }
+.home-drop-overlay > div { display: grid; justify-items: center; gap: 6px; padding: 36px 48px; border: 3px dashed var(--ochre); border-radius: 22px; background: rgba(255, 253, 247, .96); color: var(--dark); text-align: center; animation: home-drop-in .2s ease-out; }
+.home-drop-overlay strong { font: 600 1.6rem var(--serif); }
+.home-drop-overlay span { color: var(--muted); }
+.home-drop-icon { font-size: 2.4rem; color: var(--pine) !important; }
+@keyframes home-drop-in { from { transform: scale(.96); opacity: 0; } }
+
+/* your papers */
+.paper-cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+.paper-tile { position: relative; }
+.paper-tile-link { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; padding: 10px; border-radius: 14px; background: #fffdf7; border: 1px solid #d4d5c5; color: var(--dark); text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+.paper-tile-link:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(33, 48, 43, .1); }
+.paper-thumb { width: 64px; height: 84px; object-fit: cover; object-position: top; border-radius: 4px; border: 1px solid #c9cdbd; background: #fff; }
+.paper-thumb[hidden] { display: none; }
+.paper-thumb.ph { display: block; background: repeating-linear-gradient(to bottom, #fff 0 9px, #e4e2d6 9px 11px); }
+.paper-thumb.ph[hidden] { display: none; }
+.paper-tile-text { display: grid; gap: 3px; min-width: 0; padding-right: 18px; }
+.paper-tile-text strong { font: 600 .95rem/1.25 var(--sans); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.paper-tile-meta { font-size: .8rem; color: var(--muted); }
+.paper-chip { justify-self: start; padding: 2px 9px; border-radius: 999px; font: 700 .72rem var(--sans); letter-spacing: .02em; background: #ebeee6; color: #405749; }
+.paper-chip.living { background: var(--ochre); color: #1f241c; }
+.paper-chip.published { background: var(--pine); color: #fff; }
+.paper-remove { position: absolute; top: 6px; right: 6px; min-width: 24px; height: 24px; padding: 0 6px; border: 0; border-radius: 12px; background: transparent; color: #7a837d; cursor: pointer; font: 600 .85rem var(--sans); }
+.paper-remove:hover, .paper-remove[data-armed="yes"] { background: #f3e1d3; color: var(--bad); }
+
+/* works to play */
+.sample-hook { margin: 0 0 12px; font-size: .9rem; color: #43584c; }
+.sample-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: auto; }
+.sample-play { display: inline-flex; align-items: center; gap: 4px; padding: 6px 16px; border: 0; border-radius: 999px; background: var(--pine); color: #fff !important; font: 700 .88rem var(--sans); cursor: pointer; text-decoration: none; }
+.sample-play:hover { background: var(--pine-soft); }
+.sample-bench { font-size: .8rem; color: #4f6656; }
+
+/* for authors and teachers: visible, but quiet */
+.author-zone { margin: 34px 0 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+.author-zone > h2 { font: 650 .8rem var(--sans) !important; letter-spacing: .08em; text-transform: uppercase; color: #5b6673 !important; margin: 0 0 12px !important; }
+.author-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 14px; align-items: start; }
+.author-zone .card { margin: 0; padding: 16px 18px; font-size: .9rem; background: #fbf9f2; box-shadow: none; }
+.author-zone .card h3 { margin: 0 0 8px; font: 600 1.05rem var(--serif); }
+.author-zone .btn { font-size: .84rem; padding: 4px 12px; }
+.author-zone .drop { padding: 10px 14px; }
+.author-zone details.card { margin-top: 14px; }

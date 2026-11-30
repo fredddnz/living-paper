@@ -1,0 +1,65 @@
+{
+  "channel": "chrome",
+  "started": "2026-11-18T05:44:15.551Z",
+  "checks": [
+    {
+      "name": "The library offers the paper machine, and it plays from its living versions with no PDF here",
+      "pass": true,
+      "actual": {
+        "extra": "0.14534098367335646",
+        "share": "4.197012042233099"
+      }
+    },
+    {
+      "name": "Pulling a paper out removes exactly what it carried, and putting it back restores every number",
+      "pass": true
+    },
+    {
+      "name": "The knobs move the numbers, and the bars say which knob matters most",
+      "pass": true
+    },
+    {
+      "name": "Two different PDFs with the same name are kept apart, and the same PDF twice counts once",
+      "pass": true
+    },
+    {
+      "name": "More than ten PDFs: the reader chooses which ten before anything is opened",
+      "pass": true
+    },
+    {
+      "name": "The four real papers and an unrelated one make a shelf that offers the machine, and every quote is found on its page",
+      "pass": true,
+      "actual": {
+        "cut": "found",
+        "lost": "found",
+        "per_kwh": "found",
+        "cost": "found",
+        "budget": "found"
+      }
+    },
+    {
+      "name": "The machine plays on a phone-sized screen without sideways scrolling",
+      "pass": true
+    },
+    {
+      "name": "No model was asked, and there were no remote requests or browser errors",
+      "pass": true
+    }
+  ],
+  "issues": [],
+  "modelRequests": [],
+  "numbers": {
+    "extra": "0.14534098367335646",
+    "share": "4.197012042233099"
+  },
+  "browser": "157.0.8103.79",
+  "papers": {
+    "kapoor": "Gaurav_Kapoor_2023_Electricity price forecasting in New Zealand.pdf",
+    "ghiassi": "Ghiassi-Farrokhfal_2015_Optimal_Design_of_Solar_PV_Farms_With_Storage.pdf",
+    "miseta": "Miseta&Fodor&Vathy_2022_Energy trading strategy for storage-based renewable power plants.pdf",
+    "julch": "Verena Jülch_2016_Comparison of electricity storage options using levelized cost of storage (LCOS) method.pdf",
+    "unrelated": "Jan Kleissl_2013_Energy dispatch schedule optimization and cost benefit analysis for grid-connected, photovoltaic-battery storage systems.pdf"
+  },
+  "finished": "2026-11-18T05:44:46.261Z",
+  "passed": 8
+}

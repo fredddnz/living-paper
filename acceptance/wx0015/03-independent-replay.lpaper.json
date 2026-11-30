@@ -1,0 +1,557 @@
+{
+ "format": "living-paper/package",
+ "formatVersion": 1,
+ "head": "lpv-58880dbb6f3075f8",
+ "exportedAt": "2026-11-16T12:03:35.604Z",
+ "exportedBy": {
+  "name": "Research relay · Verifier",
+  "selfDeclared": true
+ },
+ "note": "Digests are only consistency checks (is the file complete, do references match). They do not prove who the author is.",
+ "manifestDigest": "sha256-6d7f567145c3e0b9996d8ee8c8a65d8c8ad0add7a268928d47e87d5c77054966",
+ "records": [
+  {
+   "type": "version",
+   "id": "lpv-7bb57ef6194ae21c",
+   "digest": "sha256-7bb57ef6194ae21c7305fd34de7b179ddae5ef45f6171b357a3cbb8f0bfa4157",
+   "body": {
+    "kind": "living-paper/version",
+    "formatVersion": 1,
+    "workId": "work-fab7a44035e92143c800360736003032",
+    "parentId": null,
+    "parentDigest": null,
+    "generation": 1,
+    "publishedAt": "2026-11-16T12:03:14.339Z",
+    "publisher": {
+     "name": "WX0015 case editor",
+     "selfDeclared": true
+    },
+    "role": "author",
+    "contribution": "Registered the sources and whole-clip challenge.",
+    "change": null,
+    "branch": null,
+    "spec": {
+     "title": "Can a straight line beat the football repair model?",
+     "question": "Does a straight line win on any short, naturally missing gap on this clip?",
+     "protocol": "wx0015-natural-gaps-v1",
+     "runner": {
+      "language": "wx0015-natural-gaps",
+      "version": 1
+     },
+     "science": {
+      "paper": "Computer Vision-Based Ball-Center Trajectory Reconstruction in Football Game Videos with Player Context",
+      "authors": "Fucheng Zheng, Shu Su, Peter Han Joo Chong, Xue Jun Li and Arun Kumar",
+      "locator": "Corrected WX0015: section 3 and equation (1), tables 1 (p. 6), 2 (p. 8) and 4 (p. 9).",
+      "manuscriptSha256": "bc953efe268ab4d61ff3a7208ad44c2670b72cb13d9a023e4d8389d7f306231b",
+      "paperComparison": "Raw YOLO26s vs archived BR-26s-Full on annotated frames; time-linear interpolation is a new opponent.",
+      "paperPopulations": {
+       "development": {
+        "clips": 10,
+        "sourceFramesPerClip": 750,
+        "annotated": 7236,
+        "rawHits": 3760,
+        "fullHits": 5692
+       },
+       "external46": {
+        "clips": 46,
+        "sourceFramesPerClip": 750,
+        "annotated": 31623,
+        "rawHits": 17429,
+        "fullHits": 19931
+       }
+      },
+      "evidence": "Re-scored archived predictions",
+      "scoringProgram": "public/core/wx0015-natural-gaps-v1.js#scoreClip",
+      "scoringProgramSha256": "4115a02106ada6355c13543262cdc167a774bcd331e3712ce8bbce55c9d859bd",
+      "methods": [
+       "BR-26s-Full (frozen)",
+       "time-linear interpolation between immediately adjacent finite raw YOLO26s endpoints"
+      ],
+      "unit": "original image pixels",
+      "hit": "Euclidean distance <= 20 px",
+      "tolerancePx": 20,
+      "population": "Maximal natural detector gaps; all required inputs known, one matching ball and unchanged track throughout.",
+      "aggregation": "Four frame outcomes; whole-gap Full-only minus line-only; all eligible gaps on one clip."
+     },
+     "binding": {
+      "clip": "SNGS-021",
+      "split": "development",
+      "roles": {
+       "reference": "8e57230078702d4185d1343584a4ff5c2407598624b81b22c681ad6b481435ed",
+       "raw": "8d13fde65e62e78de5d78891daeb931617ad399b12eed0d4d03d73f29f6b6a1c",
+       "full": "a226d8ec8354a0cff4a36cee3a4b2d99bd35cf980d6e3b0eb5af4c5be861e11c",
+       "labels": "b0cc0802499a6e5e7b80ef8b76b27c4f9757c49feccb2d3f72971e5b3c0d4e7f",
+       "media": "e7f496a9c71eed80f778fd949ec089d7703622a04310b5c0f09cdbff32776c8d"
+      },
+      "mapping": {
+       "width": 1920,
+       "height": 1080,
+       "fps": 25,
+       "length": 750,
+       "frameBase": 1,
+       "mediaIndexBase": 0,
+       "kind": "mp4"
+      },
+      "digest": "be23796e419dd33150d3d58834b402b0540d28d01c11787ceb430fe9eb614253"
+     },
+     "rule": {
+      "minGap": 1,
+      "maxGap": 3,
+      "maxStep": null,
+      "quantifier": "exists"
+     }
+    },
+    "football": {
+     "stage": "work"
+    }
+   }
+  },
+  {
+   "type": "version",
+   "id": "lpv-b6c6addbc72b036c",
+   "digest": "sha256-b6c6addbc72b036c8947f21bbf184614f1b9d29e3311e4f906592a3cdcbe2805",
+   "body": {
+    "kind": "living-paper/version",
+    "formatVersion": 1,
+    "workId": "work-fab7a44035e92143c800360736003032",
+    "parentId": "lpv-7bb57ef6194ae21c",
+    "parentDigest": "sha256-7bb57ef6194ae21c7305fd34de7b179ddae5ef45f6171b357a3cbb8f0bfa4157",
+    "generation": 2,
+    "publishedAt": "2026-11-16T12:03:25.951Z",
+    "publisher": {
+     "name": "Research relay · Reader",
+     "selfDeclared": true
+    },
+    "role": "brancher",
+    "contribution": "In SNGS-021 at frame 208, the line hits and Full misses the 20 px circle.",
+    "change": null,
+    "branch": {
+     "statement": "In SNGS-021 at frame 208, the line hits and Full misses the 20 px circle."
+    },
+    "spec": {
+     "title": "Can a straight line beat the football repair model?",
+     "question": "Does a straight line win on any short, naturally missing gap on this clip?",
+     "protocol": "wx0015-natural-gaps-v1",
+     "runner": {
+      "language": "wx0015-natural-gaps",
+      "version": 1
+     },
+     "science": {
+      "paper": "Computer Vision-Based Ball-Center Trajectory Reconstruction in Football Game Videos with Player Context",
+      "authors": "Fucheng Zheng, Shu Su, Peter Han Joo Chong, Xue Jun Li and Arun Kumar",
+      "locator": "Corrected WX0015: section 3 and equation (1), tables 1 (p. 6), 2 (p. 8) and 4 (p. 9).",
+      "manuscriptSha256": "bc953efe268ab4d61ff3a7208ad44c2670b72cb13d9a023e4d8389d7f306231b",
+      "paperComparison": "Raw YOLO26s vs archived BR-26s-Full on annotated frames; time-linear interpolation is a new opponent.",
+      "paperPopulations": {
+       "development": {
+        "clips": 10,
+        "sourceFramesPerClip": 750,
+        "annotated": 7236,
+        "rawHits": 3760,
+        "fullHits": 5692
+       },
+       "external46": {
+        "clips": 46,
+        "sourceFramesPerClip": 750,
+        "annotated": 31623,
+        "rawHits": 17429,
+        "fullHits": 19931
+       }
+      },
+      "evidence": "Re-scored archived predictions",
+      "scoringProgram": "public/core/wx0015-natural-gaps-v1.js#scoreClip",
+      "scoringProgramSha256": "4115a02106ada6355c13543262cdc167a774bcd331e3712ce8bbce55c9d859bd",
+      "methods": [
+       "BR-26s-Full (frozen)",
+       "time-linear interpolation between immediately adjacent finite raw YOLO26s endpoints"
+      ],
+      "unit": "original image pixels",
+      "hit": "Euclidean distance <= 20 px",
+      "tolerancePx": 20,
+      "population": "Maximal natural detector gaps; all required inputs known, one matching ball and unchanged track throughout.",
+      "aggregation": "Four frame outcomes; whole-gap Full-only minus line-only; all eligible gaps on one clip."
+     },
+     "binding": {
+      "clip": "SNGS-021",
+      "split": "development",
+      "roles": {
+       "reference": "8e57230078702d4185d1343584a4ff5c2407598624b81b22c681ad6b481435ed",
+       "raw": "8d13fde65e62e78de5d78891daeb931617ad399b12eed0d4d03d73f29f6b6a1c",
+       "full": "a226d8ec8354a0cff4a36cee3a4b2d99bd35cf980d6e3b0eb5af4c5be861e11c",
+       "labels": "b0cc0802499a6e5e7b80ef8b76b27c4f9757c49feccb2d3f72971e5b3c0d4e7f",
+       "media": "e7f496a9c71eed80f778fd949ec089d7703622a04310b5c0f09cdbff32776c8d"
+      },
+      "mapping": {
+       "width": 1920,
+       "height": 1080,
+       "fps": 25,
+       "length": 750,
+       "frameBase": 1,
+       "mediaIndexBase": 0,
+       "kind": "mp4"
+      },
+      "digest": "be23796e419dd33150d3d58834b402b0540d28d01c11787ceb430fe9eb614253"
+     },
+     "rule": {
+      "minGap": 1,
+      "maxGap": 3,
+      "maxStep": null,
+      "quantifier": "exists"
+     }
+    },
+    "football": {
+     "stage": "finding",
+     "result": {
+      "summary": {
+       "gaps": 48,
+       "frames": 65,
+       "both": 3,
+       "full_only": 27,
+       "linear_only": 1,
+       "neither": 34,
+       "full_hits": 30,
+       "linear_hits": 4,
+       "full_win_gaps": 17,
+       "tied_gaps": 30,
+       "linear_win_gaps": 1
+      },
+      "population": {
+       "gaps": 52,
+       "frames": 83
+      },
+      "sample": {
+       "frame": 208,
+       "image_id": "2021000208",
+       "left": 207,
+       "right": 209,
+       "full_error_px": 119.36743286526549,
+       "linear_error_px": 12.933613216671512,
+       "verdict": "linear_only",
+       "inCondition": true,
+       "outputDigest": "sha256-ff315d9fb05103c1dee8ac5b8a34dfbc01093eee6f86daaf6635edc12ef5f729"
+      },
+      "outcome": "reproduced"
+     },
+     "scope": "In SNGS-021 at frame 208, the line hits and Full misses the 20 px circle.",
+     "conjecture": "Another clip contains a 1–3-frame gap where the line wins.",
+     "choice": "line"
+    }
+   }
+  },
+  {
+   "type": "version",
+   "id": "lpv-58880dbb6f3075f8",
+   "digest": "sha256-58880dbb6f3075f876157756ef2871ea5cdb2b979a38744e6552e6969ceb63c0",
+   "body": {
+    "kind": "living-paper/version",
+    "formatVersion": 1,
+    "workId": "work-fab7a44035e92143c800360736003032",
+    "parentId": "lpv-b6c6addbc72b036c",
+    "parentDigest": "sha256-b6c6addbc72b036c8947f21bbf184614f1b9d29e3311e4f906592a3cdcbe2805",
+    "generation": 3,
+    "publishedAt": "2026-11-16T12:03:35.497Z",
+    "publisher": {
+     "name": "Research relay · Verifier",
+     "selfDeclared": true
+    },
+    "role": "verifier",
+    "contribution": "Independent replay of the original finding: consistent.",
+    "change": null,
+    "branch": {
+     "statement": "Independent replay of the original finding: consistent."
+    },
+    "spec": {
+     "title": "Can a straight line beat the football repair model?",
+     "question": "Does a straight line win on any short, naturally missing gap on this clip?",
+     "protocol": "wx0015-natural-gaps-v1",
+     "runner": {
+      "language": "wx0015-natural-gaps",
+      "version": 1
+     },
+     "science": {
+      "paper": "Computer Vision-Based Ball-Center Trajectory Reconstruction in Football Game Videos with Player Context",
+      "authors": "Fucheng Zheng, Shu Su, Peter Han Joo Chong, Xue Jun Li and Arun Kumar",
+      "locator": "Corrected WX0015: section 3 and equation (1), tables 1 (p. 6), 2 (p. 8) and 4 (p. 9).",
+      "manuscriptSha256": "bc953efe268ab4d61ff3a7208ad44c2670b72cb13d9a023e4d8389d7f306231b",
+      "paperComparison": "Raw YOLO26s vs archived BR-26s-Full on annotated frames; time-linear interpolation is a new opponent.",
+      "paperPopulations": {
+       "development": {
+        "clips": 10,
+        "sourceFramesPerClip": 750,
+        "annotated": 7236,
+        "rawHits": 3760,
+        "fullHits": 5692
+       },
+       "external46": {
+        "clips": 46,
+        "sourceFramesPerClip": 750,
+        "annotated": 31623,
+        "rawHits": 17429,
+        "fullHits": 19931
+       }
+      },
+      "evidence": "Re-scored archived predictions",
+      "scoringProgram": "public/core/wx0015-natural-gaps-v1.js#scoreClip",
+      "scoringProgramSha256": "4115a02106ada6355c13543262cdc167a774bcd331e3712ce8bbce55c9d859bd",
+      "methods": [
+       "BR-26s-Full (frozen)",
+       "time-linear interpolation between immediately adjacent finite raw YOLO26s endpoints"
+      ],
+      "unit": "original image pixels",
+      "hit": "Euclidean distance <= 20 px",
+      "tolerancePx": 20,
+      "population": "Maximal natural detector gaps; all required inputs known, one matching ball and unchanged track throughout.",
+      "aggregation": "Four frame outcomes; whole-gap Full-only minus line-only; all eligible gaps on one clip."
+     },
+     "binding": {
+      "clip": "SNGS-021",
+      "split": "development",
+      "roles": {
+       "reference": "8e57230078702d4185d1343584a4ff5c2407598624b81b22c681ad6b481435ed",
+       "raw": "8d13fde65e62e78de5d78891daeb931617ad399b12eed0d4d03d73f29f6b6a1c",
+       "full": "a226d8ec8354a0cff4a36cee3a4b2d99bd35cf980d6e3b0eb5af4c5be861e11c",
+       "labels": "b0cc0802499a6e5e7b80ef8b76b27c4f9757c49feccb2d3f72971e5b3c0d4e7f",
+       "media": "e7f496a9c71eed80f778fd949ec089d7703622a04310b5c0f09cdbff32776c8d"
+      },
+      "mapping": {
+       "width": 1920,
+       "height": 1080,
+       "fps": 25,
+       "length": 750,
+       "frameBase": 1,
+       "mediaIndexBase": 0,
+       "kind": "mp4"
+      },
+      "digest": "be23796e419dd33150d3d58834b402b0540d28d01c11787ceb430fe9eb614253"
+     },
+     "rule": {
+      "minGap": 1,
+      "maxGap": 3,
+      "maxStep": null,
+      "quantifier": "exists"
+     }
+    },
+    "football": {
+     "stage": "replay",
+     "status": "consistent",
+     "targetFinding": {
+      "id": "fnd-b6ef95dc215fa3c6",
+      "digest": "sha256-b6ef95dc215fa3c6c2655a59c90043df9f0d1303f6ef515062fdd7575f744403"
+     },
+     "nonce": "059fe6f89108a3bd90e2ccafc21e027b",
+     "result": {
+      "summary": {
+       "gaps": 48,
+       "frames": 65,
+       "both": 3,
+       "full_only": 27,
+       "linear_only": 1,
+       "neither": 34,
+       "full_hits": 30,
+       "linear_hits": 4,
+       "full_win_gaps": 17,
+       "tied_gaps": 30,
+       "linear_win_gaps": 1
+      },
+      "population": {
+       "gaps": 52,
+       "frames": 83
+      },
+      "sample": {
+       "frame": 208,
+       "image_id": "2021000208",
+       "left": 207,
+       "right": 209,
+       "full_error_px": 119.36743286526549,
+       "linear_error_px": 12.933613216671512,
+       "verdict": "linear_only",
+       "inCondition": true,
+       "outputDigest": "sha256-ff315d9fb05103c1dee8ac5b8a34dfbc01093eee6f86daaf6635edc12ef5f729"
+      },
+      "outcome": "reproduced"
+     }
+    }
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-33628645c8bd3a0d",
+   "digest": "sha256-33628645c8bd3a0d6249bb12414c42e2aeef287177c8b29c3a1de249473c90e3",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "protocol": "wx0015-natural-gaps-v1",
+    "runner": {
+     "language": "wx0015-natural-gaps",
+     "version": 1
+    },
+    "versionId": "lpv-b6c6addbc72b036c",
+    "versionDigest": "sha256-b6c6addbc72b036c8947f21bbf184614f1b9d29e3311e4f906592a3cdcbe2805",
+    "purpose": "finding",
+    "bindingDigest": "be23796e419dd33150d3d58834b402b0540d28d01c11787ceb430fe9eb614253",
+    "clip": "SNGS-021",
+    "split": "development",
+    "rule": {
+     "minGap": 1,
+     "maxGap": 3,
+     "maxStep": null,
+     "quantifier": "exists"
+    },
+    "result": {
+     "summary": {
+      "gaps": 48,
+      "frames": 65,
+      "both": 3,
+      "full_only": 27,
+      "linear_only": 1,
+      "neither": 34,
+      "full_hits": 30,
+      "linear_hits": 4,
+      "full_win_gaps": 17,
+      "tied_gaps": 30,
+      "linear_win_gaps": 1
+     },
+     "population": {
+      "gaps": 52,
+      "frames": 83
+     },
+     "sample": {
+      "frame": 208,
+      "image_id": "2021000208",
+      "left": 207,
+      "right": 209,
+      "full_error_px": 119.36743286526549,
+      "linear_error_px": 12.933613216671512,
+      "verdict": "linear_only",
+      "inCondition": true,
+      "outputDigest": "sha256-ff315d9fb05103c1dee8ac5b8a34dfbc01093eee6f86daaf6635edc12ef5f729"
+     },
+     "outcome": "reproduced"
+    },
+    "executedBy": {
+     "name": "Research relay · Reader",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-16T12:03:25.951Z"
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-c16de24cd1e86bf3",
+   "digest": "sha256-c16de24cd1e86bf3eaee33dc1185061a245cca136015fedf15cc6e9c696a2803",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "protocol": "wx0015-natural-gaps-v1",
+    "runner": {
+     "language": "wx0015-natural-gaps",
+     "version": 1
+    },
+    "versionId": "lpv-58880dbb6f3075f8",
+    "versionDigest": "sha256-58880dbb6f3075f876157756ef2871ea5cdb2b979a38744e6552e6969ceb63c0",
+    "purpose": "replay",
+    "bindingDigest": "be23796e419dd33150d3d58834b402b0540d28d01c11787ceb430fe9eb614253",
+    "clip": "SNGS-021",
+    "split": "development",
+    "rule": {
+     "minGap": 1,
+     "maxGap": 3,
+     "maxStep": null,
+     "quantifier": "exists"
+    },
+    "result": {
+     "summary": {
+      "gaps": 48,
+      "frames": 65,
+      "both": 3,
+      "full_only": 27,
+      "linear_only": 1,
+      "neither": 34,
+      "full_hits": 30,
+      "linear_hits": 4,
+      "full_win_gaps": 17,
+      "tied_gaps": 30,
+      "linear_win_gaps": 1
+     },
+     "population": {
+      "gaps": 52,
+      "frames": 83
+     },
+     "sample": {
+      "frame": 208,
+      "image_id": "2021000208",
+      "left": 207,
+      "right": 209,
+      "full_error_px": 119.36743286526549,
+      "linear_error_px": 12.933613216671512,
+      "verdict": "linear_only",
+      "inCondition": true,
+      "outputDigest": "sha256-ff315d9fb05103c1dee8ac5b8a34dfbc01093eee6f86daaf6635edc12ef5f729"
+     },
+     "outcome": "reproduced"
+    },
+    "executedBy": {
+     "name": "Research relay · Verifier",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-16T12:03:35.497Z"
+   }
+  },
+  {
+   "type": "finding",
+   "id": "fnd-b6ef95dc215fa3c6",
+   "digest": "sha256-b6ef95dc215fa3c6c2655a59c90043df9f0d1303f6ef515062fdd7575f744403",
+   "body": {
+    "kind": "living-paper/finding",
+    "formatVersion": 1,
+    "protocol": "wx0015-natural-gaps-v1",
+    "runner": {
+     "language": "wx0015-natural-gaps",
+     "version": 1
+    },
+    "versionId": "lpv-b6c6addbc72b036c",
+    "versionDigest": "sha256-b6c6addbc72b036c8947f21bbf184614f1b9d29e3311e4f906592a3cdcbe2805",
+    "runId": "run-33628645c8bd3a0d",
+    "runDigest": "sha256-33628645c8bd3a0d6249bb12414c42e2aeef287177c8b29c3a1de249473c90e3",
+    "scope": "In SNGS-021 at frame 208, the line hits and Full misses the 20 px circle.",
+    "conjecture": "Another clip contains a 1–3-frame gap where the line wins.",
+    "choice": "line",
+    "author": {
+     "name": "Research relay · Reader",
+     "selfDeclared": true
+    },
+    "createdAt": "2026-11-16T12:03:25.951Z"
+   }
+  },
+  {
+   "type": "verification",
+   "id": "vrf-b36aad5fa0496c8d",
+   "digest": "sha256-b36aad5fa0496c8d27b0bbe4d6324300a4b14bce7524629ca35734e75b7163de",
+   "body": {
+    "kind": "living-paper/verification",
+    "formatVersion": 1,
+    "protocol": "wx0015-natural-gaps-v1",
+    "runner": {
+     "language": "wx0015-natural-gaps",
+     "version": 1
+    },
+    "versionId": "lpv-58880dbb6f3075f8",
+    "versionDigest": "sha256-58880dbb6f3075f876157756ef2871ea5cdb2b979a38744e6552e6969ceb63c0",
+    "runId": "run-c16de24cd1e86bf3",
+    "runDigest": "sha256-c16de24cd1e86bf3eaee33dc1185061a245cca136015fedf15cc6e9c696a2803",
+    "act": "replay",
+    "status": "consistent",
+    "targetFinding": {
+     "id": "fnd-b6ef95dc215fa3c6",
+     "digest": "sha256-b6ef95dc215fa3c6c2655a59c90043df9f0d1303f6ef515062fdd7575f744403"
+    },
+    "lock": null,
+    "verifier": {
+     "name": "Research relay · Verifier",
+     "selfDeclared": true
+    },
+    "verifiedAt": "2026-11-16T12:03:35.497Z"
+   }
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+  "channel": "chrome",
+  "started": "2026-11-18T05:47:54.907Z",
+  "provider": "Local SSE stand-in with a fixed test draft",
+  "checks": [
+    {
+      "name": "Library refuses a non-PDF and stays usable",
+      "pass": true
+    },
+    {
+      "name": "Dropping a two-page PDF opens its interactive story before the optional author studio",
+      "pass": true
+    },
+    {
+      "name": "PDF and local reading survive a reload",
+      "pass": true
+    },
+    {
+      "name": "Drafting kit can be downloaded without using the model",
+      "pass": true
+    },
+    {
+      "name": "Draft import flags a wrong page and an invented sentence",
+      "pass": true
+    },
+    {
+      "name": "Editing a quote invalidates its previous result and a new check finds the corrected text",
+      "pass": true
+    },
+    {
+      "name": "Explicit draft request passes the fixture PDF through the real server and SDK to the local stand-in",
+      "pass": true,
+      "observed": {
+        "pages": 2,
+        "found": 5,
+        "model": "fixture-model (local stand-in)"
+      }
+    },
+    {
+      "name": "Baseline and checkpoints run before the author publishes a tour",
+      "pass": true,
+      "observed": "lpv-206cd2bf82b8146c"
+    },
+    {
+      "name": "The published tour plays, pauses and highlights the page-1 passage on the PDF canvas",
+      "pass": true
+    },
+    {
+      "name": "Guess scene waits for input and compares the guess with a live result",
+      "pass": true,
+      "observed": 2.909090909090909
+    },
+    {
+      "name": "Interrupting the sweep transfers the actual frame’s inputs and unrounded output to the experiment",
+      "pass": true,
+      "observed": {
+        "p": 12,
+        "s": 0.25,
+        "speedup": 3.2
+      }
+    },
+    {
+      "name": "The reader can independently change inputs, recompute and return to the cited page",
+      "pass": true,
+      "observed": 2.2857142857142856
+    },
+    {
+      "name": "The exported work contains the signed scenes, paper digest and quote-check receipt",
+      "pass": true,
+      "observed": {
+        "scenes": 8,
+        "quotes": {
+          "checkedAt": "2026-11-18T05:48:08.598Z",
+          "total": 5,
+          "found": 5
+        },
+        "sha256": "9ba8e8cfd86a136c60ebc3b7369d0fb812c8469a46484a75143cc0751b38c9e3"
+      }
+    },
+    {
+      "name": "A clean recipient imports only the work and can play its scene captions",
+      "pass": true
+    },
+    {
+      "name": "A PDF with the same filename and visible text but a different digest cannot substantiate the cited page",
+      "pass": true
+    },
+    {
+      "name": "Binding the matching PDF restores page 2, its highlight and the correct edition after reload",
+      "pass": true
+    },
+    {
+      "name": "The independent recipient reproduces the baseline, checkpoints and earlier runs",
+      "pass": true,
+      "observed": {
+        "recorded": 2.909,
+        "computed": 2.909090909090909
+      }
+    },
+    {
+      "name": "Dropping a PDF again opens its previously imported work in this library",
+      "pass": true
+    },
+    {
+      "name": "An image-only PDF opens a magnifying lens on the actual page pixels",
+      "pass": true,
+      "observed": {
+        "centerPixelRGB": [
+          20,
+          100,
+          200
+        ]
+      }
+    },
+    {
+      "name": "The released traffic sample opens without a PDF and computes its nine-scene guide",
+      "pass": true
+    },
+    {
+      "name": "Dropping the original textbook PDF opens the issued experiment and locates both printed captions",
+      "pass": true,
+      "observed": {
+        "pdfPages": [
+          2,
+          4
+        ],
+        "printedPages": [
+          230,
+          232
+        ],
+        "draftedWithModel": false
+      }
+    },
+    {
+      "name": "No browser errors or external requests in any role",
+      "pass": true
+    }
+  ],
+  "issues": [],
+  "browser": "157.0.8103.79",
+  "finished": "2026-11-18T05:48:36.872Z",
+  "passed": 22
+}

@@ -1,0 +1,161 @@
+{
+ "title": "Which way of storing electricity is cheapest?",
+ "question": "A big battery and a pumped-hydro lake both store the day's surplus and give it back at night. Which one costs less for every kilowatt hour it gives back?",
+ "intro": "Verena Jülch compared the levelized cost of storage (LCOS): what each kilowatt hour that comes back out of a storage system costs over its whole life. Here you can step through the six short-term storage technologies she compared, charged and discharged once a day.",
+ "sources": [
+  {
+   "id": "S1",
+   "kind": "original-research",
+   "title": "Comparison of electricity storage options using levelized cost of storage (LCOS) method",
+   "authors": "Verena Jülch",
+   "year": "2016",
+   "url": "https://doi.org/10.1016/j.apenergy.2016.08.165",
+   "locator": "Applied Energy 183 (2016) 1594–1606, Section 5.1, p. 1601–1602",
+   "excerpt": "Battery systems at the moment still have high costs but are expected to have a sharp price decrease in the near future",
+   "excerpt_page": 1,
+   "excerpt_note": "From the abstract. The cost ranges used in this work are in Section 5.1 (PDF pages 8 and 9)."
+  }
+ ],
+ "assumptions": [
+  { "id": "A1", "text": "The storage system is the paper's short-term system: 100 MW of power and 400 MWh of capacity." },
+  { "id": "A2", "text": "It is charged and discharged once a day, 365 cycles per year, which the paper says is about 150 GWh discharged per year." },
+  { "id": "A3", "text": "The cost of the electricity used for charging is not included, as in the paper's Figs. 3 and 4." },
+  { "id": "A4", "text": "Each value is a lower or upper end of a range printed in Section 5.1; the middle of a range is the work author's simple summary, not a number the paper prints." }
+ ],
+ "parameters": [
+  {
+   "name": "g",
+   "label": "Storage technology",
+   "unit": "",
+   "kind": "integer",
+   "min": 1, "max": 6, "step": 0, "baseline": 5,
+   "note": "The six short-term storage technologies with cost ranges for today in Section 5.1.",
+   "assumption_ids": ["A1", "A2"],
+   "choices": ["Pumped hydro", "Compressed air (adiabatic)", "Compressed air (diabatic)", "Lead-acid battery", "Lithium-ion battery", "Vanadium flow battery"]
+  }
+ ],
+ "outputs": [
+  { "name": "low", "label": "Lowest cost in the paper's range", "unit": "€ct/kWh", "expr": "if(g == 1, 5, if(g == 2, 7, if(g == 3, 10, if(g == 4, 15, if(g == 5, 23, 32)))))", "primary": false, "note": "Section 5.1, p. 1601", "assumption_ids": ["A3"] },
+  { "name": "high", "label": "Highest cost in the paper's range", "unit": "€ct/kWh", "expr": "if(g == 1, 9, if(g == 2, 11, if(g == 3, 12, if(g == 4, 19, if(g == 5, 37, 36)))))", "primary": false, "note": "Section 5.1, p. 1601", "assumption_ids": ["A3"] },
+  { "name": "mid", "label": "Cost per kilowatt hour (middle of the range)", "unit": "€ct/kWh", "expr": "(low + high) / 2", "primary": true, "note": "", "assumption_ids": ["A4"] },
+  { "name": "times", "label": "Times the cost of pumped hydro", "unit": "×", "expr": "mid / 7", "primary": true, "note": "Pumped hydro: middle of 5 to 9 cents.", "assumption_ids": ["A4"] }
+ ],
+ "comparison": { "output": "", "positive": "", "negative": "", "zero": "" },
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Pumped hydro is the cheapest short-term storage today, at 5 to 9 euro cents per kilowatt hour.",
+   "quantifier": "instance",
+   "predicate": "low == 5 and high == 9",
+   "provenance": "source",
+   "author": "Verena Jülch",
+   "scope": "Short-term storage today, 365 cycles per year, without the cost of charging electricity.",
+   "source_id": "S1",
+   "quote": "PSH systems show the lowest cost with 5–9",
+   "quote_page": 8,
+   "locator": "Section 5.1, p. 1601",
+   "at": [ { "name": "g", "value": 1 } ],
+   "expected": [ { "name": "low", "value": "5" }, { "name": "high", "value": "9" } ]
+  },
+  {
+   "id": "C2",
+   "text": "Lithium-ion batteries cost 23 to 37 euro cents per kilowatt hour today.",
+   "quantifier": "instance",
+   "predicate": "low == 23 and high == 37",
+   "provenance": "source",
+   "author": "Verena Jülch",
+   "scope": "Short-term storage today, 365 cycles per year.",
+   "source_id": "S1",
+   "quote": "Li-ion batteries today have an LCOS between 23 and 37",
+   "quote_page": 8,
+   "locator": "Section 5.1, p. 1601",
+   "at": [ { "name": "g", "value": 5 } ],
+   "expected": [ { "name": "low", "value": "23" }, { "name": "high", "value": "37" } ]
+  },
+  {
+   "id": "C3",
+   "text": "Every compressed-air and pumped-hydro system is cheaper than every battery, even at the expensive end of its range.",
+   "quantifier": "forall",
+   "predicate": "g >= 4 or high < 15",
+   "provenance": "adapter",
+   "author": "The work author",
+   "scope": "Compares the upper end of each non-battery range with the cheapest battery (lead-acid, from 15 cents).",
+   "source_id": "S1",
+   "quote": "",
+   "quote_page": 0,
+   "locator": "",
+   "at": [],
+   "expected": []
+  }
+ ],
+ "baseline_expected": [ { "name": "low", "value": "23" }, { "name": "high", "value": "37" }, { "name": "mid", "value": "30" }, { "name": "times", "value": "30/7" } ],
+ "checkpoints": [
+  { "id": "K1", "label": "Pumped hydro, printed range 5–9", "source_id": "S1", "inputs": [ { "name": "g", "value": 1 } ], "expected": [ { "name": "low", "value": "5" }, { "name": "high", "value": "9" } ] },
+  { "id": "K2", "label": "Adiabatic compressed air, printed range 7–11", "source_id": "S1", "inputs": [ { "name": "g", "value": 2 } ], "expected": [ { "name": "low", "value": "7" }, { "name": "high", "value": "11" } ] },
+  { "id": "K3", "label": "Diabatic compressed air, printed range 10–12", "source_id": "S1", "inputs": [ { "name": "g", "value": 3 } ], "expected": [ { "name": "low", "value": "10" }, { "name": "high", "value": "12" } ] },
+  { "id": "K4", "label": "Lead-acid battery, printed range 15–19", "source_id": "S1", "inputs": [ { "name": "g", "value": 4 } ], "expected": [ { "name": "low", "value": "15" }, { "name": "high", "value": "19" } ] },
+  { "id": "K5", "label": "Vanadium flow battery, printed range 32–36", "source_id": "S1", "inputs": [ { "name": "g", "value": 6 } ], "expected": [ { "name": "low", "value": "32" }, { "name": "high", "value": "36" } ] }
+ ],
+ "tolerance_abs": 0.000001,
+ "challenge": "Find the cheapest battery. How many times the cost of pumped hydro is it?",
+ "guess_prompt": "Take a guess. For every kilowatt hour it gives back, a lithium-ion battery costs…",
+ "guess_options": [
+  { "label": "about the same as pumped hydro", "when": "times < 1.5" },
+  { "label": "about twice as much", "when": "times >= 1.5 and times < 3" },
+  { "label": "four times as much or more", "when": "times >= 3" }
+ ],
+ "derivation": "The paper computes the LCOS as the discounted lifetime cost (investment, operation, replacements, minus a recovery value) divided by the discounted energy discharged (its Eq. 1). Section 5.1 prints the resulting ranges for each technology at 365 cycles per year. This work looks those ranges up and summarises each by its middle.",
+ "license_note": "The paper is © 2016 Elsevier Ltd. This work carries only short excerpts, page numbers and the printed cost ranges; read the paper itself for the methods and data.",
+ "visuals": [
+  {
+   "id": "V1", "kind": "bars", "title": "Cost per kilowatt hour, middle of each range", "unit": "€ct",
+   "items": [
+    { "label": "Pumped hydro", "value": "7", "icon": "🏞️", "note": "" },
+    { "label": "Air (adiabatic)", "value": "9", "icon": "💨", "note": "" },
+    { "label": "Air (diabatic)", "value": "11", "icon": "🔥", "note": "" },
+    { "label": "Lead-acid", "value": "17", "icon": "🔋", "note": "" },
+    { "label": "Lithium-ion", "value": "30", "icon": "📱", "note": "" },
+    { "label": "Flow battery", "value": "34", "icon": "🛢️", "note": "" }
+   ],
+   "value": "", "min": "", "max": "", "total": 0, "better": "", "highlight": "g", "filled_label": "", "empty_label": "", "icon": ""
+  },
+  {
+   "id": "V2", "kind": "race", "title": "Who gives back a kilowatt hour more cheaply?", "unit": "€ct",
+   "items": [
+    { "label": "Your pick", "value": "mid", "icon": "🔋", "note": "" },
+    { "label": "Pumped hydro", "value": "7", "icon": "🏞️", "note": "" }
+   ],
+   "value": "", "min": "", "max": "", "total": 0, "better": "lower", "highlight": "", "filled_label": "", "empty_label": "", "icon": ""
+  },
+  {
+   "id": "V3", "kind": "balance", "title": "Lithium-ion: today against the paper's 2030 data (€ct per kWh)", "unit": "€ct",
+   "items": [
+    { "label": "Today", "value": "(23 + 37) / 2", "icon": "📱", "note": "" },
+    { "label": "2030", "value": "(8 + 21) / 2", "icon": "🔮", "note": "" }
+   ],
+   "value": "", "min": "", "max": "", "total": 0, "better": "", "highlight": "", "filled_label": "", "empty_label": "", "icon": ""
+  },
+  {
+   "id": "V4", "kind": "gauge", "title": "Where your pick sits on the cost scale", "unit": "€ct/kWh",
+   "items": [], "value": "mid", "min": "0", "max": "40", "total": 0, "better": "", "highlight": "", "filled_label": "", "empty_label": "", "icon": ""
+  }
+ ],
+ "tour": [
+  { "kind": "title", "narration": "Sun and wind do not follow our clocks. To keep the lights on at night, the grid stores electricity. But which kind of storage gives a kilowatt hour back for the least money?", "page": 0, "quote": "", "inputs": [], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "", "view": "" },
+  { "kind": "page", "narration": "This study compares storage systems doing the same job: a hundred megawatts, charged and discharged once a day, three hundred and sixty five times a year.", "page": 8, "quote": "Therefore, cost at an operation of 365 cycles per year is analyzed", "inputs": [], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "", "view": "" },
+  { "kind": "ask", "narration": "A lithium-ion battery, like the one in an electric car, against a pumped hydro lake that pumps water uphill. Take a guess. How much more does the battery cost?", "page": 0, "quote": "", "inputs": [], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "", "view": "" },
+  { "kind": "set", "narration": "About four times as much. In the middle of the paper's ranges, the battery costs about thirty euro cents for every kilowatt hour. Pumped hydro costs about seven.", "page": 0, "quote": "", "inputs": [ { "name": "g", "value": 5 } ], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "", "view": "V2" },
+  { "kind": "page", "narration": "Here is the paper's own sentence. Twenty three to thirty seven euro cents per kilowatt hour, at one charge a day.", "page": 8, "quote": "Li-ion batteries today have an LCOS between 23 and 37", "inputs": [], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "", "view": "" },
+  { "kind": "sweep", "narration": "Now step through all six technologies, from pumped hydro to the flow battery. Watch the highlighted bar climb.", "page": 0, "quote": "", "inputs": [], "param": "g", "from": 1, "to": 6, "seconds": 7, "claim_id": "", "view": "V1" },
+  { "kind": "set", "narration": "Back to the cheapest one. Pumped hydro sits low on the scale, between five and nine cents.", "page": 0, "quote": "", "inputs": [ { "name": "g", "value": 1 } ], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "", "view": "V4" },
+  { "kind": "claim", "narration": "The paper says it plainly: pumped hydro shows the lowest cost. The numbers in this work agree.", "page": 0, "quote": "", "inputs": [], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "C1", "view": "" },
+  { "kind": "set", "narration": "But batteries are catching up. With the paper's data for twenty thirty, lithium-ion falls to eight to twenty one cents, about half of today.", "page": 0, "quote": "", "inputs": [ { "name": "g", "value": 5 } ], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "", "view": "V3" },
+  { "kind": "handoff", "narration": "Your turn. Find the cheapest battery today, and see how many times the cost of pumped hydro it is.", "page": 0, "quote": "", "inputs": [], "param": "", "from": 0, "to": 0, "seconds": 0, "claim_id": "", "view": "" }
+ ],
+ "fit": { "mode": "data", "reason": "Step through the six storage technologies the paper compares and watch their cost per kilowatt hour, using the ranges printed in Section 5.1." },
+ "notes_for_author": [
+  "The middle of each range is my own summary (A4); the paper prints only the ranges.",
+  "Diabatic compressed air also burns gas; its cost does not include fuel price changes beyond the paper's assumptions.",
+  "The 2030 figure in picture V3 comes from page 9 (Li-ion 8–21 €ct/kWh); it is shown as a picture only and is not one of the parameter values."
+ ]
+}

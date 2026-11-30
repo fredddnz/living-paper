@@ -1,0 +1,15 @@
+[
+ {
+  "file": "add-a-road-to-the-city-who-gets-home.gen1.6c8d2666.lpaper.json",
+  "paperSha256": "37f2c99bc03d9effc48fa12eddd20468845f96d84d3c2ca6826d0d06e02b9257",
+  "title": "Add a road to the city: who gets home sooner?",
+  "question": "If you could build this road for free, would everyone get home faster?",
+  "note": "Nine scenes follow the textbook figures and the traffic model. Signed by Alice in the studio."
+ },
+ {
+  "file": "give-a-program-eight-cores-is-it-eight.gen1.e1c2b393.lpaper.json",
+  "title": "Give a program eight cores: is it eight times faster?",
+  "question": "If you give a program eight cores, does it run eight times faster?",
+  "note": "Parallel computing · idealised Amdahl formula · generation 1, signed Dave. Entered from a blank form and exported by \"Dave\" during the browser acceptance run."
+ }
+]

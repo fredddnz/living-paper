@@ -1,0 +1,280 @@
+{
+  "started": "2026-11-20T02:56:36.651Z",
+  "channel": "msedge",
+  "browser": "157.0.4341.60",
+  "roles": {
+    "author": "Demo Author",
+    "challenger": "Casey Challenger",
+    "verifier": "Vera Verifier",
+    "inspector": "Ines Inspector",
+    "phone": "Pat Phone"
+  },
+  "checks": [
+    {
+      "name": "#/trader opens on the first market, with the chart hidden until a forecast is settled",
+      "pass": true,
+      "actual": {
+        "chartRevealed": "false"
+      }
+    },
+    {
+      "name": "Choosing B marks the planned sale hour while both future settlements stay hidden",
+      "pass": true
+    },
+    {
+      "name": "The demo author forecasts A on the first market and settles at +30, and the chart is revealed",
+      "pass": true
+    },
+    {
+      "name": "After the reveal the author downloads the baseline as a standard .lpaper.json that passes the integrity check",
+      "pass": true,
+      "actual": {
+        "file": "battery-trading-on-opening-bell.gen1.7024241c.lpaper.json",
+        "head": "lpv-7024241c56249918",
+        "generation": 1,
+        "publisher": "Living Paper",
+        "counts": {
+          "versions": 1,
+          "runs": 1,
+          "findings": 0,
+          "verifications": 0
+        }
+      }
+    },
+    {
+      "name": "On a 390 px phone with reduced motion, the keyboard alone settles B on the first market at -10, with nothing wider than the screen",
+      "pass": true,
+      "actual": {
+        "width": 390,
+        "scrollWidth": 390,
+        "outside": [],
+        "looping": 0
+      }
+    },
+    {
+      "name": "A reader enters a new price series, trades a forecast tie and exports the source note with the rule",
+      "pass": true,
+      "actual": {
+        "source": "Invented evening series for this check.",
+        "saleHour": 2,
+        "profit": 17
+      }
+    },
+    {
+      "name": "A fresh challenger imports only the baseline file on #/trader and opens a challenge on the Late rally period",
+      "pass": true,
+      "actual": {
+        "periodBefore": "1",
+        "period": "Late rally",
+        "importLog": "ok"
+      }
+    },
+    {
+      "name": "In the Late rally the challenger picks B and settles at +40",
+      "pass": true
+    },
+    {
+      "name": "The challenger signs a statement and publishes it as the next generation",
+      "pass": true,
+      "actual": {
+        "version": "lpv-82b48af41dd9a06d",
+        "generation": 2,
+        "role": "challenger"
+      }
+    },
+    {
+      "name": "The challenger's export is a standard .lpaper.json whose version, run and finding carry their own bylines",
+      "pass": true,
+      "actual": {
+        "file": "battery-trading-on-late-rally.gen2.82b48af4.lpaper.json",
+        "generation": 2,
+        "run": "run-6d5bbb9c8a54f185",
+        "finding": "fnd-b52a65ed36b1eb46",
+        "storedProfit": [
+          "lpv-82b48af41dd9a06d.spec.claims.0.expected.profit",
+          "lpv-82b48af41dd9a06d.spec.claims.0.expectedText.profit",
+          "lpv-82b48af41dd9a06d.spec.baseline.expectedText.profit",
+          "lpv-82b48af41dd9a06d.spec.baseline.expected.profit",
+          "run-6d5bbb9c8a54f185.outputs.profit"
+        ],
+        "exportedBy": "Casey Challenger",
+        "counts": {
+          "versions": 2,
+          "runs": 2,
+          "findings": 1,
+          "verifications": 0
+        }
+      }
+    },
+    {
+      "name": "Re-run in Node with the existing core, the challenger's head reproduces its stored profit",
+      "pass": true,
+      "actual": {
+        "items": 3,
+        "pairs": [
+          {
+            "target": "baseline",
+            "key": "profit",
+            "recorded": 40,
+            "recomputed": 40
+          },
+          {
+            "target": "K1",
+            "key": "profit",
+            "recorded": -8,
+            "recomputed": -8
+          },
+          {
+            "target": "run-6d5bbb9c8a54f185",
+            "key": "profit",
+            "recorded": 40,
+            "recomputed": 40
+          }
+        ]
+      }
+    },
+    {
+      "name": "A fresh verifier with nothing verified on this machine receives only the challenger's file",
+      "pass": true,
+      "actual": {
+        "origin": "imported",
+        "fileName": "battery-trading-on-late-rally.gen2.82b48af4.lpaper.json",
+        "checkBefore": "unverified"
+      }
+    },
+    {
+      "name": "The verifier re-runs it under an independent byline, and the check reads consistent",
+      "pass": true,
+      "actual": {
+        "askedForByline": true
+      }
+    },
+    {
+      "name": "Stored and freshly computed profit agree at 40, and the sealed verification and its runs name the verifier",
+      "pass": true,
+      "actual": {
+        "from": "verification record",
+        "pairs": [
+          {
+            "target": "baseline",
+            "key": "profit",
+            "recorded": 40,
+            "recomputed": 40
+          },
+          {
+            "target": "K1",
+            "key": "profit",
+            "recorded": -8,
+            "recomputed": -8
+          },
+          {
+            "target": "run-6d5bbb9c8a54f185",
+            "key": "profit",
+            "recorded": 40,
+            "recomputed": 40
+          }
+        ],
+        "localRuns": 3
+      }
+    },
+    {
+      "name": "The verifier's export keeps the same head and carries the verification with its byline",
+      "pass": true,
+      "actual": {
+        "file": "battery-trading-on-late-rally.gen2.82b48af4.lpaper.json",
+        "verifications": 1
+      }
+    },
+    {
+      "name": "The full evidence page links the signed statement to the observation and the parent work",
+      "pass": true
+    },
+    {
+      "name": "A damaged copy of the challenger's file is refused, and nothing from it is stored",
+      "pass": true,
+      "actual": {
+        "changed": [
+          "lpv-82b48af41dd9a06d.spec.claims.0.expected.profit",
+          "lpv-82b48af41dd9a06d.spec.claims.0.expectedText.profit",
+          "lpv-82b48af41dd9a06d.spec.baseline.expectedText.profit",
+          "lpv-82b48af41dd9a06d.spec.baseline.expected.profit",
+          "run-6d5bbb9c8a54f185.outputs.profit"
+        ]
+      }
+    },
+    {
+      "name": "A resealed copy with a wrong recorded profit imports as well-formed, but its re-run is not consistent",
+      "pass": true,
+      "actual": {
+        "changed": [
+          "lpv-82b48af41dd9a06d.spec.claims.0.expected.profit",
+          "lpv-82b48af41dd9a06d.spec.claims.0.expectedText.profit",
+          "lpv-82b48af41dd9a06d.spec.baseline.expectedText.profit",
+          "lpv-82b48af41dd9a06d.spec.baseline.expected.profit",
+          "run-6d5bbb9c8a54f185.outputs.profit"
+        ],
+        "verification": "mismatch",
+        "check": "mismatch",
+        "pairs": [
+          {
+            "target": "baseline",
+            "key": "profit",
+            "recorded": 41,
+            "recomputed": 40
+          },
+          {
+            "target": "K1",
+            "key": "profit",
+            "recorded": -8,
+            "recomputed": -8
+          },
+          {
+            "target": "run-3d601921e42bc73f",
+            "key": "profit",
+            "recorded": 41,
+            "recomputed": 40
+          }
+        ]
+      }
+    },
+    {
+      "name": "A traffic paper uses the same choice and signature controls, then re-runs from its file in the ordinary reader",
+      "pass": true,
+      "actual": {
+        "cars": 2000,
+        "receipt": [
+          "40 minutes",
+          "40 minutes"
+        ]
+      }
+    },
+    {
+      "name": "No model was asked, and there were no external requests, page errors or native dialogs",
+      "pass": true
+    }
+  ],
+  "issues": [],
+  "modelRequests": [],
+  "apiRequests": [
+    "[Traffic reviewer] GET /api/machines"
+  ],
+  "notes": [
+    "Vera Verifier was asked for a byline after trader-rerun",
+    "Ines Inspector was asked for a byline after trader-rerun",
+    "Traffic reviewer was asked for a byline after verify"
+  ],
+  "ids": {
+    "baseline": "lpv-7024241c56249918",
+    "challenge": "lpv-82b48af41dd9a06d",
+    "verification": "vrf-ce6047abd2fd4b4c"
+  },
+  "files": {
+    "baseline": "battery-trading-on-opening-bell.gen1.7024241c.lpaper.json",
+    "challenge": "battery-trading-on-late-rally.gen2.82b48af4.lpaper.json",
+    "portableExample": "late-rally-challenge.lpaper.json"
+  },
+  "screenshot": "trader-verified.png",
+  "finished": "2026-11-20T02:57:03.116Z",
+  "passed": 20,
+  "total": 20
+}

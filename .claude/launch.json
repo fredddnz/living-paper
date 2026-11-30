@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "living-paper",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["server.mjs", "--port", "4173"],
+      "port": 4173
+    }
+  ]
+}

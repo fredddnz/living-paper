@@ -1,0 +1,155 @@
+{
+ "format": "living-paper/machine",
+ "version": 1,
+ "id": "forecast-battery",
+ "title": "Does a better price forecast make a battery pay?",
+ "question": "If a price forecast gets 3% better, does a battery earn 3% more? And does trading on prices ever pay for the battery?",
+ "intro": "Four papers from four places, joined into one chain. A forecasting study from New Zealand says how much better a price forecast can get. A trading study from Hungary says what a forecast's error costs a home battery, and what trading earns. A cost study says what each kilowatt hour from storage costs. A design study gives a second opinion. Every number comes from a page you can open, and every joint between two papers is marked as an assumption you can change.",
+ "parts": [
+  {
+   "key": "kapoor",
+   "cite": "Kapoor & Wichitaksorn 2023",
+   "title": "Electricity price forecasting in New Zealand",
+   "url": "https://doi.org/10.1016/j.apenergy.2023.121446",
+   "sha256": "1b6b2db16c25faed7de025aa3454dd0d2ffa9a1f49a2907a4f86aae61596621d",
+   "pages": 13,
+   "living": "kapoor-2023-nz-price-forecasting",
+   "role": "How much better a price forecast can get",
+   "place": "New Zealand · daily prices",
+   "fills": "a study that compares price forecasts on the market the battery trades in"
+  },
+  {
+   "key": "miseta",
+   "cite": "Miseta, Fodor & Vathy-Fogarassy 2022",
+   "title": "Energy trading strategy for storage-based renewable power plants",
+   "url": "https://doi.org/10.1016/j.energy.2022.123788",
+   "sha256": "9a60de0e6f1464c2a8154015b027057497d9f20015d5399848b0c4fc5fea442b",
+   "pages": 14,
+   "living": "miseta-2022-storage-trading",
+   "role": "What a forecast's error costs a battery, and what trading earns",
+   "place": "Hungary · hourly day-ahead prices · a home system",
+   "fills": "a study that trades a battery on day-ahead prices and reports what it earns with a forecast and with the real prices"
+  },
+  {
+   "key": "julch",
+   "cite": "Jülch 2016",
+   "title": "Comparison of electricity storage options using levelized cost of storage (LCOS) method",
+   "url": "https://doi.org/10.1016/j.apenergy.2016.08.165",
+   "sha256": "1093de94483c2e85e6960e8a1284772ab28031a3a66ed6dfb93dc20786117b7e",
+   "pages": 13,
+   "living": "julch-2016-lcos",
+   "role": "What each kilowatt hour from storage costs",
+   "place": "100 MW systems · one charge a day · 2016 costs",
+   "fills": "a study of what storage costs for each kilowatt hour it delivers"
+  },
+  {
+   "key": "ghiassi",
+   "cite": "Ghiassi-Farrokhfal et al. 2015",
+   "title": "Optimal Design of Solar PV Farms With Storage",
+   "url": "",
+   "sha256": "65b99b081d9f9c40990c8e8ab28737e5df7d48b0f6db76c0318b8f7ec9764b9e",
+   "pages": 8,
+   "living": "",
+   "role": "How much of a solar farm's budget should go to batteries",
+   "place": "A 1 MW solar farm in a day-ahead market",
+   "fills": "another study of whether storage is worth what it costs"
+  }
+ ],
+ "controls": [
+  { "name": "forecaster", "label": "Forecasting model", "part": "kapoor", "param": "m", "baseline": 6 },
+  {
+   "name": "k", "label": "How closely lost profit follows forecast error", "unit": "×",
+   "min": 0, "max": 3, "step": 0.1, "baseline": 1,
+   "note": "1 means in proportion: cut the error by 3% and the profit lost to errors shrinks by 3%. 0 means a better forecast changes nothing; 3 means three times as fast. Neither paper measures this."
+  },
+  {
+   "name": "cycles", "label": "Full charges per day", "unit": "per day",
+   "min": 0.25, "max": 2, "step": 0.25, "baseline": 1,
+   "note": "How many times a day the battery delivers its full 12 kWh. One fits the trading study, where the battery was empty at the end of every day, but the study does not report how much it delivered."
+  },
+  { "name": "tech", "label": "Storage technology", "part": "julch", "param": "g", "baseline": 5 }
+ ],
+ "steps": [
+  {
+   "id": "cut", "kind": "paper", "part": "kapoor", "output": "gain", "inputs": { "m": "forecaster" },
+   "label": "A better forecast cuts the error by",
+   "note": "The forecast error (MASE) for the Central North Island, against the LEAR benchmark.",
+   "source": { "page": 1, "quote": "Our best-performing model improves the symmetric mean absolute percentage error (sMAPE) and mean absolute scaled error (MASE) by 2% to 3%", "locator": "Abstract, p. 1; the values are in Table 5, p. 9" }
+  },
+  {
+   "id": "lost", "kind": "paper", "part": "miseta", "output": "lost", "inputs": { "sc": 2 },
+   "label": "Forecast errors cost the battery",
+   "note": "Of the profit it would make with the real prices known in advance.",
+   "source": { "page": 11, "quote": "the profit of the system can be increased by up to 46.26% with predicted exchange rates", "locator": "Section 6, p. 11" },
+   "also": [ { "page": 11, "quote": "The largest percentage profit (52.94%) was more than 50% compared to the non-controlled case" } ]
+  },
+  {
+   "id": "extra", "kind": "bridge", "expr": "lost * k * cut / 100 / (1 - lost / 100)", "unit": "%",
+   "label": "So the battery earns more by",
+   "assumption": "The profit lost to forecast errors shrinks in step with the error (the knob k), and New Zealand's LEAR benchmark loses about as much profit as the Hungarian study's forecast. No paper here tests either: this is where a New Zealand forecasting study meets a Hungarian trading study."
+  },
+  {
+   "id": "earn", "kind": "paper", "part": "miseta", "output": "per_kwh", "inputs": { "sc": 2 },
+   "label": "Trading adds, per kWh of battery each day",
+   "note": "Worked out in the trading study's living version from the daily profits the paper prints.",
+   "source": { "page": 11, "quote": "The largest daily profit (465.48 EUR /1000) was obtained for the system", "locator": "Section 6, p. 11" }
+  },
+  {
+   "id": "per_kwh", "kind": "bridge", "expr": "earn / cycles", "unit": "€ct/kWh",
+   "label": "Earned for each kWh it delivers",
+   "assumption": "The battery delivers its full 12 kWh as many times a day as the knob says. The trading study found the battery empty at the end of every day, which fits one full charge a day, but it does not report how much was delivered.",
+   "source": { "part": "miseta", "page": 12, "quote": "The SoC was always zero after the first 24 h", "locator": "Section 6, p. 12" }
+  },
+  {
+   "id": "cost", "kind": "paper", "part": "julch", "output": "low", "inputs": { "g": "tech" },
+   "label": "Storage costs, for each kWh it delivers",
+   "note": "The cheapest end of the paper's range, to give the battery the benefit of the doubt. The electricity used for charging is left out.",
+   "source": { "page": 8, "locator": "Section 5.1, p. 1601" }
+  },
+  {
+   "id": "share", "kind": "bridge", "expr": "100 * per_kwh / cost", "unit": "% of its cost",
+   "label": "So trading earns back",
+   "assumption": "A home battery in Hungary costs per kWh what the cost study's 100 MW systems cost in 2016. The trading study's earnings already pay for the electricity bought to charge the battery, and the cost study leaves that electricity out, so the two can stand side by side. Storage prices have changed since 2016."
+  },
+  {
+   "id": "budget", "kind": "witness", "part": "ghiassi",
+   "label": "A second opinion",
+   "finding": "An optimizer that splits the budget of a 1 MW solar farm puts only 1 to 4% of it into batteries.",
+   "reading": "It points the same way: in that study too, storage earns too little to deserve much of the money. This is the machine's reading. That study sells into a day-ahead market with penalties, and it gives storage more of the budget as the penalties rise.",
+   "source": { "page": 8, "quote": "it is typically optimal to invest 96%–99% of the initial investment on solar panels and the rest on storage", "locator": "Conclusion, p. 1593" },
+   "also": [ { "page": 7, "quote": "the optimal budget split shifts in favor of investing in storage as the penalty price increases" } ]
+  }
+ ],
+ "answers": [
+  {
+   "id": "forecast",
+   "step": "extra",
+   "question": "If a forecast has about 3% less error, will the battery earn about 3% more?",
+   "options": [
+    { "label": "Yes, about 3% more", "when": "extra >= 2 and extra <= 4" },
+    { "label": "More than that", "when": "extra > 4" },
+    { "label": "Somewhat less: 1 to 2% more", "when": "extra >= 1 and extra < 2" },
+    { "label": "Far less: under 1% more", "when": "extra < 1" }
+   ],
+   "witnesses": []
+  },
+  {
+   "id": "pays",
+   "step": "share",
+   "question": "Trading on day-ahead prices, does the battery earn back what storing each kWh costs?",
+   "options": [
+    { "label": "Yes, all of it or more", "when": "share >= 100" },
+    { "label": "A good part of it", "when": "share >= 10 and share < 100" },
+    { "label": "No, not even a tenth", "when": "share < 10" }
+   ],
+   "witnesses": ["budget"]
+  }
+ ],
+ "open": [
+  { "question": "No paper here trades a battery on New Zealand prices.", "fills": "A study that simulates a battery trading on New Zealand spot prices, with a forecast and with the real prices." },
+  { "question": "No paper here measures how a battery's profit changes as its forecast gets a little better.", "fills": "A study that trades the same battery with several forecasts of different accuracy." },
+  { "question": "The storage costs are from 2016.", "fills": "A recent study of what storage costs for each kilowatt hour it delivers." }
+ ],
+ "expected": { "cut": "3.182271298", "lost": "4.367725906", "extra": "0.145340984", "earn": "0.96531277", "per_kwh": "0.96531277", "cost": "23", "share": "4.197012042" },
+ "tolerance": 0.000001
+}

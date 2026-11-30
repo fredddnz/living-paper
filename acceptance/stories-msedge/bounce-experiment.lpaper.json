@@ -1,0 +1,261 @@
+{
+ "format": "living-paper/package",
+ "formatVersion": 1,
+ "head": "lpv-b41df74cdce548e6",
+ "exportedAt": "2026-11-17T09:15:39.615Z",
+ "exportedBy": {
+  "name": "Sam",
+  "selfDeclared": true
+ },
+ "note": "Digests are only consistency checks (is the file complete, do references match). They do not prove who the author is.",
+ "manifestDigest": "sha256-2272556ac1b5473090a57382de6c22bc404c69590ae9f5c2c3295c43ba11c900",
+ "records": [
+  {
+   "type": "version",
+   "id": "lpv-b41df74cdce548e6",
+   "digest": "sha256-b41df74cdce548e6ef85c11f2d4840a0e6f0bf6d192b52f12230336bbb86f573",
+   "body": {
+    "kind": "living-paper/version",
+    "formatVersion": 1,
+    "workId": "work-8dba47141967000e",
+    "parentId": null,
+    "generation": 1,
+    "publishedAt": "2026-11-17T09:15:39.314Z",
+    "publisher": {
+     "name": "Sam",
+     "selfDeclared": true
+    },
+    "role": "author",
+    "contribution": "Created and published generation 1.",
+    "change": null,
+    "branch": null,
+    "spec": {
+     "title": "How high will the ball bounce?",
+     "question": "How does H respond to a change in h?",
+     "intro": "",
+     "view": "generic",
+     "sources": [
+      {
+       "id": "S1",
+       "kind": "uploaded-document",
+       "title": "How high will the ball bounce?",
+       "authors": "Living Paper teaching note",
+       "locator": "PDF page 1",
+       "excerpt": "H = 0.64 × h",
+       "excerptPage": 1,
+       "year": "",
+       "url": "",
+       "excerptNote": ""
+      }
+     ],
+     "assumptions": [
+      {
+       "id": "A1",
+       "text": "This adaptation evaluates the displayed expression. Review the meaning, units and admissible range of each input against the original paper."
+      }
+     ],
+     "parameters": [
+      {
+       "name": "h",
+       "label": "Release height h",
+       "kind": "real",
+       "min": 25,
+       "max": 100,
+       "baseline": 25,
+       "note": "Exploration interval spans the printed input values.",
+       "assumptionIds": [
+        "A1"
+       ],
+       "unit": "",
+       "step": null
+      }
+     ],
+     "outputs": [
+      {
+       "name": "H",
+       "label": "Rebound height H",
+       "expr": "0.64 * h",
+       "primary": true,
+       "assumptionIds": [
+        "A1"
+       ],
+       "unit": "",
+       "note": ""
+      }
+     ],
+     "comparison": null,
+     "claims": [
+      {
+       "id": "C1",
+       "text": "Compare the model output with the value printed on PDF page 2.",
+       "quantifier": "instance",
+       "provenance": "adapter",
+       "author": "Local equation adaptation",
+       "sourceId": "S1",
+       "predicate": "near(H, 16, 0.5)",
+       "at": {
+        "h": 25
+       },
+       "expectedText": {
+        "H": "16"
+       },
+       "locator": "PDF page 1",
+       "scope": "Compare the model output with the value printed on PDF page 2.",
+       "quote": "",
+       "expected": {
+        "H": 16
+       }
+      }
+     ],
+     "baseline": {
+      "expectedText": {
+       "H": "16"
+      },
+      "expected": {
+       "H": 16
+      },
+      "evidenceType": "model-derivation"
+     },
+     "checkpoints": [
+      {
+       "id": "K1",
+       "label": "Printed row 2, PDF page 2",
+       "sourceId": "S1",
+       "inputs": {
+        "h": 50
+       },
+       "expectedText": {
+        "H": "32"
+       },
+       "expected": {
+        "H": 32
+       }
+      },
+      {
+       "id": "K2",
+       "label": "Printed row 3, PDF page 2",
+       "sourceId": "S1",
+       "inputs": {
+        "h": 75
+       },
+       "expectedText": {
+        "H": "48"
+       },
+       "expected": {
+        "H": 48
+       }
+      },
+      {
+       "id": "K3",
+       "label": "Printed row 4, PDF page 2",
+       "sourceId": "S1",
+       "inputs": {
+        "h": 100
+       },
+       "expectedText": {
+        "H": "64"
+       },
+       "expected": {
+        "H": 64
+       }
+      }
+     ],
+     "tolerance": {
+      "abs": 0.5
+     },
+     "challenge": {
+      "prompt": "Change one input, recompute H and record what you observe.",
+      "guessPrompt": "",
+      "guessOptions": []
+     },
+     "derivation": "H = 0.64 × h\nCompare the model output with the value printed on PDF page 2.",
+     "license": "",
+     "runner": {
+      "language": "lp-expr",
+      "version": 1
+     },
+     "paper": {
+      "sourceId": "S1",
+      "fileName": "How high will the ball bounce.pdf",
+      "sha256": "49e7193cefe20b60f13c7abacb8569da0daa3c2f485ee696c8c731900af2caf6",
+      "pages": 2,
+      "printedPageOffset": 0,
+      "quoteCheck": {
+       "checkedAt": "2026-11-17T09:15:39.313Z",
+       "total": 2,
+       "found": 0
+      },
+      "draftOrigin": "Local equation extraction"
+     },
+     "tour": {
+      "scenes": [
+       {
+        "id": "T1",
+        "kind": "page",
+        "narration": "Find the expression on this page of the paper.",
+        "page": 1,
+        "quote": "H = 0.64 × h"
+       },
+       {
+        "id": "T2",
+        "kind": "set",
+        "narration": "These inputs give the baseline shown here.",
+        "view": "auto",
+        "inputs": {
+         "h": 25
+        }
+       },
+       {
+        "id": "T3",
+        "kind": "handoff",
+        "narration": "Change one input, recompute H and record what you observe."
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "type": "run",
+   "id": "run-f17d2f9aed8eb870",
+   "digest": "sha256-f17d2f9aed8eb87028e823dcaddc3f161a1795201ea9c7ebfd2a1e5cb78bdac2",
+   "body": {
+    "kind": "living-paper/run",
+    "formatVersion": 1,
+    "versionId": "lpv-b41df74cdce548e6",
+    "purpose": "baseline",
+    "inputs": {
+     "h": 25
+    },
+    "status": "ok",
+    "outputs": {
+     "H": 16
+    },
+    "units": {
+     "h": "",
+     "H": ""
+    },
+    "evidenceType": "model-derivation",
+    "runner": {
+     "language": "lp-expr",
+     "version": 1
+    },
+    "trace": [
+     {
+      "name": "H",
+      "expr": "0.64 * h",
+      "substituted": "0.64 * 25",
+      "value": 16
+     }
+    ],
+    "domainErrors": [],
+    "error": null,
+    "executedBy": {
+     "name": "Sam",
+     "selfDeclared": true
+    },
+    "executedAt": "2026-11-17T09:15:39.314Z"
+   }
+  }
+ ]
+}
