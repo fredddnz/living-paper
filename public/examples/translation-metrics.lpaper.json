@@ -1,0 +1,85 @@
+{
+  "format": "living-paper/comparison",
+  "version": 2,
+  "body": {
+    "rule": "absolute-proportion-difference/v1",
+    "sources": [
+      {
+        "id": "c0ee6aedcb674da26a640578ead33f66eb5bec87daa2656d4f845da37e096997",
+        "title": "BLEU: a Method for Automatic Evaluation of Machine Translation",
+        "observation": {
+          "outcome": "performance",
+          "direction": "",
+          "basis": "",
+          "population": "",
+          "cohort": "",
+          "arm": "",
+          "window": "",
+          "page": 1,
+          "quote": "How does one measure translation performance?",
+          "method": "text",
+          "measure": "reported",
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      {
+        "id": "ff7f3f00ce4cc0044505ffaec5f3033bac9f68bd1e7785c3d97a82d0f6ff3ef0",
+        "title": "A Call for Clarity in Reporting BLEU Scores",
+        "observation": {
+          "outcome": "precision",
+          "direction": "",
+          "basis": "",
+          "population": "",
+          "cohort": "",
+          "arm": "",
+          "window": "",
+          "page": 2,
+          "quote": "BLEU is a precision metric",
+          "method": "text",
+          "measure": "reported",
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      {
+        "id": "0ac8cb8c599af9cefa8a9fb1110527408c7ae0d99133118e70e238c83f4d2162",
+        "title": "chrF: character n-gram F-score for automatic MT evaluation",
+        "observation": {
+          "outcome": "formula",
+          "direction": "",
+          "basis": "",
+          "population": "",
+          "cohort": "",
+          "arm": "",
+          "window": "",
+          "page": 1,
+          "quote": "The general formula for the CHR F score",
+          "method": "text",
+          "measure": "reported",
+          "numerator": null,
+          "denominator": null
+        }
+      }
+    ],
+    "activeIds": [
+      "c0ee6aedcb674da26a640578ead33f66eb5bec87daa2656d4f845da37e096997",
+      "ff7f3f00ce4cc0044505ffaec5f3033bac9f68bd1e7785c3d97a82d0f6ff3ef0",
+      "0ac8cb8c599af9cefa8a9fb1110527408c7ae0d99133118e70e238c83f4d2162"
+    ],
+    "question": "Can the results from these translation evaluation papers be combined into a single percentage-point difference?",
+    "byline": "",
+    "prediction": "",
+    "parent": null,
+    "recorded": {
+      "kind": "no-link",
+      "sourceIds": [
+        "c0ee6aedcb674da26a640578ead33f66eb5bec87daa2656d4f845da37e096997",
+        "ff7f3f00ce4cc0044505ffaec5f3033bac9f68bd1e7785c3d97a82d0f6ff3ef0",
+        "0ac8cb8c599af9cefa8a9fb1110527408c7ae0d99133118e70e238c83f4d2162"
+      ],
+      "reason": "no compatible text pair found"
+    }
+  },
+  "digest": "sha256-2bf790bb7bb0192dd8c1aadce9e6ab008bbf85748baad34c0fa41069976772c6"
+}

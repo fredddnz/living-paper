@@ -1,0 +1,19 @@
+[Unit]
+Description=Living Paper private authoring
+After=network.target
+[Service]
+Type=simple
+WorkingDirectory=%h/work/living-paper-public
+ExecStart=/usr/bin/env node server/public-author.mjs
+Environment=PORT=4186
+Environment=LIVING_PAPER_MODEL_KEY_FILE=%h/.config/living-paper/model.key
+Environment=LIVING_PAPER_LANDRUN=%h/.local/share/living-paper-runtime/bin/landrun-v0.2.0
+Environment=LIVING_PAPER_OCR_ROOT=%h/.local/share/living-paper-runtime/ocr/root
+Environment=LIVING_PAPER_ORIGINALS_DIR=%t/living-paper-originals
+EnvironmentFile=-%h/.config/living-paper/author.env
+UMask=0077
+NoNewPrivileges=true
+Restart=on-failure
+RestartSec=10
+[Install]
+WantedBy=default.target

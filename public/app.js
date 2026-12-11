@@ -25,6 +25,9 @@ async function openVersion(view, id, ctx) {
 }
 
 const ROUTES = [
+  [/^#\/create$/, async(view,m,ctx)=>(await import('./ui/public-create.js')).renderCreate(view,ctx)],
+  [/^#\/comparison\/([a-f0-9]{64})$/, async(view,m)=>(await import('./ui/comparison-entry.js')).renderImported(view,m[1])],
+  [/^#\/edition\/([a-f0-9]{32})$/, async(view,m)=>(await import('./ui/comparison-entry.js')).renderEdition(view,m[1])],
   [/^#\/trader$/, async (view, m, ctx) => (await import('./ui/battery-trader.js')).renderTrader(view, null, ctx)],
   [/^#\/evidence\/([\w-]+)$/, async (view, m, ctx) => {
     const version = await store.get('versions', m[1]);
