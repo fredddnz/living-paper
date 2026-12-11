@@ -1,0 +1,8 @@
+[Unit]
+Description=Expire private Living Paper drafts every ten minutes
+[Timer]
+OnCalendar=*:0/10
+AccuracySec=10s
+Persistent=true
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,41 @@
+{
+  "digest": "sha256-2bf790bb7bb0192dd8c1aadce9e6ab008bbf85748baad34c0fa41069976772c6",
+  "kind": "no-link",
+  "checks": [
+    {
+      "paper": "P02-1040",
+      "page": 1,
+      "status": "verified",
+      "model": "qwen3.8-flash-next",
+      "pdfSha256": "c0ee6aedcb674da26a640578ead33f66eb5bec87daa2656d4f845da37e096997",
+      "publicSource": "https://aclanthology.org/P02-1040/",
+      "acceptedCallMs": 73339,
+      "acceptedQuoteWords": 6,
+      "attempts": 1
+    },
+    {
+      "paper": "W18-6319",
+      "page": 2,
+      "status": "verified",
+      "model": "qwen3.8-flash-next",
+      "pdfSha256": "ff7f3f00ce4cc0044505ffaec5f3033bac9f68bd1e7785c3d97a82d0f6ff3ef0",
+      "publicSource": "https://aclanthology.org/W18-6319/",
+      "acceptedCallMs": 52588,
+      "acceptedQuoteWords": 5,
+      "attempts": 1
+    },
+    {
+      "paper": "W15-3049",
+      "page": 1,
+      "status": "verified",
+      "model": "qwen3.8-flash-next",
+      "pdfSha256": "0ac8cb8c599af9cefa8a9fb1110527408c7ae0d99133118e70e238c83f4d2162",
+      "publicSource": "https://aclanthology.org/W15-3049/",
+      "acceptedCallMs": 48743,
+      "acceptedQuoteWords": 8,
+      "attempts": 2
+    }
+  ],
+  "errors": [],
+  "extraction": "Existing authenticated owner profile on Pro6000, then local deterministic assembly"
+}

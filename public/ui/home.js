@@ -101,7 +101,18 @@ export async function renderHome(root, ctx) {
     clear(resultEl);
     let last = null;
     for (const file of files) {
-      const { log } = await svc.importPackageText(await file.text(), file.name);
+      const workText = await file.text();
+      let comparison;
+      try { comparison = JSON.parse(workText); } catch { /* Legacy importer reports invalid JSON. */ }
+      if (comparison?.format === 'living-paper/comparison') {
+        try {
+          const {rememberComparison} = await import('./comparison-entry.js');
+          const suffix = await rememberComparison(comparison);
+          resultEl.append(h('a',{class:'btn primary',href:'#/comparison/'+suffix,'data-testid':'open-imported'},'Open this comparison'));
+        } catch(error) { resultEl.append(h('p',{role:'alert'},error.message)); }
+        continue;
+      }
+      const { log } = await svc.importPackageText(workText, file.name);
       resultEl.append(importReportPanel(log));
       last = log;
     }

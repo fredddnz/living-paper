@@ -31,6 +31,14 @@ A figure in a paper usually shows the conditions its authors chose. A reader mig
 
 The goal is for a research claim to travel with the evidence and instructions another reader needs to test it. The battery game uses constructed teaching prices. Its display names are self-declared. Uploaded PDFs and saved work stay in the visiting browser on the public demo.
 
+## Create from several papers
+
+Open **Create from papers** in the local app to preview 1–10 PDFs. A private draft lets you predict a comparison, remove a source and give another reader a challenge to re-run. The private model service powers new drafts. Saved works can be played independently.
+
+- [Three translation papers](public/examples/translation-metrics.lpaper.json) show what happens when the selected passages cannot support a numerical comparison.
+- [Two device cohorts and a distractor](public/examples/device-comparison.lpaper.json) demonstrate a 12.5-percentage-point difference using synthetic teaching data.
+- Read the [operator guide](docs/public-authoring.md), the [comparison rule](public/core/paper-observations.js) or the [acceptance record](acceptance/public-author/README.md).
+
 ## Run locally
 
 Use Node.js 24 or later to run the local app.

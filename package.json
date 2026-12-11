@@ -6,6 +6,8 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
+    "start:author": "node server/public-author.mjs",
+    "e2e:author": "node e2e/public-author.mjs",
     "build:site": "node tools/build-site.mjs",
     "e2e:site": "node e2e/site.mjs",
     "test": "node --test \"tests/*.test.mjs\"",

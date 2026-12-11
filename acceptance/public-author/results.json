@@ -1,0 +1,192 @@
+{
+  "checkedOn": "2026-12-11",
+  "timezone": "Pacific/Auckland",
+  "testedSource": "9dfaf8d21a9593cdda7fdb9f3f9bc0e313d88065",
+  "node": "v24.24.0",
+  "build": "Built the public site with 2 library works and 1 paper machine(s).",
+  "nodeSuite": {
+    "tests": 175,
+    "passed": 175,
+    "failed": 0,
+    "skipped": 0
+  },
+  "browsers": {
+    "chrome": {
+      "version": "159.0.8154.58",
+      "comparison": {
+        "channel": "chrome",
+        "fixture": "controlled extraction",
+        "papers": 3,
+        "excerptPapers": 3,
+        "originalPercentagePoints": 12.5,
+        "afterWithdrawal": "no-link",
+        "originalReattached": true,
+        "wrongOriginalRefused": true,
+        "citedPageHighlighted": true,
+        "explicitFullMode": true,
+        "fullFileComputed": true,
+        "cancelAfterReload": true,
+        "publicEditionOpened": true,
+        "freshReaderWithApiBlocked": true,
+        "importAndReplayWhileOffline": true,
+        "viewport": 390,
+        "pageErrors": []
+      },
+      "relay": {
+        "passed": 204,
+        "total": 204
+      },
+      "trader": {
+        "passed": 20,
+        "total": 20
+      },
+      "preparedMachine": {
+        "passed": 7,
+        "total": 7,
+        "optionalFourOriginals": "skipped"
+      },
+      "singlePaper": {
+        "passed": 21,
+        "total": 21
+      },
+      "staticSite": [
+        "landing, real screenshot, live forecast and settlement",
+        "downloadable challenge and independent $40 verification",
+        "research machine, local PDF reader, manual drafting kit and no calls to local server routes"
+      ]
+    },
+    "msedge": {
+      "version": "155.0.4283.62",
+      "comparison": {
+        "channel": "msedge",
+        "fixture": "controlled extraction",
+        "papers": 3,
+        "excerptPapers": 3,
+        "originalPercentagePoints": 12.5,
+        "afterWithdrawal": "no-link",
+        "originalReattached": true,
+        "wrongOriginalRefused": true,
+        "citedPageHighlighted": true,
+        "explicitFullMode": true,
+        "fullFileComputed": true,
+        "cancelAfterReload": true,
+        "publicEditionOpened": true,
+        "freshReaderWithApiBlocked": true,
+        "importAndReplayWhileOffline": true,
+        "viewport": 390,
+        "pageErrors": []
+      },
+      "relay": {
+        "passed": 204,
+        "total": 204
+      },
+      "trader": {
+        "passed": 20,
+        "total": 20
+      },
+      "preparedMachine": {
+        "passed": 7,
+        "total": 7,
+        "optionalFourOriginals": "skipped"
+      },
+      "singlePaper": {
+        "passed": 21,
+        "total": 21
+      },
+      "staticSite": [
+        "landing, real screenshot, live forecast and settlement",
+        "downloadable challenge and independent $40 verification",
+        "research machine, local PDF reader, manual drafting kit and no calls to local server routes"
+      ]
+    }
+  },
+  "samples": {
+    "teaching": {
+      "file": "public/examples/device-comparison.lpaper.json",
+      "digest": "sha256-20e7cb62e03035b2372be31ebec7b2d5a07def3e0cb8d45430445389fbed9eb1",
+      "parent": null,
+      "activeSources": 3,
+      "result": "numeric",
+      "percentagePoints": 12.5
+    },
+    "withdrawal": {
+      "file": "acceptance/public-author/withdrawn-challenge.lpaper.json",
+      "digest": "sha256-e60cc6184364d23f264fab9e2b579cb9198da0bc120779cad6c87165b0148218",
+      "parent": "sha256-20e7cb62e03035b2372be31ebec7b2d5a07def3e0cb8d45430445389fbed9eb1",
+      "activeSources": 2,
+      "result": "no-link"
+    },
+    "translation": {
+      "file": "public/examples/translation-metrics.lpaper.json",
+      "digest": "sha256-2bf790bb7bb0192dd8c1aadce9e6ab008bbf85748baad34c0fa41069976772c6",
+      "parent": null,
+      "activeSources": 3,
+      "result": "no-link"
+    }
+  },
+  "physicalBackend": "NVIDIA RTX Pro 6000",
+  "ownerProfile": "qwen3.8-flash-next",
+  "realPaperEvidence": "source-anchors.json",
+  "privateService": {
+    "status": {
+      "publicAuthor": true,
+      "online": false,
+      "maxPapers": 10
+    },
+    "examplePercentagePoints": 12.5,
+    "trackWidths": [
+      259.546875,
+      259.546875
+    ],
+    "verifiedAndHighlighted": [
+      [
+        "P02-1040",
+        1
+      ],
+      [
+        "W18-6319",
+        2
+      ],
+      [
+        "W15-3049",
+        1
+      ]
+    ],
+    "submissionsWhilePlaying": 0,
+    "pageErrors": []
+  },
+  "pdfParser": {
+    "textPages": [
+      {
+        "page": 1,
+        "characters": 526
+      },
+      {
+        "page": 2,
+        "characters": 632
+      }
+    ],
+    "scanPages": [
+      {
+        "page": 1,
+        "method": "ocr",
+        "characters": 42
+      }
+    ],
+    "failsWithoutIsolator": true
+  },
+  "capacity": {
+    "draftWorkers": 1,
+    "inputTokens": 18000,
+    "outputRequestCap": 1400,
+    "candidateContext": 22000,
+    "operatorReportedMaximum": 26000,
+    "sixConcurrent": "unmeasured"
+  },
+  "remaining": [
+    "Approved public same-origin HTTPS ingress",
+    "Dedicated service credential and an unattended live draft",
+    "18-set independent human evaluation",
+    "Commercial pilot"
+  ]
+}

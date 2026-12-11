@@ -1,0 +1,45 @@
+.lp-desk,.comparison-reader{background:#fdf8f0;color:#1a1a1a;font:inherit;line-height:1.6;padding:1.5rem;max-width:72ch;margin-inline:auto}
+.lp-desk fieldset,.comparison-reader fieldset{border:1px solid #2b6b6a;border-radius:6px;padding:1rem 1.25rem;margin-bottom:1.25rem}
+.lp-desk legend,.comparison-reader legend{font-weight:700;color:#2b6b6a;padding:0 .4rem}
+.lp-desk label,.comparison-reader label{display:block;font-weight:600;margin-bottom:.25rem;color:#1a1a1a}
+.lp-desk input,.lp-desk select,.lp-desk textarea,.comparison-reader input,.comparison-reader select,.comparison-reader textarea{width:100%;padding:.45rem .6rem;border:1px solid #a09880;border-radius:4px;background:#fff;font:inherit;color:inherit}
+.lp-desk details,.comparison-reader details{border:1px solid #d4cec3;border-radius:4px;padding:.5rem .75rem;margin-bottom:.5rem}
+.lp-desk details summary,.comparison-reader details summary{cursor:pointer;font-weight:600;color:#2b6b6a}
+.lp-desk .source-title,.comparison-reader .source-title{word-wrap:break-word;overflow-wrap:break-word;white-space:normal}
+.lp-desk blockquote,.comparison-reader blockquote{margin:1rem 0;padding:.75rem 1rem;border-left:3px solid #b8860b;background:#f5f0e4;border-radius:0 4px 4px 0;font-style:italic}
+.lp-desk .status,.comparison-reader .status{display:inline-block;padding:.15rem .5rem;border-radius:3px;font-size:.85rem;font-weight:600}
+.lp-desk .status--draft,.comparison-reader .status--draft{background:#b8860b22;color:#7a5c00}
+.lp-desk .status--review,.comparison-reader .status--review{background:#2b6b6a22;color:#1a4a49}
+.lp-desk .actions,.comparison-reader .actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.25rem}
+.lp-desk button,.lp-desk .pred-buttons button,.comparison-reader button,.comparison-reader .pred-buttons button{background:#1a1a1a;color:#fdf8f0;border:none;border-radius:4px;padding:.5rem 1rem;font:inherit;cursor:pointer;transition:background .15s}
+.lp-desk button:hover,.comparison-reader button:hover{background:#2b6b6a}
+.lp-desk button:focus-visible,.comparison-reader button:focus-visible,.lp-desk input:focus-visible,.comparison-reader input:focus-visible{outline:3px solid #b8860b;outline-offset:2px}
+.lp-desk .pred-buttons,.comparison-reader .pred-buttons{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+.lp-desk .result,.comparison-reader .result{background:#f5f0e4;border:1px solid #d4cec3;border-radius:6px;padding:1rem;margin-top:.75rem}
+.lp-desk .pred-buttons,.comparison-reader .pred-buttons,.lp-desk .result,.comparison-reader .result{animation:reveal .25s ease-out}
+@keyframes reveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.lp-desk .pred-buttons,.lp-desk .result,.comparison-reader .pred-buttons,.comparison-reader .result{animation:none}}
+@media(max-width:600px){.lp-desk,.comparison-reader{padding:1rem}}
+.lp-desk input[type=checkbox],.comparison-reader input[type=checkbox]{width:auto;min-width:1rem;margin-right:.4rem}
+.comparison-bars{display:grid;grid-template-columns:minmax(4rem,1fr) minmax(4rem,2fr) max-content;gap:.65rem;margin-top:.8rem}
+.rate-row{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;column-gap:.65rem}
+.rate-row .src-title{overflow-wrap:anywhere}
+.rate-row .fmt{font-variant-numeric:tabular-nums}
+.lp-desk input[type=file],.comparison-reader input[type=file]{max-width:100%;box-sizing:border-box}
+.comparison-reader .result:empty{display:none}
+.comparison-reader{scroll-margin-top:5rem}
+.comparison-reader .comparison-value{display:block;font-size:clamp(1.5rem,4vw,2.25rem);line-height:1.18;color:#174d4c}
+.comparison-reason{display:block;font-size:.9rem;margin-top:.25rem}
+.comparison-source{padding:.7rem 0;border-bottom:1px solid #ddd6c8}
+.comparison-source blockquote{margin:.5rem 0}
+.comparison-reader .comparison-original{border:0;padding:.1rem;margin:0;font-size:.875rem}
+.comparison-original .badge:empty{display:none}
+.comparison-reader button{margin:.2rem .25rem .2rem 0}
+.comparison-reader .pred-buttons button{margin:0}
+@media(max-width:480px){.comparison-bars{grid-template-columns:minmax(0,1fr) auto}.rate-row .src-title{grid-column:1/-1}.rate-row .fmt{grid-row:2}}
+.rate-track{height:.65rem;border-radius:1rem;overflow:hidden;background:#d7e5e2}
+.rate-fill{display:block;height:100%;background:#286968;transform-origin:left;animation:rate-grow .5s ease-out}
+.rate-row:nth-child(2) .rate-fill{background:#a35c22}
+@keyframes rate-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.rate-fill{animation:none}}
+@media(max-width:480px){.rate-track{grid-column:1;grid-row:2}}
