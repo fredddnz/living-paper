@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "@mapbox/vector-tile": "2.0.4",
+    "esbuild": "0.25.10",
+    "pbf": "4.0.1",
+    "three": "0.180.0"
+  },
+  "name": "auckland-2040",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tools/test.mjs",
+    "train": "node tools/fit.mjs",
+    "build": "node tools/build.mjs",
+    "smoke": "node tools/smoke.mjs"
+  }
+}

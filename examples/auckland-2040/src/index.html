@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en-NZ">
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Auckland 2040 · Waitematā transport lab</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #0b1924;
+      color: #f2f6f8;
+      font:
+        15px/1.42 'Segoe UI',
+        sans-serif;
+      --gold: #ffd265;
+      --blue: #a9bfcf;
+      --line: #2d3e4c;
+    }
+    button,
+    select {
+      font: inherit;
+      cursor: pointer;
+    }
+    button {
+      border: 1px solid #496070;
+      background: #10202dee;
+      color: #f3f6f9;
+      border-radius: 6px;
+      padding: 9px 13px;
+      font-weight: 550;
+    }
+    button:hover {
+      background: #365062;
+    }
+    button[aria-pressed='true'],
+    .primary {
+      color: #101e2b;
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #90eaf9;
+      outline-offset: 3px;
+    }
+    a {
+      color: inherit;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 28px;
+      background: #0b1721;
+      border-bottom: 1px solid var(--line);
+      gap: 16px;
+    }
+    strong {
+      font-weight: 650;
+    }
+    header strong {
+      font:
+        normal 26px Georgia,
+        serif;
+      letter-spacing: -0.04em;
+    }
+    header strong i {
+      color: var(--gold);
+    }
+    header > div,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    header small {
+      padding-left: 16px;
+      margin-left: 14px;
+      border-left: 1px solid #415362;
+    }
+    .cap,
+    small {
+      font:
+        600 11px/1.35 Consolas,
+        monospace;
+      text-transform: uppercase;
+      letter-spacing: 1.25px;
+      color: #b8c8d4;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(420px, 33vw, 535px);
+      height: calc(100dvh - 73px);
+      min-height: 570px;
+    }
+    #stage {
+      position: relative;
+      overflow: hidden;
+      background: #172e44;
+    }
+    #view {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+    nav {
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    nav button {
+      box-shadow: 0 2px 12px #00132022;
+      font-size: 14px;
+    }
+    #bottom {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      padding: 80px 28px 22px;
+      background: linear-gradient(transparent, #030f1cee);
+      pointer-events: none;
+    }
+    #bottom strong {
+      display: block;
+      font:
+        normal clamp(25px, 2.7vw, 43px) Georgia,
+        serif;
+      margin: 7px 0 9px;
+    }
+    #bottom p {
+      max-width: 550px;
+      margin: 0 0 24px;
+      color: #e8eef1;
+    }
+    #bottom a,
+    #bottom button {
+      pointer-events: auto;
+    }
+    #bottom .credit {
+      font-size: 11px;
+      color: #cfdae2;
+    }
+    #caption {
+      color: var(--gold);
+    }
+    aside {
+      overflow: auto;
+      padding: 26px 27px;
+      background: linear-gradient(165deg, #132633, #0b1721 65%);
+      scrollbar-width: thin;
+      scrollbar-color: #496271 transparent;
+    }
+    h1 {
+      font:
+        normal clamp(32px, 2.6vw, 46px) / 1.05 Georgia,
+        serif;
+      letter-spacing: -0.04em;
+      margin: 7px 0 16px;
+    }
+    h2 {
+      font:
+        normal 30px Georgia,
+        serif;
+      margin: 6px 0 16px;
+      color: var(--gold);
+    }
+    .field {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    input {
+      accent-color: var(--gold);
+    }
+    input[type='range'] {
+      width: 100%;
+      cursor: pointer;
+      margin: 8px 0 0;
+    }
+    output {
+      font:
+        600 17px Consolas,
+        monospace;
+      color: var(--gold);
+    }
+    select {
+      display: block;
+      width: 100%;
+      background: #0d1b26;
+      color: white;
+      padding: 10px;
+      border: 1px solid #45606e;
+      border-radius: 5px;
+      margin: 6px 0 10px;
+    }
+    hr {
+      height: 1px;
+      background: var(--line);
+      border: 0;
+      margin: 19px 0;
+    }
+    #pick {
+      color: var(--gold);
+      font-size: 23px;
+      letter-spacing: -0.4px;
+    }
+    #audit,
+    .note {
+      font-size: 13px;
+      color: #b4c8d6;
+      line-height: 1.5;
+      margin-top: 5px;
+    }
+    .row,
+    .legend {
+      display: grid;
+      grid-template-columns: 1fr 68px 65px;
+      gap: 7px;
+      position: relative;
+      align-items: center;
+      text-align: right;
+    }
+    .legend {
+      font-size: 11px;
+      color: #a7bdcc;
+      margin: 16px 10px 5px;
+    }
+    .row {
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      padding: 8px 10px 12px 10px;
+      background: transparent;
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+    }
+    .row[aria-pressed='true'] {
+      background: #223745;
+      color: #fff;
+      border-color: #61717c;
+    }
+    .row span:first-child,
+    .legend span:first-child {
+      text-align: left;
+    }
+    .row i {
+      height: 3px;
+      position: absolute;
+      bottom: 4px;
+      left: 10px;
+      max-width: calc(100% - 20px);
+      border-radius: 2px;
+    }
+    .row b {
+      color: var(--c);
+    }
+    #total {
+      display: block;
+      padding-top: 8px;
+    }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 18px;
+      gap: 8px;
+    }
+    footer button {
+      font-size: 13px;
+    }
+    dialog {
+      color: #eef5f7;
+      background: #0c1c29;
+      border: 1px solid #6b8294;
+      border-radius: 10px;
+      padding: 23px;
+      width: min(94%, 650px);
+      max-height: 85vh;
+    }
+    dialog::backdrop {
+      background: #010d19bb;
+    }
+    dialog button {
+      float: right;
+    }
+    dialog p {
+      color: #d2e0eb;
+    }
+    #film {
+      width: auto;
+      padding: 0;
+      background: #000;
+      border: 0;
+      max-height: 95vh;
+    }
+    #frame {
+      display: block;
+      max-width: 92vw;
+      max-height: 93vh;
+    }
+    #film button {
+      position: absolute;
+      z-index: 4;
+      right: 8px;
+      top: 8px;
+    }
+    @media (max-width: 960px) {
+      main {
+        height: auto;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      #stage {
+        height: 64dvh;
+        min-height: 435px;
+      }
+      aside {
+        overflow: visible;
+      }
+      header {
+        padding: 11px 14px;
+      }
+      header small,
+      #bottom p {
+        display: none;
+      }
+      #bottom {
+        padding: 50px 15px 12px;
+      }
+      nav {
+        left: 10px;
+        top: 10px;
+      }
+      nav button {
+        font-size: 12px;
+        padding: 8px;
+      }
+      header button {
+        font-size: 12px;
+        padding: 7px;
+      }
+      header strong {
+        font-size: 22px;
+      }
+      header {
+        gap: 3px;
+      }
+      #stage nav {
+        gap: 4px;
+      }
+      select {
+        min-width: 0;
+        max-width: 100%;
+      }
+      #bottom strong {
+        font-size: 24px;
+      }
+      aside {
+        padding: 22px 17px;
+      }
+      .row {
+        font-size: 13px;
+      }
+      .credit {
+        line-height: 1.18;
+      }
+      .row,
+      .legend {
+        grid-template-columns: 1fr 62px 55px;
+      }
+      .cap {
+        font-size: 10px;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <strong>Auckland <i>2040</i></strong
+      ><small>Waitematā / Mobility lab</small>
+    </div>
+    <div><button id="pause">Pause</button><button id="watch" class="primary">▶ 15s replay</button></div>
+  </header>
+  <main>
+    <div id="stage">
+      <canvas id="view" aria-label="3D view of the Waitematā Harbour crossing"></canvas>
+      <nav>
+        <button data-v="0">Harbour</button><button data-v="1">Bridge</button
+        ><button data-v="2">Routes</button><button data-v="3">Underwater</button>
+      </nav>
+      <div id="bottom">
+        <div id="caption" class="cap"></div>
+        <strong id="place"></strong>
+        <p id="about"></p>
+        <div class="credit">
+          Concept · Map ©
+          <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> via
+          OpenMapTiles & OpenFreeMap · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>
+        </div>
+      </div>
+    </div>
+    <aside>
+      <div class="cap">One morning &nbsp; / &nbsp; Synthetic trips</div>
+      <h1>Who gets there<br />by 9am?</h1>
+      <label for="stress" class="cap">Crossing conditions</label>
+      <select id="stress">
+        <option>Normal capacity</option>
+        <option>Bridge restricted · 07:45 – 08:15</option>
+        <option>Ferry suspended · 07:45 – 08:15</option>
+      </select>
+      <label class="field" for="people">Morning travellers<output id="peopleO"></output></label>
+      <input type="range" id="people" min="8000" max="22000" step="250" value="14000" />
+      <label class="field" for="shift"
+        >City drivers switching to bus in C<output id="shiftO"></output
+      ></label>
+      <input type="range" id="shift" min="0" max="60" value="25" step="2.5" />
+      <label class="field"
+        >Dispatch reserve buses by queue size<input id="dispatch" type="checkbox" checked
+      /></label>
+      <hr />
+      <div aria-live="polite">
+        <div class="cap">AI selection · decision tree</div>
+        <strong id="pick"></strong>
+        <div id="audit"></div>
+      </div>
+      <div class="legend"><span>Choose a view</span><span>By 9am</span><span>P95 min</span></div>
+      <div id="comparison"></div>
+      <div class="note" id="total"></div>
+      <footer>
+        <button id="explain">Model & limitations</button><button id="csv">Export CSV</button
+        ><button id="reset">Reset</button>
+      </footer>
+      <p class="note">
+        Fictional demand and service rates. Scores cover the crossing and a fixed onward trip. They are
+        not Auckland forecasts.
+      </p>
+    </aside>
+  </main>
+  <dialog id="film"><button id="stop">Close</button><canvas id="frame"></canvas></dialog>
+  <dialog id="info">
+    <button id="dismiss">Close</button>
+    <h2>How it works</h2>
+    <p>
+      Same travellers, four service plans. Each run follows one-minute queues from 07:30. Departures peak
+      near 08:00 and end at 08:30. About 60% drive solo, 32% take a bus and 8% use a ferry. Four in ten
+      drivers travel beyond the city. Everyone has the same 09:00 deadline. The last column is the 95th
+      percentile of simulated journey times.
+    </p>
+    <p>
+      <b>Base.</b> The bridge serves 120 drivers and 72 bus passengers per minute in separate queues. A
+      ferry takes 260 every 15 minutes. Fixed onward times are 26, 28 and 23 minutes respectively. A
+      bridge restriction cuts the first two service rates to 64 and 43. A ferry suspension moves waiting
+      and new ferry passengers to buses.
+    </p>
+    <p>
+      <b>A.</b> Timed connections reduce assumed bus and ferry journey times by five minutes.
+      <b>B.</b> Through drivers take a separate 52-person/minute road tunnel with a 24-minute trip.
+      <b>C.</b> A bus tunnel carries 110 people per minute with a 19-minute trip. Only city-bound drivers
+      can switch. All three options can add up to six 65-seat buses at five-minute checks when more than
+      180 people are waiting, or operate them on a fixed ten-minute schedule.
+    </p>
+    <p>
+      <b>AI.</b> A local classification tree trained on 2,262 synthetic cases predicts the plan with the
+      most on-time arrivals. It matched a best option on 1,952 of 2,016 interleaved test points from this
+      same simulator. We recompute every option so you can see its errors. No live traffic or operational
+      control. The silent replay uses the original settings.
+    </p>
+    <p>
+      <b>Limits.</b> No downstream junction simulation, costs, land acquisition, emissions, induced
+      demand, structural or geological assessment. Vehicle density and animated routes illustrate
+      options. They do not represent individual trips. The city uses real map outlines, flat ground,
+      simplified heights and a stylised bridge. The tunnel section is not to scale.
+    </p>
+    <p>
+      Geometry from <a href="https://openfreemap.org/">OpenFreeMap</a> ·
+      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. The adapted
+      dataset is bundled under ODbL. <button id="mapdata">Save map JSON</button>
+    </p>
+  </dialog>
+  <script>
+    window.report = (x) => {
+      if (location.pathname === '/render') fetch('/fail', { method: 'POST', body: String(x) });
+      else
+        document.body.innerText =
+          'WebGL 2 is required. Enable graphics acceleration and reopen in Chrome. ' + x;
+    };
+    window.addEventListener('error', (e) => report(e.message));
+  </script>
+  <script>
+    /*APP*/
+  </script>
+</html>
