@@ -383,7 +383,7 @@
       <strong>Auckland <i>2040</i></strong
       ><small>Waitematā / Mobility lab</small>
     </div>
-    <div><button id="pause">Pause</button><button id="watch" class="primary">▶ 15s replay</button></div>
+    <div><button id="pause">Pause</button><button id="watch" class="primary">▶ 25s replay</button></div>
   </header>
   <main>
     <div id="stage">
@@ -438,6 +438,19 @@
         Fictional demand and service rates. Scores cover the crossing and a fixed onward trip. They are
         not Auckland forecasts.
       </p>
+      <hr />
+      <div class="cap">GPT-6.3 Astra / The Harbour Pulse</div>
+      <p class="note">
+        Pair the bus tunnel with a Takapuna express connection to Bayswater, a 10-minute ferry headway
+        and timed transfers. This fifth option is evaluated separately from the decision tree.
+      </p>
+      <button id="challenge">Replay the 5% bus test</button>
+      <label class="field" for="ferryShare"
+        >Additional city drivers taking ferries<output id="ferryO"></output
+      ></label>
+      <input type="range" id="ferryShare" min="0" max="15" step="1" value="12" />
+      <strong id="pair" style="color: #78ffe1; font-size: 22px"></strong>
+      <p class="note" id="gap"></p>
     </aside>
   </main>
   <dialog id="film"><button id="stop">Close</button><canvas id="frame"></canvas></dialog>
@@ -467,7 +480,10 @@
       <b>AI.</b> A local classification tree trained on 2,262 synthetic cases predicts the plan with the
       most on-time arrivals. It matched a best option on 1,952 of 2,016 interleaved test points from this
       same simulator. We recompute every option so you can see its errors. No live traffic or operational
-      control. The silent replay uses the original settings.
+      control. The silent film shows two fixed scenarios. GPT-6.3 Astra chose designs in two prompts. The
+      local tree does not call GPT. The separate Harbour Pulse option assumes new ferry riders from the
+      original city-driver pool, 260 ferry places every ten minutes, 18 minutes onward by ferry, and the
+      same reserve-bus rule. The CSV covers the four original options.
     </p>
     <p>
       <b>Limits.</b> No downstream junction simulation, costs, land acquisition, emissions, induced

@@ -1,3 +1,7 @@
+import { rush } from '../morning/film.js';
+import { harbourFilm } from '../morning/pulse.js';
+import pulse from '../morning/vision.json';
+import { run } from './model.mjs';
 import * as T from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { world, V } from './world.js';
@@ -69,6 +73,16 @@ function fly(a, b, t) {
 const palette = ['#afbecc', '#68edce', '#ff9767', '#ffcf49'];
 const fmt = (n) => n.toLocaleString('en-NZ');
 function frame(f, w, h) {
+  if (location.hash !== '#original') {
+    return (location.hash === '#short' ? rush : harbourFilm)(f, w, h, {
+      canvas,
+      renderer,
+      cam,
+      city,
+      cut,
+      movie,
+    });
+  }
   const t = f / 30;
   const ctx = movie.getContext('2d');
   movie.width = w;
@@ -305,6 +319,14 @@ function interactive() {
     $('peopleO').value = fmt(state.demand);
     $('shiftO').value = state.shift + '%';
     rows = compare(state);
+    const combined = run(3, { ...state, pulse: { ...pulse, extraFerryShare: +$('ferryShare').value } });
+    $('ferryO').value = $('ferryShare').value + '%';
+    const gap = combined.onTime - rows[2].onTime;
+    $('pair').textContent = fmt(combined.onTime) + ' by 9am';
+    $('gap').textContent =
+      gap === 0
+        ? 'Tied with the road tunnel.'
+        : fmt(Math.abs(gap)) + (gap < 0 ? ' fewer' : ' more') + ' on time than the road tunnel.';
     const k = predict(state),
       best = Math.max(...rows.map((o) => o.onTime)),
       diff = best - rows[k].onTime,
@@ -375,6 +397,7 @@ function interactive() {
   document.querySelectorAll('[data-v]').forEach((b) => (b.onclick = () => view(+b.dataset.v)));
   $('reset').onclick = () => {
     $('people').value = 14000;
+    $('ferryShare').value = 12;
     $('shift').value = 25;
     $('dispatch').checked = true;
     $('stress').selectedIndex = 0;
@@ -384,6 +407,13 @@ function interactive() {
   $('pause').onclick = () => {
     paused = !paused;
     $('pause').textContent = paused ? 'Resume' : 'Pause';
+  };
+  $('ferryShare').oninput = update;
+  $('challenge').onclick = () => {
+    $('reset').click();
+    $('shift').value = 5;
+    update();
+    view(2);
   };
   $('watch').onclick = () => {
     seen = -1;
@@ -404,8 +434,9 @@ function interactive() {
   function loop(ms) {
     requestAnimationFrame(loop);
     if (play) {
-      const f = Math.min(449, Math.floor((ms - start) * 0.03));
-      if (f >= 449) {
+      const limit = ['#original', '#short'].includes(location.hash) ? 450 : 750;
+      const f = Math.min(limit, Math.floor((ms - start) * 0.03));
+      if (f >= limit) {
         $('film').close();
         return;
       }

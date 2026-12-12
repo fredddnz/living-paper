@@ -3,6 +3,16 @@ export const names = ['Base case', 'Better connections', 'Road tunnel', 'Bus tun
 export const defaults = { demand: 14000, shift: 25, event: 0, adaptive: true };
 export function run(plan, setup = {}) {
   const { demand: N, shift, event, adaptive } = { ...defaults, ...setup };
+  const { pulse = null } = setup;
+  if (
+    pulse &&
+    (plan !== 3 ||
+      pulse.tunnel !== 'bus' ||
+      pulse.extraFerryShare + shift > 100 ||
+      pulse.extraFerryShare < 0 ||
+      ![10, 15].includes(pulse.ferryHeadway))
+  )
+    throw new Error('Invalid paired scenario');
   const queues = [[], [], [], []],
     loads = [0, 0, 0, 0],
     arrivals = [],
@@ -49,11 +59,12 @@ export function run(plan, setup = {}) {
       const through = Math.round(0.4 * d);
       const move = plan === 3 ? Math.round(((d - through) * shift) / 100) : 0;
       const bypass = plan === 2 ? through : 0;
+      const feeder = pulse ? Math.round(((d - through) * pulse.extraFerryShare) / 100) : 0;
       const divert = event === 2 && t >= 15 && t < 45;
-      if (divert) missed += f;
-      add(t, d - bypass - move, 0);
-      add(t, b + move + (divert ? f : 0), 1);
-      add(t, divert ? 0 : f, 2);
+      if (divert) missed += f + feeder;
+      add(t, d - bypass - move - feeder, 0);
+      add(t, b + move + (divert ? f + feeder : 0), 1);
+      add(t, divert ? 0 : f + feeder, 2);
       add(t, bypass, 3);
     }
     if (event === 2 && t === 15) {
@@ -68,7 +79,7 @@ export function run(plan, setup = {}) {
     }
     // One spare bus at five-minute decision points, at most six in the hour.
     let reserve = 0;
-    if (plan && t < 60 && t % 5 === 0 && extra < 6) {
+    if (plan && t < 60 && t % 5 === 0 && extra < (pulse?.reserveBuses ?? 6)) {
       if (adaptive ? loads[1] > 180 : t % 10 === 0) {
         reserve = 65;
         extra++;
@@ -81,7 +92,12 @@ export function run(plan, setup = {}) {
     const old = remaining;
     serve(0, road, t, 26);
     serve(1, bus + reserve, t, last);
-    serve(2, t % 15 === 0 && !(event === 2 && t >= 15 && t < 45) ? 260 : 0, t, plan === 1 ? 18 : 23);
+    serve(
+      2,
+      t % (pulse?.ferryHeadway ?? 15) === 0 && !(event === 2 && t >= 15 && t < 45) ? 260 : 0,
+      t,
+      plan === 1 || pulse?.timedFerry ? 18 : 23,
+    );
     serve(3, 52, t, 24);
     snap.push({ minute: t, q: [...loads], served: old - remaining, extra });
   }

@@ -1,0 +1,11 @@
+{
+  "name": "The Harbour Pulse",
+  "vision": "Build an under-harbour electric bus tunnel from Akoranga to Wynyard Quarter, with sculptural, illuminated portals. Pair it with a synchronised ferry corridor from Bayswater, turning the harbour into a second rapid-transit spine.",
+  "morningAction": "Run a Takapuna–Bayswater express feeder timed to downtown ferries. Dispatch reserve buses at five-minute checks whenever the waiting queue exceeds 180.",
+  "tunnel": "bus",
+  "extraFerryShare": 12,
+  "ferryHeadway": 10,
+  "timedFerry": true,
+  "reserveBuses": 6,
+  "tradeoff": "Ferries reduce dependence on bus uptake, but require additional vessels, reliable transfers and enough passengers willing to leave their cars."
+}

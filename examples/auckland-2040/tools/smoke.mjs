@@ -19,6 +19,10 @@ pick("explain").click();check(pick('info').open);pick('dismiss').click();pick("p
 check(pick('pause').textContent==='Resume');
 pick('watch').click();check(pick('film').open);pick('stop').click();pick("reset").click();
 check(pick('pick').textContent==='Bus tunnel'&&pick('peopleO').value==='14,000');
+pick('challenge').click();check(pick('pair').textContent.includes('13,834')&&pick('gap').textContent.includes('8 fewer'));
+pick('ferryShare').value=0;pick('ferryShare').dispatchEvent(new Event('input'));check(pick('pair').textContent.includes('13,323'));
+pick('ferryShare').value=13;pick('ferryShare').dispatchEvent(new Event('input'));check(pick('gap').textContent.includes('34 more'));
+pick('reset').click();check(pick('ferryShare').value==='12');
 document.body.setAttribute("data-probe",events.join(','));
 </script>`;
 fs.writeFileSync('out/test-local.html', html + harness);
@@ -37,4 +41,4 @@ const r = spawnSync(
 );
 const test = r.stdout.match(/data-probe="([a-zA-Z,]+)"/)?.[1];
 console.log(test);
-assert.equal(test, Array(12).fill('pass').join(','));
+assert.equal(test, Array(16).fill('pass').join(','));

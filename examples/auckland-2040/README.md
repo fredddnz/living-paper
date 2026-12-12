@@ -1,8 +1,10 @@
 # What if AI controlled Auckland?
 
-An interactive Three.js model of Waitematā Harbour, a synthetic morning rush experiment and a 15-second film rendered from the same scene. This is an independent design exercise about model decisions. It has no connection to live infrastructure.
+An interactive Three.js model of Waitematā Harbour, a synthetic morning rush experiment and a 25-second film rendered from the same scene. This is an independent design exercise about model decisions. It has no connection to live infrastructure.
 
-**[Download the standalone demo](./Auckland2040.html)** using GitHub’s Download raw file button. Save the file with its .html extension and open it in Chrome with WebGL 2. No account, key or network access is required. Drag the harbour, zoom, select a crossing or play the silent 15-second replay. The original vertical MP4 has an additional locally synthesised soundtrack.
+**[Download the standalone demo](./Auckland2040.html)** using GitHub’s Download raw file button. Save the file with its .html extension and open it in Chrome with WebGL 2. No account, key or network access is required. Drag the harbour, zoom, select a crossing or play the silent 25-second replay. The vertical MP4 has an additional locally synthesised soundtrack.
+
+[The Harbour Pulse](morning/README.md) includes both GPT-6.3 Astra prompts and replies, the 25-second film instructions and a fifth scenario. Select **Replay the 5% bus test**, then move additional ferry uptake from 12% to 13% to see the result change.
 
 ## Try to change the answer
 
@@ -32,7 +34,7 @@ One-minute FIFO queues, one direction. The common arrival curve is a cosine-modu
 * A, B and C also have up to six extra 65-seat buses. At five-minute checks in the first hour one can run if the bus queue exceeds 180 people. The alternative sends one every ten minutes. The reference has no extra buses.
 * At 07:45–08:15 the bridge stress case cuts vehicle and ordinary bus rates to 64 and 43. Separate tunnels are unaffected. A ferry interruption moves waiting passengers and new arrivals to buses. CSV event codes 0, 1 and 2 follow the order of the results table.
 * The AI is a local classification tree trained to choose the highest on-time count across these four options with the first plan winning exact training ties. Its inputs are demand, event, uptake and dispatch policy. All four scores are also calculated directly so a user can challenge the recommendation. The per-minute dispatch itself uses explicit rules.
-* Training grid: 8,000–22,000 in 500-person steps, uptake 0–60% in 5-point steps, three events and two dispatch policies. Testing uses the midpoints of both continuous inputs. The tree chose an optimal plan in 1,952 of 2,016 held-out synthetic cases, counting ties. Largest shortfall was 243 people. The film uses two training-grid examples. This measures interpolation in one simulator only.
+* Training grid: 8,000–22,000 in 500-person steps, uptake 0–60% in 5-point steps, three events and two dispatch policies. Testing uses the midpoints of both continuous inputs. The tree chose an optimal plan in 1,952 of 2,016 held-out synthetic cases, counting ties. Largest shortfall was 243 people. The original film used two training-grid examples. The new 25-second film evaluates the model proposals directly. This measures interpolation in one simulator only.
 * The simulation omits junction spillback, transfers beyond fixed times, emissions, distributional impacts, construction costs, land and geology. Validate against observed counts, OD and travel times on separate days before drawing local conclusions. [Auckland Transport data](https://at.govt.nz/about-us/at-data-sources/) and the [government crossing study](https://www.transport.govt.nz/area-of-interest/auckland/waitemata-harbour-connections) are context only.
 
 ## Build
@@ -47,10 +49,10 @@ npm run build
 npm run smoke
 ```
 
-The build creates out/Auckland2040.html. The smoke check uses local Chrome on Windows. Both Chrome tools accept a CHROME environment variable pointing to the browser executable. The render tool opens a temporary offline profile with a loopback-only frame receiver. Keep out/ local. For the film use Python 3 with NumPy, FFmpeg with libx264 and Chrome with WebGL 2.
+The build creates out/Auckland2040.html. The smoke check uses local Chrome on Windows. Both Chrome tools accept a CHROME environment variable pointing to the browser executable. The render tool opens a temporary offline profile with a loopback-only frame receiver. Keep out/ local. For the original cut use Python 3 with NumPy, FFmpeg with libx264 and Chrome with WebGL 2.
 
 ```sh
-node tools/render.mjs 0:450 1080 1920
+ORIGINAL_FILM=1 node tools/render.mjs 0:450 1080 1920
 python tools/score.py
 ffmpeg -framerate 30 -i out/frames/%04d.jpg -i out/score.wav -c:v libx264 -pix_fmt yuv420p -crf 16 -preset fast -af volume=-2.5dB -c:a aac -b:a 224k -movflags +faststart -t 15 out/Auckland2040-LinkedIn.mp4
 ```

@@ -12,7 +12,12 @@ const frames = list.includes(':')
   : list.split(',').map(Number);
 const w = Number(width),
   h = Number(height),
-  dir = 'out/frames';
+  dir =
+    process.env.PULSE === '1'
+      ? 'out/pulse/frames'
+      : process.env.RUSH_FOLDER === '1'
+        ? 'out/morning/frames'
+        : 'out/frames';
 fs.mkdirSync(dir, { recursive: true });
 let idx = 0,
   chrome;
@@ -57,7 +62,11 @@ const stop = (n) => {
   setTimeout(() => process.exit(n), 250);
 };
 server.listen(0, '127.0.0.1', () => {
-  const url = 'http://127.0.0.1:' + server.address().port + '/render';
+  const url =
+    'http://127.0.0.1:' +
+    server.address().port +
+    '/render' +
+    (process.env.RUSH_FOLDER === '1' ? '#short' : process.env.ORIGINAL_FILM === '1' ? '#original' : '');
   chrome = spawn(
     process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe',
     [
