@@ -1,0 +1,21 @@
+[
+  {
+    "file": "pilot.mp4",
+    "model": "Wan 2.7",
+    "resolution": "720p",
+    "durationSeconds": 4,
+    "aspectRatio": "9:16",
+    "startFrame": "Yellow coupe at tyre height on a rainy bridge at sunset.",
+    "endFrame": "Aerial shot over the same coupe in a long queue of red lights on a curved bridge.",
+    "prompt": "One uninterrupted cinematic drone shot on a fictional Auckland harbour bridge, rain at dusk. Begin in motion at tyre height tracking the yellow sports coupe. At 0.4s the car brakes, the spinning rear wheel stops and bright red brake lights flare on wet asphalt. Immediately accelerate backwards and up over this same yellow coupe, revealing a breathtaking river of hundreds of brake lights winding across the bay. Convincing perspective, strong parallax, physically continuous camera movement. The same coupe stays in its lane and shrinks naturally below. Cars queue in left traffic, opposing traffic flows smoothly past. Hold the aerial reveal for the last 0.7 seconds, a ferry sails across the bay. Natural sound of a wet tyre hiss, brake squeak, fast air rush, then distant traffic. No music, lettering, graphics or voices."
+  },
+  {
+    "file": "speed.mp4",
+    "model": "Wan 3.0",
+    "resolution": "480p",
+    "durationSeconds": 4,
+    "aspectRatio": "9:16",
+    "startFrame": "Same opening frame as pilot.mp4.",
+    "prompt": "A cinematic automotive tracking shot, a different run with light free-flowing traffic. Start already in motion. The camera instantly whips right around the spinning rear wheel to track beside the SAME yellow sports coupe as it surges ahead along the open lane on the wet harbour bridge. Low side view at wheel height. Strong parallax, tyre spray streaking behind, red and gold neon reflections racing along the yellow bodywork. Leave the cars behind, streak past evenly spaced lamp posts. By the third second the camera drops back to reveal the whole yellow coupe speeding away along clear road in its own lane with only a few distant cars ahead, Auckland skyline and blue harbour at sunset. Realistic car physics, one continuous fast shot, no collisions, no lane changes, no titles or graphics. Sound of accelerating engine and wet road hiss, no music, no voices."
+  }
+]

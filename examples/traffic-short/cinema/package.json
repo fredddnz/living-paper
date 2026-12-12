@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "name": "living-paper-traffic-cinema",
+  "scripts": {
+    "render": "node check.mjs && remotion render src/index.jsx Traffic film-vertical.mp4 --codec=h264",
+    "test": "node check.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/media": "4.0.549",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549"
+  }
+}
