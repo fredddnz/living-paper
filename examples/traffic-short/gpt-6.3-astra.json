@@ -1,0 +1,1 @@
+{"cases":[{"cars":4000,"closed":65,"open":80,"choice":"CLOSE"},{"cars":2000,"closed":55,"open":40,"choice":"OPEN"},{"cars":3000,"closed":60,"open":60,"choice":"TIE"}],"threshold":3000,"below":"OPEN","above":"CLOSE"}
