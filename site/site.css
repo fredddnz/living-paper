@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:root{--ink:#122f28;--muted:#536660;--green:#087455;--line:#dae3de;--mint:#e3f4ea;--serif:Georgia,"Times New Roman",serif}
+:root{--ink:#071c36;--muted:#526477;--green:#086885;--line:#d8e4e8;--mint:#dff2f8;--serif:Georgia,"Times New Roman",serif}
 body{margin:0;color:var(--ink);font:16px/1.5 system-ui,sans-serif;background:#fcfdfb}
 button,input{font:inherit;color:inherit}
 a{color:inherit;text-decoration:none}
@@ -13,14 +13,9 @@ h1,h2,h3,p,figure{margin:0}
 h1,h2,h3{font:normal 40px/1.08 var(--serif);letter-spacing:-.04em}
 h3{font-size:30px}
 .wrap{width:min(90%,1160px);margin:auto}
-header{border-bottom:1px solid var(--line);background:white}
 nav,footer,.actions,.row,.ends,.fine,.library{display:flex;align-items:center}
 nav{height:78px;gap:34px;font-size:15px}
 .brand{display:flex;align-items:center;gap:11px;font:bold 28px/1 var(--serif);letter-spacing:-1.3px;margin-right:auto;white-space:nowrap}
-.mark{width:32px;height:32px;position:relative;display:block}
-.mark:before,.mark:after,.mark i{content:"";position:absolute;inset:8px 1px 1px;background:#075841;clip-path:polygon(0 33%,57% 0,100% 31%,48% 78%,0 59%);transform:rotate(-11deg)}
-.mark i{background:#1e9871;top:4px;bottom:5px}
-.mark:after{background:#62c79b;top:0;bottom:9px}
 .pill,#reset{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;min-height:44px;white-space:nowrap}
 .pill{border-radius:40px;padding:10px 20px;transition:background .18s,color .18s}
 .dark{background:#094d3c;color:white}
@@ -29,10 +24,7 @@ nav{height:78px;gap:34px;font-size:15px}
 .white:hover{background:var(--mint)}
 .tint{background:var(--mint);color:#095b43}
 .tint:hover{background:#c9ebd8}
-.intro{text-align:center;padding:clamp(36px,4vw,64px) 0 clamp(28px,3vw,46px)}
-h1{font-size:clamp(48px,6.1vw,86px);letter-spacing:-.057em}
 em,.sub{color:var(--green)}
-.intro p{font-size:clamp(16px,1.45vw,20px);margin:14px auto 0;color:var(--muted);letter-spacing:-.015em}
 .feature{border-radius:24px;overflow:hidden;background:white;box-shadow:0 0 0 1px #1939241a,0 10px 30px #123c2910}
 figure{position:relative;background:#174c4d;isolation:isolate;aspect-ratio:3.18;min-height:300px;color:white;display:flex;align-items:flex-end}
 figure img,figure:after{position:absolute;width:100%;height:100%;inset:0;z-index:-2;object-fit:cover;object-position:center 44%}
@@ -73,7 +65,9 @@ figure p{font-size:19px;letter-spacing:-.02em}
 #replay{color:var(--green)}
 #replay.mismatch{color:#9a410d}
 .fine button{min-height:32px;text-decoration:underline;text-underline-offset:3px}
-#experiments{padding:72px 0;scroll-margin-top:8px}
+#experiments{padding:clamp(32px,4vw,62px) 0;scroll-margin-top:8px}
+#more{margin-bottom:24px}
+.sub{color:var(--green)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:28px}
 .cover{display:block;position:relative;margin-bottom:22px}
 .cover:after{content:"";position:absolute;right:18px;bottom:18px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 2l14 8L4 18z' fill='%23094d3c'/%3E%3C/svg%3E") center/18px no-repeat;width:46px;height:46px;border-radius:50%;box-shadow:0 2px 10px #14321e22}
@@ -107,7 +101,6 @@ iframe{width:100%;height:calc(100% - 44px);border:0;display:block}
   .desktop{display:none}
   #replay{order:1;flex-basis:100%}
   nav{gap:20px;height:68px}
-  .intro p{max-width:470px}
   figcaption{padding:24px;flex-direction:column;align-items:flex-start;gap:14px}
   figure{min-height:350px;aspect-ratio:auto}
   figure img{object-position:64% center}
@@ -128,29 +121,66 @@ iframe{width:100%;height:calc(100% - 44px);border:0;display:block}
 }
 @media(max-width:540px){
   .brand{font-size:22px;gap:6px}
-  .mark{width:25px;height:27px}
   nav{height:62px;font-size:13px;gap:8px}
   nav button{width:40px;height:44px}
   nav button span{display:none}
   nav button:before{content:"?";display:inline-block;width:20px;line-height:20px;border:1.6px solid;border-radius:50%;font-size:14px}
-  nav .pill{font-size:14px;padding:8px 13px;gap:5px}
-  nav svg{display:none}
-  h1{font-size:clamp(42px,11vw,54px);max-width:8em;margin:auto}
   .fine{font-size:12px;padding-inline:16px}
-  .intro{padding:22px 0 20px}
   figure{min-height:294px}
   figure h2{font-size:clamp(36px,11vw,48px)}
   figcaption{padding:20px}
-  .intro p{font-size:16px;line-height:1.4}
   .eyebrow{font-size:11px}
   dialog{padding:24px}
 }
 @media(max-width:380px){
   nav{gap:8px}
   .brand{font-size:20px}
-  .mark{width:22px;height:24px}
-  nav .pill{padding:6px 9px}
   .fine{flex-wrap:wrap}
   .controls,.results{font-size:14px}
+}
+.sky{position:relative;isolation:isolate;overflow:hidden;background:#011533;color:white}
+.sky:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(#011333aa,transparent 20%),url('./media/flight.jpg') center bottom/100% 100% no-repeat}
+#air{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.sky nav{height:84px;border-bottom:1px solid #cee9ff29}
+.sky nav a:hover,.sky nav button:hover{color:#ace4ff}
+.brand svg{width:40px;height:33px;stroke:none}
+.glass{color:white;border:1px solid #ddf4ff77;background:#bfe8ff0d;backdrop-filter:blur(10px)}
+.glass:hover{background:#bfe8ff2b;color:white}
+.sky nav .glass{min-height:40px;padding:7px 24px}
+.takeoff{padding:clamp(38px,4.7vw,96px) 0 clamp(60px,6.2vw,130px)}
+.takeoff h1{font-size:clamp(68px,7.2vw,128px);line-height:.96;letter-spacing:-.059em}
+.takeoff em{color:#a5e3ff;font-weight:normal}
+.takeoff p{max-width:min(41vw,425px);margin:24px 0 30px;color:#e2efff;font-size:clamp(17px,1.43vw,21px);line-height:1.46;letter-spacing:-.012em;text-wrap:pretty}
+.launch{display:flex;gap:14px}
+.launch .pill{font-size:16px;min-height:52px;padding:12px 25px}
+#intake{margin:15px 0 0;font-size:14px;color:#d3e7fb;max-width:445px;text-shadow:0 1px 5px #001633}
+#drop:not([hidden]){position:fixed;inset:12px;border:2px dashed #9be2ff;display:grid;place-items:center;background:#011533eb;z-index:10;border-radius:20px;font:normal clamp(26px,5vw,70px) var(--serif);pointer-events:none}
+.launch button:disabled{opacity:.65;cursor:progress}
+@media(min-width:761px) and (max-width:1150px){
+  .sky nav{gap:20px}
+  .sky:before{background-size:cover,110% auto;background-position:center,41% bottom}
+  .sky nav{height:72px}
+  .takeoff h1{font-size:7.6vw}
+  .takeoff{padding:36px 0 52px}
+  .takeoff p{margin:16px 0 20px}
+  .launch .pill{font-size:15px;padding:10px 16px}
+}
+@media(max-width:760px){
+  .sky nav{height:64px}
+  .sky nav .glass{padding:7px 16px}
+  .brand svg{width:30px;height:27px}
+  .sky:before{top:63px;bottom:auto;height:clamp(200px,73vw,388px);background:linear-gradient(#011533,transparent 12%,transparent 65%,#011533),url('./media/flight.jpg') 100% 0/auto 100% no-repeat}
+  .takeoff{padding:clamp(166px,62vw,334px) 0 33px;text-align:center}
+  .takeoff h1{font-size:clamp(48px,12.9vw,72px);text-wrap:balance}
+  .takeoff p{max-width:390px;margin:16px auto 22px;font-size:16px}
+  .launch{justify-content:center;gap:10px}
+  .launch .pill{min-height:46px;font-size:15px;padding:10px clamp(12px,4vw,24px)}
+  #intake{margin:12px auto 0;font-size:13px}
+}
+@media(max-width:365px){.launch .pill{font-size:14px;padding-inline:10px;gap:5px}}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes arrive{from{opacity:0;transform:translateY(16px);filter:blur(4px)}}
+  .takeoff>*{animation:arrive .72s both cubic-bezier(.22,.73,.24,1)}
+  .takeoff p{animation-delay:.1s}.takeoff .launch{animation-delay:.18s}#intake{animation-delay:.24s}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

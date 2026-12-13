@@ -58,7 +58,7 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
 // One page of the PDF in a fixed-size window. When a quote is given and found on the page, its
 // words are highlighted and the view glides from the whole page to those words.
-export function pageView(session, pageNumber, { quote = '', width, height, animate = true, minLength } = {}) {
+export function pageView(session, pageNumber, { quote = '', width, height, animate = true, focus = true, minLength } = {}) {
   const sheet = h('div', { class: 'pv-sheet' });
   const el = h('div', {
     class: 'pv', style: `width:${width}px;height:${height}px`, 'data-testid': 'page-view', 'data-page': pageNumber,
@@ -89,6 +89,7 @@ export function pageView(session, pageNumber, { quote = '', width, height, anima
     if (boxes && !cancelled) {
       el.setAttribute('aria-label', `Page ${pageNumber} of the paper, highlighting: ${quote}`);
       for (const b of boxes) sheet.append(h('div', { class: 'pv-mark', style: `left:${b.x * k}px;top:${b.y * k}px;width:${b.w * k}px;height:${b.h * k}px` }));
+      if (!focus) return { found: true };
       const left = Math.min(...boxes.map((b) => b.x));
       const right = Math.max(...boxes.map((b) => b.x + b.w));
       const top = Math.min(...boxes.map((b) => b.y));

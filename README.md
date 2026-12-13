@@ -14,13 +14,21 @@ Living Paper turns research findings into experiments readers can play, change a
 
 ## Preview the playable homepage
 
-![Browser screenshot of the Auckland 2040 experiment](acceptance/playable-site.jpg)
+![Browser screenshot of the paper crane homepage and its two playback options](acceptance/playable-site.jpg)
 
 The new homepage is available in the source build. The hosted demo above still opens Battery Trader.
 
 1. Run `npm run build:site`, then serve the generated folder with `python -m http.server 4498 --bind 127.0.0.1 --directory dist`. Open [the static homepage](http://127.0.0.1:4498/).
-2. Move **Drivers switching to buses** from 25% to 15%. The bus tunnel's lead of 44 on-time arrivals becomes a road tunnel lead of 206. Reset and restrict the bridge to see the lead change to 781.
-3. Select **Share result** and open the link in another browser. Each browser runs the [same queue model](examples/auckland-2040/src/model.mjs) locally and compares its two late counts with the link. Links are editable and do not prove authorship. A localhost link works on that computer only.
+2. Select **Play sample**, then **Try the equation**. Change the release height to 100 cm and watch the first rebound reach 64 cm. The animation is specific to this teaching note. Other supported equations show a plot of the expression as one input varies.
+3. Drop a PDF onto the homepage. PDF.js reads the document locally. A copy stays in this browser's IndexedDB on this origin. Select **Open reader** for the source viewer, local voice options and author tools.
+4. In the Auckland experiment, move **Drivers switching to buses** from 25% to 15%. The bus tunnel's lead of 44 on-time arrivals becomes a road tunnel lead of 206. Reset and restrict the bridge to see the lead change to 781.
+5. Select **Share result** and open the link in another browser. Each browser runs the [same queue model](examples/auckland-2040/src/model.mjs) locally and compares its two late counts with the link. Links are editable and do not prove authorship. A localhost link works on that computer only.
+
+### What can play?
+
+[Local extraction](public/core/reading.js) looks for evidence on up to 32 pages. The [film planner](public/core/film.js) uses the same scenes as the reader. It offers a page tour of up to ten pages if no suitable passage is available. Other modes show original passages, reported data or an interactive equation. The [player](public/ui/film.js) uses the restricted expression evaluator and renders one source page at a time. It does not execute code from a PDF.
+
+Text extraction can miss columns, math notation and context. There is no OCR or automatic reconstruction of an entire study. Check the original page before relying on a calculation. Scans, locked PDFs and browser storage limits can restrict playback. The static homepage makes no AI drafting requests.
 
 These are synthetic trips for teaching. [Model assumptions and map credits](examples/auckland-2040/README.md) cover the 3D view. The illustrated covers are AI-generated. The screenshot above shows the running interface.
 

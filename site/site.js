@@ -62,6 +62,9 @@ $('reset').onclick = () => {
 };
 render();
 window.addEventListener('pageshow', render);
+if (params.has('late') && !location.hash) {
+  $('lab').scrollIntoView({block:'center'});
+}
 
 for (const button of document.querySelectorAll('[data-dialog]')) {
   button.onclick = () => $(button.dataset.dialog).showModal();

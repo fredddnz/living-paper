@@ -6,29 +6,45 @@
   <meta name="description" content="Try a research experiment in your browser. Test a tunnel design, trade battery power or explore a paper on your own device.">
   <title>Living Paper · Research you can play</title>
   <link rel="stylesheet" href="./site.css">
+  <link rel="stylesheet" href="./film.css">
+  <link rel="preload" as="image" href="./media/flight.jpg">
   <script type="module" src="./site.js"></script>
+  <script type="module" src="./flight.js"></script>
 </head>
 <body>
-  <header>
+  <header class="sky">
+    <canvas id="air" aria-hidden="true"></canvas>
     <nav class="wrap" aria-label="Main">
-      <a href="./" class="brand"><span class="mark" aria-hidden="true"><i></i></span>Living Paper</a>
+      <a href="./" class="brand"><svg viewBox="0 0 42 36" aria-hidden="true"><path fill="#fff" d="M1 14 16 10 22 17 39 1 29 24 22 26 13 14Z"/><path fill="#94dfff" d="M16 10 27 3 22 17ZM22 26 41 20 19 34Z"/></svg>Living Paper</a>
       <a href="#experiments" class="desktop">Experiments</a>
       <button data-dialog="guide" aria-label="How it works"><span>How it works</span></button>
       <a class="desktop" href="https://github.com/fredddnz/living-paper">GitHub</a>
-      <a class="pill dark" href="./app.html#/">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
-        Open PDF
-      </a>
+      <a class="pill glass" href="./app.html#/">Library</a>
     </nav>
+    <div class="wrap takeoff">
+      <h1>Press <em>play</em><br>on research.</h1>
+      <p>Turn a PDF into a guided story. Trace each passage to its page and try supported equations.</p>
+      <div class="launch">
+        <input id="local-paper" type="file" accept=".pdf,application/pdf" hidden>
+        <button id="choose" class="pill white">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+          Open a PDF
+        </button>
+        <button id="sample" class="pill glass">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8L6 20Z" fill="currentColor"/></svg>
+          Play sample
+        </button>
+      </div>
+      <div id="intake" role="status">Drop a PDF anywhere. It stays in this browser.</div>
+    </div>
+    <div id="drop" hidden>Drop one PDF to play</div>
   </header>
   <main class="wrap">
-    <div class="intro">
-      <h1>Research you can <em>play.</em></h1>
-      <p>Change a variable, watch the outcome and share a result anyone can reproduce.</p>
-    </div>
+    <section id="experiments" aria-labelledby="more">
+    <h2 id="more">Play an experiment</h2>
     <article class="feature" aria-labelledby="auckland">
       <figure>
-        <img src="./media/harbour.jpg" width="2021" height="778" fetchpriority="high" alt="Miniature illustration of buses and cars crossing Auckland Harbour toward the city skyline">
+        <img src="./media/harbour.jpg" width="2021" height="778" alt="Miniature illustration of buses and cars crossing Auckland Harbour toward the city skyline">
         <figcaption>
           <div>
             <span class="eyebrow"><span class="dot"></span> Interactive simulation</span>
@@ -74,8 +90,6 @@
         <button data-dialog="notes">Model notes</button>
       </div>
     </article>
-    <section id="experiments" aria-labelledby="more">
-      <h2 id="more">More experiments</h2>
       <div class="grid">
         <article>
           <a href="./app.html#/trader">
@@ -109,9 +123,9 @@
   <dialog id="guide" aria-labelledby="guide-title">
     <button class="close" aria-label="Close">×</button>
     <h2 id="guide-title">How it works</h2>
-    <p><b>1. Predict.</b> Imagine you’re choosing between two tunnels. Which would you build?</p>
-    <p><b>2. Test.</b> Move the slider from 25% to 15%. Both plans run again in your browser. Watch which one leaves fewer people late.</p>
-    <p><b>3. Share.</b> Send the result link to a friend. Their browser runs the model using your settings.</p>
+    <p><b>1. Open a PDF.</b> Your browser saves a local copy and looks for passages, values and simple equations across up to 32 pages.</p>
+    <p><b>2. Play.</b> Follow excerpts back to the original page. Try an equation when one is recognized. Image-only files get a page tour. A guided reading cannot reproduce a whole study.</p>
+    <p><b>3. Test a model.</b> In the Auckland experiment below, change bus uptake from 25% to 15%. Share a link so a friend can re-run both plans.</p>
     <p>For a signed challenge, play Battery Trader below and publish your trade under a display name.</p>
   </dialog>
   <dialog id="notes" aria-labelledby="notes-title">
