@@ -12,6 +12,20 @@ Living Paper turns research findings into experiments readers can play, change a
 2. Select **Challenge on another period**, play a different market or enter your own prices, then publish your finding under a display name.
 3. Download the challenge. A second reader opens the file in a fresh browser and selects **Re-run on this device** to compare the recorded and recomputed profits. [Try a ready-made challenge](acceptance/trader-chrome/late-rally-challenge.lpaper.json)
 
+## Preview the playable homepage
+
+![Browser screenshot of the Auckland 2040 experiment](acceptance/playable-site.jpg)
+
+The new homepage is available in the source build. The hosted demo above still opens Battery Trader.
+
+1. Run `npm run build:site`, then serve the generated folder with `python -m http.server 4498 --bind 127.0.0.1 --directory dist`. Open [the static homepage](http://127.0.0.1:4498/).
+2. Move **Drivers switching to buses** from 25% to 15%. The bus tunnel's lead of 44 on-time arrivals becomes a road tunnel lead of 206. Reset and restrict the bridge to see the lead change to 781.
+3. Select **Share result** and open the link in another browser. Each browser runs the [same queue model](examples/auckland-2040/src/model.mjs) locally and compares its two late counts with the link. Links are editable and do not prove authorship. A localhost link works on that computer only.
+
+These are synthetic trips for teaching. [Model assumptions and map credits](examples/auckland-2040/README.md) cover the 3D view. The illustrated covers are AI-generated. The screenshot above shows the running interface.
+
+Run `npm run e2e:site` after building to check the site under a subpath in Chrome with WebGL 2. Set `LP_BROWSER=msedge` to use Edge.
+
 ## Where to read the code
 
 | Start here | What to look for |

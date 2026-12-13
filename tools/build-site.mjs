@@ -13,6 +13,8 @@ await copy('public', '.');
 const shell = await readFile(path.join(root, 'public/index.html'), 'utf8');
 await writeFile(path.join(out, 'app.html'), shell.replace('<head>', '<head>\n  <meta name="living-paper-host" content="static">'));
 await copy('site', '.');
+await copy('examples/auckland-2040/src/model.mjs', 'harbour-model.mjs');
+await copy('examples/auckland-2040/Auckland2040.html', 'auckland.html');
 await mkdir(path.join(out, 'samples'), { recursive: true });
 const samples = JSON.parse(await readFile(path.join(root, 'samples/index.json'), 'utf8'));
 for (const name of ['index.json', 'bounce-note.pdf', ...samples.map(sample => sample.file)]) {
