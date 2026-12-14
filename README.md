@@ -52,6 +52,8 @@ Run `npm run e2e:site` after building to check the site under a subpath in Chrom
 
 ## Development previews
 
+**Planned next step.** [Predict a finding](docs/superpowers/specs/2026-12-15-paper-predictions.md) asks a reader to compare two methods under the same condition before revealing the source. The [implementation plan](docs/superpowers/plans/2026-12-15-paper-predictions.md) and [24 synthetic cases](docs/superpowers/specs/prediction-cases.v1.json) define the proposed tests. This feature is awaiting implementation and acceptance.
+
 Two public proposals extend the same idea. The [Auckland transport experiment](https://github.com/fredddnz/living-paper/pull/2) lets readers change bus uptake and compare simulated arrivals. The [multi-paper comparison](https://github.com/fredddnz/living-paper/pull/1) shows what happens when a reader removes a source. The live demo above opens Battery Trader.
 
 ## The idea
