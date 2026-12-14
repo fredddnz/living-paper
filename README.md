@@ -1,16 +1,23 @@
 # Living Paper
 
-Living Paper turns research findings into experiments readers can play, change and independently re-run.
+**Can a better forecast lead to a worse decision?** This one-minute game simulates three hours of battery trading. In the opening round, the forecast with the smaller average error loses $10. The other earns $30. Change the prices and see when the answer flips.
 
-**[Live Demo · One-Minute Battery Trader](https://living-paper.zhengfucheng0506.chatgpt.site/app.html#/trader)** · [Project website](https://living-paper.zhengfucheng0506.chatgpt.site/)
+**[Play One-Minute Battery Trader](https://living-paper.zhengfucheng0506.chatgpt.site/app.html#/trader)** · [Explore the library](https://living-paper.zhengfucheng0506.chatgpt.site/) · [See a replay check](ACCEPTANCE.md)
 
-[![A real trade in Living Paper. Forecast B sells in hour three, with a ten-dollar loss.](site/media/battery-trader.png)](https://living-paper.zhengfucheng0506.chatgpt.site/app.html#/trader)
+**My role** · [Fucheng Zheng](https://github.com/fredddnz) · Independent research software  
+I designed the experiment around a second reader. They can open a small file in a fresh browser, rerun the calculation and compare it with the author’s result. I used AI-assisted development to build the reader and the checks.
+
+[![Battery Trader with fictional prices. Forecast B sells in hour three, with a ten-dollar loss.](site/media/battery-trader.png)](https://living-paper.zhengfucheng0506.chatgpt.site/app.html#/trader)
 
 ## Try it
 
-1. Choose a forecast and press **Settle trade**. The chart reveals the actual prices. In the opening round, A earns $30 and B loses $10 even though B has the smaller average forecast error.
+1. Choose a forecast and press **Settle trade**. The chart reveals the simulated prices. Compare the sale hour each forecast selected with the price at that hour.
 2. Select **Challenge on another period**, play a different market or enter your own prices, then publish your finding under a display name.
 3. Download the challenge. A second reader opens the file in a fresh browser and selects **Re-run on this device** to compare the recorded and recomputed profits. [Try a ready-made challenge](acceptance/trader-chrome/late-rally-challenge.lpaper.json)
+
+## What happens if a result changes?
+
+In a [recorded browser test](acceptance/trader-chrome/results.json), a file claimed a $41 profit on a $40 trade. The reader recalculated the profit and flagged the mismatch. A damaged file failed a separate integrity check. These checks establish whether the calculation agrees with the recorded inputs. The prices are fictional and the byline is self-declared.
 
 ## Preview the playable homepage
 
@@ -42,6 +49,10 @@ Run `npm run e2e:site` after building to check the site under a subpath in Chrom
 | [Reader controls](public/ui/scenario-round.js) and [scenario publication](public/core/scenario-challenge.js) | How another paper can reuse the choice, byline and result comparison. |
 | [Work files and independent verification](public/core/pkg.js) | How an edition carries its assumptions, formulas, parent and recorded runs to a new browser. |
 | [Browser acceptance](e2e/trader.mjs) | The handoff from author to challenger to verifier, including a recorded result that disagrees with the calculation. |
+
+## Development previews
+
+Two public proposals extend the same idea. The [Auckland transport experiment](https://github.com/fredddnz/living-paper/pull/2) lets readers change bus uptake and compare simulated arrivals. The [multi-paper comparison](https://github.com/fredddnz/living-paper/pull/1) shows what happens when a reader removes a source. The live demo above opens Battery Trader.
 
 ## The idea
 
