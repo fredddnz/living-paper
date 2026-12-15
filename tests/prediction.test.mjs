@@ -78,5 +78,31 @@ test('unrelated strings and decimals', async () => {
     ]
   });
   const candidate = compilePrediction(ev);
+  assert.equal(candidate.question.orderedLabels[0], 'Elm'); assert.equal(candidate.solution.left, 1.115); assert.equal(candidate.solution.right, 1.111);
   assert.strictEqual(candidate.solution.gap, '0.004 kWh');
+});
+
+test('refuse unit-conflict for MAE in kg', () => {
+  const result = compilePrediction(buildEvidence({ caption: 'Table 1. MAE in kg for the same 10 stores.' }));
+  assert.strictEqual(result.ok, false);
+});
+
+test('refuse unit-conflict for Error rate without %', () => {
+  const result = compilePrediction(buildEvidence({ caption: 'Table 1. Error rate for the same 70 images.' }));
+  assert.strictEqual(result.ok, false);
+});
+
+test('refuse condition-mismatch for multiple months', () => {
+  const result = compilePrediction(buildEvidence({ caption: 'Table 1. MAE for the same 80 homes in May and June respectively.' }));
+  assert.strictEqual(result.ok, false);
+});
+
+test('refuse interval for confidence interval', () => {
+  const result = compilePrediction(buildEvidence({ caption: 'Table 1. MAE confidence interval for the same 15 cities.' }));
+  assert.strictEqual(result.ok, false);
+});
+
+test('reject ambiguous row with beats', () => {
+  const result = compilePrediction(buildEvidence({ rows: [['Test', 'Alpha beats Beta', '1'], ['Test', 'Other', '2']] }));
+  assert.strictEqual(result.ok, false);
 });

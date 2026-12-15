@@ -182,6 +182,39 @@ function parseTable(lines, index, page) {
 
   if (!/\bsame\s+[1-9]\d*\s+[a-z]/i.test(caption)) return 'missing-denominator';
 
+  const metricLower = metric.toLowerCase();
+  const unitLower = unit.toLowerCase();
+  const captionLower = caption.toLowerCase();
+
+  if (metricLower === 'error rate' && unitLower !== '%') {
+    return 'unit-conflict';
+  }
+
+  const isMAE = captionLower.includes('mean absolute error') || captionLower.includes('mae');
+  const isSME = captionLower.includes('signed mean error');
+  const isErrorRate = captionLower.includes('error rate');
+
+  if (isMAE && metricLower !== 'mean absolute error' && metricLower !== 'mae') {
+    return 'condition-mismatch';
+  }
+  if (isSME && metricLower !== 'signed mean error') {
+    return 'condition-mismatch';
+  }
+  if (isErrorRate && metricLower !== 'error rate') {
+    return 'condition-mismatch';
+  }
+
+  if (captionLower.includes('95% ci') || captionLower.includes('confidence interval') || captionLower.includes('lower bound') || captionLower.includes('upper bound')) {
+    return 'interval';
+  }
+
+  const conflictPhrases = ['not the same', 'versus', 'instead of', 'compared with'];
+  const hasConflictPhrase = conflictPhrases.some(p => captionLower.includes(p));
+  const monthNames = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+  const distinctMonths = new Set(monthNames.filter(m => captionLower.includes(m)));
+
+  if (hasConflictPhrase || distinctMonths.size > 1) return 'condition-mismatch';
+
   const unitWords = ['kWh', 'kW', 'kg', 'ms', 'km'];
   for (const match of caption.matchAll(new RegExp(`\\b(${unitWords.join('|')})\\b`, 'g'))) {
     if (match[1] !== unit) return 'unit-conflict';
@@ -210,6 +243,17 @@ function parseTable(lines, index, page) {
     if (!/^[a-zA-Z0-9\s\-]+$/.test(splitText) || !/^[a-zA-Z0-9\s\-]+$/.test(methodText)) return 'ambiguous-row';
     if (splitText.length > 36 || methodText.length > 36) return 'ambiguous-row';
     if (!/^[a-zA-Z]/.test(splitText) || !/^[a-zA-Z]/.test(methodText)) return 'ambiguous-row';
+
+    const combinedLabels = (methodText + ' ' + splitText).toLowerCase();
+    const ambiguousWords = ['lose', 'lost', 'wins', 'winning', 'winner', 'superior', 'inferior', 'outperforms', 'lowest', 'highest', 'better', 'worse', 'beats', 'smaller', 'larger', 'equal', 'tie', 'best', 'worst'];
+    const hasAmbiguousWord = ambiguousWords.some(word => {
+      const regex = new RegExp(`\\b${word}\\b`, 'i');
+      return regex.test(combinedLabels);
+    });
+
+    if (hasAmbiguousWord) {
+      return 'ambiguous-row';
+    }
 
     const valMatch = valueText.match(/^([+-]?\d{1,8})(?:\.(\d{1,6}))?\s*([a-zA-Z%]+)?$/);
     if (!valMatch) return 'ambiguous-row';
@@ -242,6 +286,14 @@ function parseTable(lines, index, page) {
 
   const methods = [...new Set(rows.map(r => r.method))];
   if (methods.length !== 2) return 'missing-pair';
+
+  if (methods.length > 0) {
+    const methodNames = methods.map(m => m.toLowerCase());
+    const uniqueNames = new Set(methodNames);
+    if (uniqueNames.size < methodNames.length) {
+      return 'ambiguous-row';
+    }
+  }
 
   const splits = [...new Set(rows.map(r => r.split))];
   for (const s of splits) {

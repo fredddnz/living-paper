@@ -613,3 +613,61 @@ button.pred-x { min-width: 44px; height: 44px; }
   .pred-options label { min-height: 44px; }
   .pred-row { margin-bottom: 12px; }
 }
+
+@media (min-width: 721px) and (max-height: 790px) {
+  .pred-wrap {
+    padding: 12px 22px;
+  }
+
+  .pred-head {
+    margin-bottom: 8px;
+  }
+
+  .pred-copy > h2 {
+    font-size: clamp(24px, 2.1vw, 30px);
+    margin-bottom: 8px;
+  }
+
+  p.pred-meta {
+    margin: 0 0 8px;
+  }
+
+  fieldset.pred-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin: 0 0 8px;
+  }
+
+  fieldset.pred-options label {
+    min-width: 0;
+    min-height: 44px;
+    font-size: 14px;
+    padding: 4px 6px;
+    gap: 5px;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .pred-copy > button {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+
+  .pred-foot {
+    margin-top: 8px;
+    padding-top: 4px;
+  }
+
+  .pred-plot {
+    padding: 16px;
+  }
+
+  .pred-live:empty {
+    display: none;
+  }
+
+  .pred-result {
+    margin: 0 0 8px;
+  }
+}
