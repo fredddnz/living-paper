@@ -82,7 +82,7 @@ export function playFilm(session, story, readerURL, signal) {
   });
   const back = action('back','Previous',()=>jump(index-1));
   const next = action('next','Next',()=>jump(index+1));
-  const close = action('close','×',()=>dialog.close());
+  const close=action('close','×',()=>{dialog.close(); dialog.remove();});
   close.setAttribute('aria-label','Close player');
   const reader = readerURL ? h('a',{href:readerURL},'Open reader') : action('return','Back to reader',()=>dialog.close());
   const body = h('div',{class:'film-body'},copy,page);

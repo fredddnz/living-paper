@@ -40,6 +40,7 @@ export async function openPdf(buffer) {
     enableXfa: false,
   });
   const doc = await task.promise;
+  const language = await doc.getMetadata().then(({info})=>info?.Language||'').catch(()=>'');
   const layouts = new Map();
   const widthsByPage = new Map();
 
@@ -93,7 +94,7 @@ export async function openPdf(buffer) {
   }
 
   return {
-    pages: doc.numPages,
+    pages: doc.numPages, language,
     async metadata() {
       const { info } = await doc.getMetadata();
       return { title: info?.Title || '', author: info?.Author || '' };

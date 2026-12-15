@@ -7,6 +7,7 @@
   <title>Living Paper · Research you can play</title>
   <link rel="stylesheet" href="./site.css">
   <link rel="stylesheet" href="./film.css">
+  <link rel="stylesheet" href="./prediction.css">
   <link rel="preload" as="image" href="./media/flight.jpg">
   <script type="module" src="./site.js"></script>
   <script type="module" src="./flight.js"></script>
@@ -35,7 +36,9 @@
           Play sample
         </button>
       </div>
-      <div id="intake" role="status">Drop a PDF anywhere. It stays in this browser.</div>
+      <button type="button" id="try-prediction">Try a prediction · Synthetic PDF</button>
+      <button id="cancel-index" hidden>Cancel</button>
+      <div id="intake" role="status">PDFs are saved in this browser only.</div>
     </div>
     <div id="drop" hidden>Drop one PDF to play</div>
   </header>

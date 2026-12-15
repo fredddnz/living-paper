@@ -2,48 +2,154 @@
 const $ = id => document.getElementById(id);
 const file = $('local-paper');
 let busy = false;
-async function open(files) {
-  if (busy || document.querySelector('dialog[open]')) return;
+let activeController = null;
+
+if (location.hash.startsWith('#predict/')) {
+  $('intake').textContent = 'Choose your matching PDF to replay this prediction.';
+}
+async function open(files, isPrediction = false) {
+  if (document.querySelector('dialog[open]')) return;
   const status = $('intake');
   if (files && files.length !== 1) {
     status.textContent = 'Choose one PDF here, or open up to ten together in the Library.';
     return;
   }
+  activeController?.abort();
+  $('cancel-index').hidden = false;
+  if (location.hash.startsWith('#predict/') && (isPrediction || !files)) history.replaceState(null, '', location.pathname);
   busy = $('choose').disabled = $('sample').disabled = true;
   status.textContent = 'Opening the PDF in this browser…';
+
+  const controller = new AbortController();
+  activeController = controller;
+  const signal = controller.signal;
+
   let session;
   try {
-    const [{ keepPaper }, { readSession, playFilm }] = await Promise.all([
+    const [{ openPaper }, { readSession, playFilm }] = await Promise.all([
       import('./ui/paper.js'), import('./ui/film.js')
     ]);
+
     let selected = files?.[0];
     if (!selected) {
       const res = await fetch('./samples/bounce-note.pdf');
       if (!res.ok) throw Error('Sample unavailable. Try a local PDF.');
       selected = new File([await res.blob()], 'How high will the ball bounce.pdf', {type: 'application/pdf'});
     }
+
     if (await selected.slice(0,5).text() !== '%PDF-') throw Error('Choose a PDF file to play.');
-    session = await keepPaper(selected);
-    const story = await readSession(session, undefined, (n,total) => {
-      status.textContent = 'Looking for passages and equations · ' + n + ' / ' + total;
-    });
-    status.textContent = 'Saved in your local library. Open another PDF anytime.';
-    await playFilm(session, story, './app.html#/paper/' + session.sha256);
+
+    session = await openPaper(await selected.arrayBuffer(), selected.name);
+
+    signal.throwIfAborted();
+      const fragment = location.hash.startsWith('#predict/') ? location.hash : '';
+      if (fragment) {
+        const { preflightInvitation } = await import('./core/prediction-invite.js');
+        const result = await preflightInvitation(fragment, session.sha256);
+        if (!result.ok) {
+          status.textContent = 'Different file or unsupported invitation. Choose the matching PDF.';
+          return;
+        }
+      }
+    // Build evidence
+    const evidence = {pages:[],language:session.pdf.language};
+    const maxPages = Math.min(32, session.pages);
+    for (let n = 1; n <= maxPages; n++) {
+      if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
+      status.textContent = `Indexing page ${n} of ${maxPages}...`;
+      try { const layout = await session.pdf.layout(n); evidence.pages.push({page:n,items:layout.items}); } catch { evidence.pages.push({page:n,items:[]}); } signal.throwIfAborted();
+    }
+
+    const { compilePrediction } = await import('./core/prediction.js');
+    const candidate = compilePrediction(evidence);
+
+    if (fragment) {
+        const { checkInvitation } = await import('./core/prediction-invite.js');
+        const result = await checkInvitation(fragment, session.sha256, candidate);
+        if (!result.ok) {
+          status.textContent = 'The question has changed. Get a new invitation.';
+          return;
+        }
+      }
+      signal.throwIfAborted();
+    // Persist via store
+    let store;
+    try {
+      store = await import('./store.js');
+      await store.put('papers', {
+        id: session.sha256,
+        fileName: selected.name,
+        size: selected.size,
+        pages: session.pages,
+        blob: selected,
+        addedAt: new Date().toISOString()
+      });
+    } catch (e) {
+      store = null;
+    }
+
+    signal.throwIfAborted();
+      $('cancel-index').hidden = true;
+      status.textContent = store ? 'Saved locally.' : 'In memory only.';
+      if (candidate.ok) {
+        const { mountPrediction } = await import('./ui/prediction.js');
+        signal.throwIfAborted();
+        const result = await mountPrediction({
+          session,
+          evidence,
+          candidate,
+          signal,
+          onForget: () => store?.del('papers', session.sha256)
+        });
+        if (result === 'forgot') {
+          status.textContent = 'File forgotten.';
+          return;
+        }
+        if (result !== 'read') return;
+      }
+      if (!candidate.ok) {
+        status.textContent = `${candidate.reason.replace(/-/g, ' ')} (examined pages 1-${maxPages})`;
+      }
+      const story = await readSession(session, signal);
+      signal.throwIfAborted();
+      await playFilm(session, story, store ? './app.html#/paper/' + session.sha256 : null, signal);
   } catch (error) {
-    status.textContent = error.name === 'PasswordException' ? 'Open an unlocked copy of the PDF.' :
-      error.name === 'QuotaExceededError' ? 'This browser has no storage left for this PDF.' :
-      'Could not open this file. ' + error.message;
+    if (activeController !== controller) return; if (signal.aborted) { status.textContent = 'Cancelled'; return; }
+    if (error.name === 'PasswordException') {
+      status.textContent = 'Open an unlocked copy of the PDF.';
+    } else if (error.name === 'QuotaExceededError') {
+      status.textContent = 'This browser has no storage left for this PDF.';
+    } else {
+      status.textContent = 'Could not open this file. ' + error.message;
+    }
   } finally {
-    busy = $('choose').disabled = $('sample').disabled = false;
+    if (activeController === controller) {
+      $('cancel-index').hidden = true;
+      busy = $('choose').disabled = $('sample').disabled = false;
+      activeController = null;
+    }
     await session?.pdf.close();
   }
 }
+
 $('choose').onclick = () => file.click();
 $('sample').onclick = () => open();
+$('try-prediction').onclick = async () => {
+  const { samplePdf } = await import('./core/prediction-sample.js');
+  const syntheticFile = new File([samplePdf()], 'Synthetic comparison.pdf', { type: 'application/pdf' });
+  open([syntheticFile], true);
+};
+$('cancel-index').onclick = () => {
+  if (activeController) {
+    activeController.abort();
+  }
+};
+
 file.onchange = () => {
   if (file.files.length) open([...file.files]);
   file.value = '';
 };
+
 window.addEventListener('dragover', e => {
   if (!e.dataTransfer.types.includes('Files')) return;
   e.preventDefault();
@@ -54,6 +160,17 @@ window.addEventListener('drop', e => {
   e.preventDefault();
   $('drop').hidden = true;
   open([...e.dataTransfer.files]);
+});
+
+window.addEventListener('hashchange', () => {
+  if (activeController) {
+    activeController.abort();
+  }
+});
+window.addEventListener('pagehide', () => {
+  if (activeController) {
+    activeController.abort();
+  }
 });
 
 // Little folds of paper catch the light in a shallow current around the pointer.
