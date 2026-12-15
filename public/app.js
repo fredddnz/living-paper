@@ -25,6 +25,17 @@ async function openVersion(view, id, ctx) {
 }
 
 const ROUTES = [
+  [/^#\/roads$/, async (view, m, ctx) => {
+    const index = await fetch('./samples/index.json');
+    if (!index.ok) throw new Error('Could not load the sample list.');
+    const sample = (await index.json()).find(s => /^add-a-road-to-the-city-[\w.-]+\.lpaper\.json$/.test(s.file));
+    if (!sample) throw new Error('Road experiment unavailable.');
+    const response = await fetch('./samples/' + sample.file);
+    if (!response.ok) throw new Error('Could not load the road experiment.');
+    const { log } = await svc.importPackageText(await response.text(), sample.file);
+    if (!log.head) throw new Error('The sample could not be verified.');
+    if (view.isConnected) return (await import('./ui/preview.js')).renderPlay(view, log.head, ctx);
+  }],
   [/^#\/trader$/, async (view, m, ctx) => (await import('./ui/battery-trader.js')).renderTrader(view, null, ctx)],
   [/^#\/evidence\/([\w-]+)$/, async (view, m, ctx) => {
     const version = await store.get('versions', m[1]);

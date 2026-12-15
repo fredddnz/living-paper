@@ -1,0 +1,87 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R] /Count 6 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 15 0 R >> >> >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 10 0 R /Resources << /Font << /F1 15 0 R >> >> >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 15 0 R >> >> >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 12 0 R /Resources << /Font << /F1 15 0 R >> >> >>
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 15 0 R >> >> >>
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 14 0 R /Resources << /Font << /F1 15 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 131 >>
+stream
+BT /F1 12 Tf 72 720 Td (Synthetic Educational Handout 1) Tj ET BT /F1 10 Tf 72 700 Td (This is a sample sentence for page 1.) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Length 131 >>
+stream
+BT /F1 12 Tf 72 720 Td (Synthetic Educational Handout 2) Tj ET BT /F1 10 Tf 72 700 Td (This is a sample sentence for page 2.) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Length 131 >>
+stream
+BT /F1 12 Tf 72 720 Td (Synthetic Educational Handout 3) Tj ET BT /F1 10 Tf 72 700 Td (This is a sample sentence for page 3.) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Length 131 >>
+stream
+BT /F1 12 Tf 72 720 Td (Synthetic Educational Handout 4) Tj ET BT /F1 10 Tf 72 700 Td (This is a sample sentence for page 4.) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Length 131 >>
+stream
+BT /F1 12 Tf 72 720 Td (Synthetic Educational Handout 5) Tj ET BT /F1 10 Tf 72 700 Td (This is a sample sentence for page 5.) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Length 661 >>
+stream
+BT /F1 12 Tf 60 720 Td (Table 2. Mean absolute error in kWh for the same 100 homes in May.) Tj ET BT /F1 10 Tf 60 692 Td (Split) Tj ET BT /F1 10 Tf 208 692 Td (Method) Tj ET BT /F1 10 Tf 360 692 Td (MAE (kWh)) Tj ET BT /F1 10 Tf 60 664 Td (Training) Tj ET BT /F1 10 Tf 208 664 Td (Cedar) Tj ET BT /F1 10 Tf 360 664 Td (1.0) Tj ET BT /F1 10 Tf 60 636 Td (Training) Tj ET BT /F1 10 Tf 208 636 Td (Kite) Tj ET BT /F1 10 Tf 360 636 Td (1.4) Tj ET BT /F1 10 Tf 60 608 Td (Test) Tj ET BT /F1 10 Tf 208 608 Td (Cedar) Tj ET BT /F1 10 Tf 360 608 Td (2.5) Tj ET BT /F1 10 Tf 60 580 Td (Test) Tj ET BT /F1 10 Tf 208 580 Td (Kite) Tj ET BT /F1 10 Tf 360 580 Td (2.0) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000145 00000 n 
+0000000272 00000 n 
+0000000400 00000 n 
+0000000528 00000 n 
+0000000656 00000 n 
+0000000784 00000 n 
+0000000912 00000 n 
+0000001094 00000 n 
+0000001277 00000 n 
+0000001460 00000 n 
+0000001643 00000 n 
+0000001826 00000 n 
+0000002539 00000 n 
+trailer
+<< /Size 16 /Root 1 0 R >>
+startxref
+2610
+%%EOF

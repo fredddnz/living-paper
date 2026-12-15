@@ -1,0 +1,21 @@
+PASS #/trader opens on the first market, with the chart hidden until a forecast is settled
+PASS Choosing B marks the planned sale hour while both future settlements stay hidden
+PASS The demo author forecasts A on the first market and settles at +30, and the chart is revealed
+PASS After the reveal the author downloads the baseline as a standard .lpaper.json that passes the integrity check
+PASS On a 390 px phone with reduced motion, the keyboard alone settles B on the first market at -10, with nothing wider than the screen
+PASS A reader enters a new price series, trades a forecast tie and exports the source note with the rule
+PASS A fresh challenger imports only the baseline file on #/trader and opens a challenge on the Late rally period
+PASS In the Late rally the challenger picks B and settles at +40
+PASS The challenger signs a statement and publishes it as the next generation
+PASS The challenger's export is a standard .lpaper.json whose version, run and finding carry their own bylines
+PASS Re-run in Node with the existing core, the challenger's head reproduces its stored profit
+PASS A fresh verifier with nothing verified on this machine receives only the challenger's file
+PASS The verifier re-runs it under an independent byline, and the check reads consistent
+PASS Stored and freshly computed profit agree at 40, and the sealed verification and its runs name the verifier
+PASS The verifier's export keeps the same head and carries the verification with its byline
+PASS The full evidence page links the signed statement to the observation and the parent work
+PASS A damaged copy of the challenger's file is refused, and nothing from it is stored
+PASS A resealed copy with a wrong recorded profit imports as well-formed, but its re-run is not consistent
+PASS A traffic paper uses the same choice and signature controls, then re-runs from its file in the ordinary reader
+PASS No model was asked, and there were no external requests, page errors or native dialogs
+20/20 trader checks · acceptance/trader-chrome

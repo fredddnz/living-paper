@@ -1,0 +1,40 @@
+{
+  "schema": "living-paper-prediction-cases/1",
+  "status": "synthetic design fixtures, no execution claimed",
+  "base": {
+    "page": 6,
+    "caption": "Table 2. Mean absolute error in kWh for the same 100 homes in May.",
+    "columns": ["Split", "Method", "MAE (kWh)"],
+    "rows": [["Training", "Cedar", "1.0"], ["Training", "Kite", "1.4"], ["Test", "Cedar", "2.5"], ["Test", "Kite", "2.0"]],
+    "target": {"metric":"MAE", "unit":"kWh", "condition":"Test", "operation":"lower", "orderedLabels":["Cedar","Kite"]}
+  },
+  "reasonPrecedence": ["unsupported-version","different-document","encrypted","invalid-file","no-text","unsupported-language","clinical-decision","interval","unsupported-causal-claim","unverified-domain","ambiguous-row","unit-conflict","missing-denominator","condition-mismatch","missing-pair","question-changed"],
+  "fallback": {"default":"guided-reader","no-text":"page-tour","unsupported-language":"page-tour","encrypted":"file-error","invalid-file":"file-error","unsupported-version":"file-error","different-document":"file-error","question-changed":"file-error"},
+  "instructions": "Render the base table as selectable PDF text. Each override replaces only the named fields unless replaceDocument is true. Records with a peerAction use the untouched base PDF first. Only the page layout, caption, columns, rows or replacement content are rendered. The target is an expected interpretation for positive cases only. Never pass it, the fixture ID or expected output to the engine. The action is a reader event. Apply the first applicable refusal reason in the global list. Fall back via the reason map.",
+  "cases": [
+    {"id":"test-pair","expect":{"answer":"Kite","left":2.5,"right":2,"gap":"0.5 kWh","page":6}},
+    {"id":"switch-split","action":"Training","expect":{"answer":"Cedar","left":1,"right":1.4,"gap":"0.4 kWh"}},
+    {"id":"reverse","override":{"rows":[["Test","Cedar","1.5"],["Test","Kite","2.0"]]},"expect":{"answer":"Cedar","gap":"0.5 kWh"}},
+    {"id":"tie","override":{"rows":[["Test","Cedar","2.00"],["Test","Kite","2.0"]]},"expect":{"answer":"Same","gap":"0 kWh"}},
+    {"id":"moved","override":{"page":9},"expect":{"answer":"Kite","page":9,"sameLogic":true,"newFileDigest":true}},
+    {"id":"row-order","override":{"rows":[["Test","Kite","2.0"],["Test","Cedar","2.5"]]},"expect":{"answer":"Kite","gap":"0.5 kWh"}},
+    {"id":"unit-conflict","override":{"rows":[["Test","Cedar","2.5 kWh"],["Test","Kite","2.0 kW"]]},"expect":{"refuse":"unit-conflict"}},
+    {"id":"mixed-cohorts","override":{"target":null,"caption":"Table 2. Mean absolute error in kWh by region in May.","columns":["Cohort","Method","MAE (kWh)"],"rows":[["North","Cedar","2.5"],["South","Kite","2.0"]]},"expect":{"refuse":"condition-mismatch"}},
+    {"id":"ambiguous","override":{"rows":[["Test","Cedar","2.5"],["Test","Kite","2.0"],["Test","Kite","3.0"]]},"expect":{"refuse":"ambiguous-row"}},
+    {"id":"no-baseline","override":{"rows":[["Test","Kite","2.0"]]},"expect":{"refuse":"missing-pair"}},
+    {"id":"interval","replaceDocument":true,"text":"The 95% confidence interval ranged from 4% to 7%.","expect":{"refuse":"interval"}},
+    {"id":"locked","replaceDocument":true,"encrypted":true,"expect":{"refuse":"encrypted"}},
+    {"id":"non-english","replaceDocument":true,"documentLanguage":"fr","text":"Table 2. MAE (kWh)","expect":{"refuse":"unsupported-language"}},
+    {"id":"clinical","override":{"caption":"Table 2. Choose a treatment for a patient based on the error rate on the same 100 cases.","columns":["Split","Method","Error rate (%)"],"rows":[["Test","Cedar","18%"],["Test","Kite","12%"]]},"expect":{"refuse":"clinical-decision"}},
+    {"id":"unknown-denominator","override":{"caption":"Table 2. Error rate on the same test images per method.","columns":["Split","Method","Error rate (%)"],"rows":[["Test","Cedar","18%"],["Test","Kite","12%"]]},"expect":{"refuse":"missing-denominator"}},
+    {"id":"scan","replaceDocument":true,"imageOnly":true,"expect":{"refuse":"no-text","fallback":"page-tour"}},
+    {"id":"observation","replaceDocument":true,"text":"A cross-sectional survey associated commuting time with satisfaction.","expect":{"refuse":"unsupported-causal-claim","noCounterfactual":true}},
+    {"id":"unbounded","replaceDocument":true,"text":"y = 7 * x","expect":{"refuse":"unverified-domain","allowIllustrativeReader":true}},
+    {"id":"percentage-points","override":{"caption":"Table 2. Error rate on the same 100 test images per method.","columns":["Split","Method","Error rate (%)"],"rows":[["Test","Cedar","18%"],["Test","Kite","12%"]],"target":{"metric":"Error rate","unit":"%","condition":"Test","operation":"lower","orderedLabels":["Cedar","Kite"]}},"expect":{"answer":"Kite","gap":"6 percentage points"}},
+    {"id":"negative","override":{"caption":"Table 2. Signed mean error in kWh for the same 100 homes in May.","columns":["Split","Method","Signed mean error (kWh)"],"rows":[["Test","Cedar","-2"],["Test","Kite","1"]],"target":{"metric":"Signed mean error","unit":"kWh","condition":"Test","operation":"lower","orderedLabels":["Cedar","Kite"]}},"expect":{"answer":"Cedar","gap":"3 kWh","axis":"diverging","noQualityClaim":true}},
+    {"id":"peer-copy","peerAction":"matching-file-new-profile","expect":{"answer":"Kite","authorAnswerVisible":false}},
+    {"id":"peer-revision","peerAction":"different-pdf-same-name","expect":{"refuse":"different-document"}},
+    {"id":"peer-tamper","peerAction":"change-question-fingerprint","expect":{"refuse":"question-changed"}},
+    {"id":"peer-version","peerAction":"unknown-protocol-version","expect":{"refuse":"unsupported-version"}}
+  ]
+}

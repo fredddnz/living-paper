@@ -1,7 +1,8 @@
 import { h, clear } from './dom.js';
 import { findPaper, paperBinding, paperViewer } from './paper.js';
 import { mountScene } from './story-scenes.js';
-import { equationDraft, paperStory } from '../core/reading.js';
+import { equationDraft } from '../core/reading.js';
+import { readSession, playFilm } from './film.js';
 import { blankSpec } from '../core/model.js';
 import * as store from '../store.js';
 
@@ -32,13 +33,12 @@ export async function renderPaperStory(root, digest, ctx) {
   }
   let story;
   try {
-    story = await paperStory({ fileName: session.fileName, pages: session.pages,
-      ...await session.pdf.metadata().catch(() => ({})), getText: (n) => session.pdf.text(n), signal: lifetime.signal,
-      onProgress: (i, count) => { loading.textContent = 'Reading your PDF · ' + i + ' of ' + count + ' pages'; } });
+    story = await readSession(session, lifetime.signal, (i,count) => {
+      loading.textContent = 'Reading your PDF · ' + i + ' of ' + count + ' pages';
+    });
   } catch (e) {
     if (lifetime.signal.aborted) return;
-    // A file can render even when one of its embedded text layers fails.
-    story = { title: session.fileName, pages: session.pages, sampled: [], scenes: [{ kind: 'image', page: 1, quote: '' }] };
+    throw e;
   }
   if (lifetime.signal.aborted) return;
   clear(root);
@@ -136,6 +136,11 @@ export async function renderPaperStory(root, digest, ctx) {
   player.append(h('header', { class: 'story-heading' }, h('a', { href: '#/', class: 'story-library' }, '← Library'),
     h('h1', null, story.title), h('p', { class: 'story-hint' }, session.pages + (session.pages === 1 ? ' page' : ' pages') + ' · ' + scenes.length + (scenes.length === 1 ? ' scene' : ' scenes') +
       (story.sampled.length && story.sampled.length < session.pages ? ' · ' + story.sampled.length + ' pages examined' : ''))),
+    h('button', {type:'button',class:'btn primary story-film','data-testid':'story-film', onclick:()=>{
+      auto = false; silence(); schedule();
+      stage.dispatchEvent(new Event('story-pause'));
+      playFilm(session,story,null,lifetime.signal);
+    }}, 'Play paper'),
     tracks, stage, h('div', { class: 'story-controls' }, h('div', { class: 'story-tools' }, sourceButton, sound),
       h('div', { class: 'story-transport' }, count, back, play, next)), enlivenHolder, dialog,
     h('footer', { class: 'story-end' }, h('a', { href: '#/' }, 'Open another PDF'),

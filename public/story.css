@@ -41,6 +41,7 @@
 .lp-story { background: #fffdf7; border: 1px solid #d8d6c7; border-radius: 19px; overflow: hidden; color: var(--dark); }
 .story-heading { padding: clamp(18px, 4vw, 37px) clamp(18px, 4.5vw, 48px) 10px; }
 .story-library { color: #366550; font-size: .88rem; }
+.lp-story .story-film { margin: 0 clamp(16px,4.5vw,48px) 14px; border-radius: 24px; padding: 8px 18px; }
 .story-heading h1 { max-width: 34ch; font: 500 clamp(1.9rem,4vw,3.2rem)/1.04 var(--serif); margin: 12px 0 6px; letter-spacing: -.035em; overflow-wrap: anywhere; }
 .story-hint, .story-counter, .story-count, .story-output-label { font-size: .88rem; color: #43584c; }
 .story-chapters { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 clamp(16px, 4.5vw, 48px) 14px; }
