@@ -7,6 +7,18 @@ let activeController = null;
 if (location.hash.startsWith('#predict/')) {
   $('intake').textContent = 'Choose your matching PDF to replay this prediction.';
 }
+if (location.hash.startsWith('#predict/')) {
+  const btn = $('leave-invite');
+  btn.hidden = false;
+  btn.onclick = () => {
+    history.replaceState(null, '', location.pathname + location.search);
+    btn.hidden = true;
+    if (activeController) activeController.abort();
+    const intake = $('intake');
+    if (intake) intake.textContent = 'Open another PDF.';
+  };
+}
+
 async function open(files, isPrediction = false) {
   if (document.querySelector('dialog[open]')) return;
   const status = $('intake');
@@ -53,7 +65,8 @@ async function open(files, isPrediction = false) {
       }
     // Build evidence
     const evidence = {pages:[],language:session.pdf.language};
-    const maxPages = Math.min(32, session.pages);
+    const enabled = !!fragment || isPrediction || $('allow-predictions').checked;
+    const maxPages = enabled ? Math.min(32, session.pages) : 0;
     for (let n = 1; n <= maxPages; n++) {
       if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
       status.textContent = `Indexing page ${n} of ${maxPages}...`;
@@ -70,6 +83,8 @@ async function open(files, isPrediction = false) {
           status.textContent = 'The question has changed. Get a new invitation.';
           return;
         }
+          history.replaceState(null, '', location.pathname + location.search);
+        $('leave-invite').hidden = true;
       }
       signal.throwIfAborted();
     // Persist via store
@@ -107,11 +122,12 @@ async function open(files, isPrediction = false) {
         }
         if (result !== 'read') return;
       }
-      if (!candidate.ok) {
-        status.textContent = `${candidate.reason.replace(/-/g, ' ')} (examined pages 1-${maxPages})`;
-      }
-      const story = await readSession(session, signal);
+      const note = enabled && !candidate.ok ? `No verified comparison on pages 1–${maxPages}. Opening guided reading.` : '';
+      const story = await readSession(session, signal, (n, total) => {
+        if (!signal.aborted) status.textContent = 'Preparing guided reading · ' + n + ' / ' + total;
+      });
       signal.throwIfAborted();
+      if (note) status.textContent = note;
       await playFilm(session, story, store ? './app.html#/paper/' + session.sha256 : null, signal);
   } catch (error) {
     if (activeController !== controller) return; if (signal.aborted) { status.textContent = 'Cancelled'; return; }

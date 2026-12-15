@@ -671,3 +671,20 @@ button.pred-x { min-width: 44px; height: 44px; }
     margin: 0 0 8px;
   }
 }
+
+#leave-invite[hidden] {
+  display: none !important;
+}
+#leave-invite {
+  color: white;
+  text-decoration: underline;
+  min-height: 44px;
+}
+.prediction-setting {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  min-height: 44px;
+  accent-color: #007bff;
+}

@@ -106,3 +106,19 @@ test('reject ambiguous row with beats', () => {
   const result = compilePrediction(buildEvidence({ rows: [['Test', 'Alpha beats Beta', '1'], ['Test', 'Other', '2']] }));
   assert.strictEqual(result.ok, false);
 });
+
+test('unseen names and values', () => {
+  const n = Math.floor(Math.random() * 900) + 100;
+  const label1 = 'Fir' + n;
+  const label2 = 'Ash' + n;
+  const value1 = (n / 1000).toFixed(3);
+  const value2 = ((n + 2) / 1000).toFixed(3);
+  const rows = [['Test', label1, value1], ['Test', label2, value2]];
+  const candidate = compilePrediction(buildEvidence({ rows }));
+  assert.equal(candidate.solution.answer, label1);
+  assert.equal(candidate.solution.gap, '0.002 kWh');
+});
+
+test('header unit beats missing denominator', () => {
+  assert.equal(compilePrediction(buildEvidence({ caption: 'Table 2. MAE (kW).' })).reason, 'unit-conflict');
+});

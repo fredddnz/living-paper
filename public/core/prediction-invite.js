@@ -48,6 +48,7 @@ export async function preflightInvitation(fragment, fileSha256) {
 export async function checkInvitation(fragment, fileSha256, candidate) {
   const pre = await preflightInvitation(fragment, fileSha256);
   if (!pre.ok) return pre;
+  if (candidate?.ok === false) return { ok: false, reason: 'question-changed', fallback: 'file-error' };
   if (!candidate || !candidate.anchors || !candidate.question) {
     return {ok: false, reason: 'question-changed', fallback: 'file-error'};
   }

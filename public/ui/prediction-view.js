@@ -11,7 +11,7 @@ export function chart(current, revealed, allValues) {
   const eyebrow = revealed ? 'Reported values' : 'Make a prediction';
   const rows = labels.map((label, i) => {
     const val = revealed ? current.solution[i === 0 ? 'left' : 'right'] : null;
-    const num = val != null ? `${val}${unit ? ' ' + unit : ''}` : '?';
+    const num = revealed ? (current.anchors[i].printed.endsWith(unit) ? current.anchors[i].printed : current.anchors[i].printed + ' ' + unit) : '?';
     const bar = revealed
       ? h('i', { style: `left:${Math.min(pct(0), pct(val))}%;width:${Math.abs(pct(val) - pct(0))}%` })
       : null;

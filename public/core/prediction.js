@@ -58,7 +58,10 @@ export function compilePrediction(evidence, selection = null) {
 
   const classify = (text) => {
     const lower = text.toLowerCase();
-    if (/patient|treatment/.test(lower)) return 'clinical-decision';
+    const clinicalRegex = /(?<!heat )\b(patient|clinical|treatment)\b/i;
+    if (clinicalRegex.test(lower)) {
+      return 'clinical-decision';
+    }
     if (/confidence interval/.test(lower)) return 'interval';
     if (/associated|survey|cross-sectional/.test(lower)) return 'unsupported-causal-claim';
     if (/formula|\b[a-z]\s*=\s*[-+\d.(a-z]/i.test(lower)) return 'unverified-domain';
@@ -180,8 +183,6 @@ function parseTable(lines, index, page) {
 
   if (hSplit.str.trim() !== 'Split' || hMethod.str.trim() !== 'Method') return 'missing-pair';
 
-  if (!/\bsame\s+[1-9]\d*\s+[a-z]/i.test(caption)) return 'missing-denominator';
-
   const metricLower = metric.toLowerCase();
   const unitLower = unit.toLowerCase();
   const captionLower = caption.toLowerCase();
@@ -208,6 +209,11 @@ function parseTable(lines, index, page) {
     return 'interval';
   }
 
+  const unitWords = ['kWh', 'kW', 'kg', 'ms', 'km'];
+  for (const match of caption.matchAll(new RegExp(`\\b(${unitWords.join('|')})\\b`, 'g'))) {
+    if (match[1] !== unit) return 'unit-conflict';
+  }
+  if (!/\bsame\s+[1-9]\d*\s+[a-z]/i.test(caption)) return 'missing-denominator';
   const conflictPhrases = ['not the same', 'versus', 'instead of', 'compared with'];
   const hasConflictPhrase = conflictPhrases.some(p => captionLower.includes(p));
   const monthNames = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
@@ -215,10 +221,6 @@ function parseTable(lines, index, page) {
 
   if (hasConflictPhrase || distinctMonths.size > 1) return 'condition-mismatch';
 
-  const unitWords = ['kWh', 'kW', 'kg', 'ms', 'km'];
-  for (const match of caption.matchAll(new RegExp(`\\b(${unitWords.join('|')})\\b`, 'g'))) {
-    if (match[1] !== unit) return 'unit-conflict';
-  }
   if (/different|respectively|separate groups|other homes/i.test(caption)) return 'condition-mismatch';
 
   const rows = [];
@@ -239,7 +241,10 @@ function parseTable(lines, index, page) {
     if (Math.abs(rSplit.x - hSplit.x) > 12 || Math.abs(rMethod.x - hMethod.x) > 12 || Math.abs(rValue.x - hMetric.x) > 12) return 'ambiguous-row';
     if (rSplit.x + rSplit.w > rMethod.x || rMethod.x + rMethod.w > rValue.x) return 'ambiguous-row';
 
-    if (/winner|loser|best|worst|higher|lower|win|same/i.test(methodText) || /winner|loser|best|worst|higher|lower|win|same/i.test(splitText)) return 'ambiguous-row';
+    const spoilerRegex = /\b(winner|loser|best|worst|higher|lower|win|same)\b/i;
+    if (spoilerRegex.test(methodText + ' ' + splitText)) {
+      return 'ambiguous-row';
+    }
     if (!/^[a-zA-Z0-9\s\-]+$/.test(splitText) || !/^[a-zA-Z0-9\s\-]+$/.test(methodText)) return 'ambiguous-row';
     if (splitText.length > 36 || methodText.length > 36) return 'ambiguous-row';
     if (!/^[a-zA-Z]/.test(splitText) || !/^[a-zA-Z]/.test(methodText)) return 'ambiguous-row';

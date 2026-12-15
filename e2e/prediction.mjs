@@ -31,11 +31,16 @@ try {
   page.setDefaultTimeout(7000);
   const errors = [];
   const externalReqs = [];
-  page.on('pageerror', e => errors.push(e.message));
-  page.on('request', r => {
-    const u = r.url();
-    if (u.startsWith('http') && (!u.startsWith(base) || u.includes('/api/'))) externalReqs.push(u);
-  });
+  function observe(p) {
+    p.on('pageerror', e => errors.push(e.message));
+    p.on('request', req => {
+      const url = req.url();
+      if (url.startsWith('http') && (!url.startsWith(base) || url.includes('/api/'))) {
+        externalReqs.push(url);
+      }
+    });
+  }
+  observe(page);
 
   await page.goto(base);
   await page.click('#try-prediction');
@@ -53,8 +58,10 @@ try {
     if (process.env.LP_EVIDENCE) await page.screenshot({ path: path.join(process.env.LP_EVIDENCE, `choice-${w}.png`) });
   }
 
-  await page.getByRole('radio', { name: 'Cedar' }).check();
-  await page.getByRole('button', { name: 'Lock in my guess' }).click();
+  await page.getByRole('radio', { name: 'Cedar' }).focus();
+  await page.keyboard.press('Space');
+  await page.getByRole('button', { name: 'Lock in my guess' }).focus();
+  await page.keyboard.press('Enter');
   await page.getByText('Kite is lower.', { exact: true }).waitFor();
   await page.getByText('0.5 kWh', { exact: true }).waitFor();
   await page.waitForTimeout(620);
@@ -69,7 +76,20 @@ try {
     await page.screenshot({ path: path.join(process.env.LP_EVIDENCE, 'source.png') });
   }
 
-  await page.getByText('Ask a classmate', { exact: true }).click();
+  await page.getByRole('button', { name: 'Ask a classmate' }).click();
+  await page.context().grantPermissions([]);
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: {
+        writeText: async () => {
+          throw new Error('Denied');
+        }
+      }
+    });
+  });
+  await page.getByRole('button', { name: 'Copy', exact: true }).click();
+  await page.getByText('Copy manually').waitFor();
   const link = await page.locator('.prediction input[readonly]').inputValue();
   assert.match(new URL(link).hash, /^#predict\/1\/[0-9a-f]{64}\/[0-9a-f]{64}$/);
 
@@ -77,6 +97,7 @@ try {
 
   const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   const p2 = await ctx2.newPage();
+  observe(p2);
   await p2.goto(link);
   await p2.setInputFiles('#local-paper', { name: 'copy.pdf', mimeType: 'application/pdf', buffer: Buffer.concat([bytes, Buffer.from(' ')]) });
   await p2.waitForFunction(() => document.querySelector('#intake')?.textContent.includes('Different file'));
@@ -88,13 +109,29 @@ try {
   await p2.getByRole('button', { name: 'Lock in my guess' }).click();
   await p2.getByText('Kite is lower.', { exact: true }).waitFor();
   await p2.getByText('0.5 kWh', { exact: true }).waitFor();
+  await p2.setViewportSize({ width: 320, height: 900 });
+  assert.ok(await p2.locator('dialog.prediction').evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+  assert.equal(new URL(p2.url()).hash, '');
 
   await p2.getByText('Forget this file', { exact: true }).click();
   await p2.locator('dialog.prediction').waitFor({ state: 'detached' });
   assert.equal(await p2.evaluate(async sha => !!await (await import('./store.js')).get('papers', sha), new URL(link).hash.split('/')[2]),false);
+  await p2.reload();
+  const sha = new URL(link).hash.split('/')[2];
+  const exists = await p2.evaluate(async sha => !!(await (await import('./store.js')).get('papers', sha)), sha);
+  assert.equal(exists, false);
+  await p2.setInputFiles('#local-paper', {
+    name: 'revision.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.concat([bytes, Buffer.from(' ')])
+  });
+  await p2.locator('dialog.prediction').waitFor();
+  await p2.keyboard.press('Escape');
+  await p2.locator('dialog.prediction').waitFor({ state: 'detached' });
 
   const tampered = link.replace(/[a-f0-9]+$/, m => m.slice(0, -1) + (m.slice(-1) === 'a' ? 'b' : 'a'));
   const p3 = await ctx2.newPage();
+  observe(p3);
   await p3.goto(tampered);
   await p3.setInputFiles('#local-paper', { name: 'orig.pdf', mimeType: 'application/pdf', buffer: bytes });
   await p3.waitForFunction(() => document.querySelector('#intake')?.textContent.includes('question has changed'));
@@ -106,12 +143,11 @@ try {
   await page.getByText('Cedar is lower.', { exact: true }).waitFor();
   await page.getByText('0.4 kWh', { exact: true }).waitFor();
 
-  assert.equal(errors.length, 0, `errors: ${errors.join(', ')}`);
-  assert.equal(externalReqs.length, 0, `external: ${externalReqs.join(', ')}`);
   {
     const ctx = await browser.newContext({ reducedMotion: 'reduce' });
     ctx.setDefaultTimeout(8000);
     const paper = await ctx.newPage();
+    observe(paper);
     await paper.goto(base);
 
     // Test 1: Upload invalid bytes
@@ -149,6 +185,19 @@ try {
     `);
     const pdfBuffer = await maker.pdf();
     await maker.close();
+    await paper.evaluate(bytesArray => {
+      const el = document.querySelector('#local-paper');
+      for (const array of [bytesArray, bytesArray]) {
+        const dt = new DataTransfer();
+        dt.items.add(new File([new Uint8Array(array)], 'other.pdf', { type: 'application/pdf' }));
+        el.files = dt.files;
+        el.dispatchEvent(new Event('change'));
+      }
+    }, Array.from(pdfBuffer));
+    await paper.locator('dialog.prediction').waitFor();
+    assert.equal(await paper.locator('dialog.prediction').count(), 1);
+    await paper.keyboard.press('Escape');
+    await paper.locator('dialog.prediction').waitFor({ state: 'detached' });
 
     await paper.setInputFiles('#local-paper', {
       name: 'Winner-Larch.pdf',
@@ -170,6 +219,7 @@ try {
 
     // Test 3: IndexedDB blocked page
     const blockedPage = await browser.newPage();
+    observe(blockedPage);
     await blockedPage.addInitScript(() => {
       Object.defineProperty(window, 'indexedDB', {
         get() { throw new Error('Blocked'); }
@@ -181,9 +231,19 @@ try {
     await blockedPage.locator('dialog.prediction').waitFor();
     await blockedPage.getByRole('button', { name: 'Skip to source' }).click();
     await blockedPage.locator('.paper-film').waitFor();
+    await paper.uncheck('#allow-predictions');
+    await paper.setInputFiles('#local-paper', {
+      name: 'office.pdf',
+      mimeType: 'application/pdf',
+      buffer: pdfBuffer
+    });
+    await paper.locator('.paper-film').waitFor();
+    assert.equal(await paper.locator('dialog.prediction').count(), 0);
 
     await blockedPage.close();
     await ctx.close();
+    assert.equal(errors.length, 0, `errors: ${errors.join(', ')}`);
+    assert.equal(externalReqs.length, 0, `external: ${externalReqs.join(', ')}`);
     console.log('PASS: two condition reversal, peer replay, changed file, tampering, independent office table, blocked storage and source marks');
   }
 } finally {
