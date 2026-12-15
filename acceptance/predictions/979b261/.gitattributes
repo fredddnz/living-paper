@@ -1,0 +1,3 @@
+*.log text eol=lf
+*.txt text eol=lf
+tree text eol=lf
