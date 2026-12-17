@@ -1,0 +1,69 @@
+{
+  "format": "living-paper/comparison",
+  "version": 2,
+  "body": {
+    "rule": "absolute-proportion-difference/v1",
+    "sources": [
+      {
+        "id": "a8d1c43c771586cd173e9b4f59657de38773d033b7bc0066ebd46db9437f7eb6",
+        "title": "Alder.pdf",
+        "observation": {
+          "page": 1,
+          "method": "text",
+          "quote": "At station Alder, 81 of 120 standard devices passed at day one; higher is better, per device, baseline.",
+          "outcome": "passed",
+          "direction": "higher is better",
+          "basis": "per device",
+          "population": "standard devices",
+          "cohort": "station Alder",
+          "arm": "baseline",
+          "window": "at day one",
+          "measure": "absolute-proportion",
+          "numerator": 81,
+          "denominator": 120
+        }
+      },
+      {
+        "id": "3358ea6ea159d3cf3165435ea190d16e08bcea1e3c0904bb873f1619bd6978c5",
+        "title": "Birch.pdf",
+        "observation": {
+          "page": 1,
+          "method": "text",
+          "quote": "At station Birch, 33 of 60 standard devices passed at day one; higher is better, per device, baseline.",
+          "outcome": "passed",
+          "direction": "higher is better",
+          "basis": "per device",
+          "population": "standard devices",
+          "cohort": "station Birch",
+          "arm": "baseline",
+          "window": "at day one",
+          "measure": "absolute-proportion",
+          "numerator": 33,
+          "denominator": 60
+        }
+      },
+      {
+        "id": "bb839ebe540158f794214f5d04b4205a16017057479d8f489967d8ad3327e99b",
+        "title": "Rain.pdf",
+        "observation": null
+      }
+    ],
+    "activeIds": [
+      "a8d1c43c771586cd173e9b4f59657de38773d033b7bc0066ebd46db9437f7eb6",
+      "bb839ebe540158f794214f5d04b4205a16017057479d8f489967d8ad3327e99b"
+    ],
+    "question": "Which findings can be compared?",
+    "byline": "Second reader",
+    "prediction": "Calculate",
+    "parent": "sha256-20e7cb62e03035b2372be31ebec7b2d5a07def3e0cb8d45430445389fbed9eb1",
+    "recorded": {
+      "kind": "no-link",
+      "sourceIds": [
+        "a8d1c43c771586cd173e9b4f59657de38773d033b7bc0066ebd46db9437f7eb6",
+        "bb839ebe540158f794214f5d04b4205a16017057479d8f489967d8ad3327e99b"
+      ],
+      "reason": "fewer than two active sources with observations"
+    }
+  },
+  "digest": "sha256-e60cc6184364d23f264fab9e2b579cb9198da0bc120779cad6c87165b0148218"
+}

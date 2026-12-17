@@ -1,0 +1,19 @@
+{
+  "channel": "msedge",
+  "fixture": "controlled extraction",
+  "papers": 3,
+  "excerptPapers": 3,
+  "originalPercentagePoints": 12.5,
+  "afterWithdrawal": "no-link",
+  "originalReattached": true,
+  "wrongOriginalRefused": true,
+  "citedPageHighlighted": true,
+  "explicitFullMode": true,
+  "fullFileComputed": true,
+  "cancelAfterReload": true,
+  "publicEditionOpened": true,
+  "freshReaderWithApiBlocked": true,
+  "importAndReplayWhileOffline": true,
+  "viewport": 390,
+  "pageErrors": []
+}

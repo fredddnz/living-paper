@@ -1,0 +1,10 @@
+[Unit]
+Description=Expire Living Paper private drafts
+[Service]
+Type=oneshot
+WorkingDirectory=%h/work/living-paper-public
+ExecStart=/usr/bin/env node server/expire-private.mjs
+Environment=LIVING_PAPER_ORIGINALS_DIR=%t/living-paper-originals
+NoNewPrivileges=true
+EnvironmentFile=-%h/.config/living-paper/author.env
+UMask=0077
